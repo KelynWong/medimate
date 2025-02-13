@@ -1,0 +1,8 @@
+<resources>
+    <string name="app_name">MediMate</string>
+    <string name="title_chat">ChatBot</string>
+    <string name="title_notifications">Notifications</string>
+    <string name="title_home">Home</string>
+    <string name="title_achievements">Achievements</string>
+    <string name="title_social">Socials</string>
+</resources>
