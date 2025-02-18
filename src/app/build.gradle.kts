@@ -45,6 +45,7 @@ android {
 
 dependencies {
     implementation(libs.androidx.ui.viewbinding)
+    implementation(libs.androidx.navigation.compose)
     val composeBom = platform(libs.composeBom)
     implementation(composeBom)
     androidTestImplementation(composeBom)
