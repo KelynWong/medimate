@@ -1,0 +1,88 @@
+package com.example.medimate.data
+
+import android.os.Build
+import androidx.annotation.RequiresApi
+import java.time.LocalDate
+
+class HomeDataRepository {
+    @RequiresApi(Build.VERSION_CODES.O)
+    private val currentDate = LocalDate.now()
+
+    @RequiresApi(Build.VERSION_CODES.O)
+    fun getTasksForDate(date: LocalDate): Map<TimeOfDay, List<MedicationTask>> {
+        return mapOf(
+            TimeOfDay.MORNING to getMorningTasksForDate(date),
+            TimeOfDay.AFTERNOON to getAfternoonTasksForDate(date),
+            TimeOfDay.NIGHT to getNightTasksForDate(date)
+        )
+    }
+
+    @RequiresApi(Build.VERSION_CODES.O)
+    private fun getMorningTasksForDate(date: LocalDate): List<MedicationTask> {
+        return listOf(
+            MedicationTask(
+                id = "morning-${date}-1",
+                title = "Take Paracetamol",
+                isCompleted = date.isBefore(currentDate),
+                timeOfDay = TimeOfDay.MORNING,
+                date = date
+            ),
+            MedicationTask(
+                id = "morning-${date}-2",
+                title = "Drink 250ml Water",
+                isCompleted = date.isBefore(currentDate),
+                timeOfDay = TimeOfDay.MORNING,
+                date = date
+            )
+        )
+    }
+
+    @RequiresApi(Build.VERSION_CODES.O)
+    private fun getAfternoonTasksForDate(date: LocalDate): List<MedicationTask> {
+        return listOf(
+            MedicationTask(
+                id = "afternoon-${date}-1",
+                title = "Take Vitamin C",
+                isCompleted = date.isBefore(currentDate),
+                timeOfDay = TimeOfDay.AFTERNOON,
+                date = date
+            )
+        )
+    }
+
+    @RequiresApi(Build.VERSION_CODES.O)
+    private fun getNightTasksForDate(date: LocalDate): List<MedicationTask> {
+        return listOf(
+            MedicationTask(
+                id = "night-${date}-1",
+                title = "Take Paracetamol",
+                isCompleted = date.isBefore(currentDate),
+                timeOfDay = TimeOfDay.NIGHT,
+                date = date
+            )
+        )
+    }
+
+    @RequiresApi(Build.VERSION_CODES.O)
+    fun getStreakCount(): Map<LocalDate, Int> {
+        val streakMap = mutableMapOf<LocalDate, Int>()
+        var streakCount = 0
+        var previousDate: LocalDate? = null
+
+        for (i in 30 downTo 0) { // Check last 30 days
+            val date = LocalDate.now().minusDays(i.toLong())
+            val tasks = getTasksForDate(date).values.flatten()
+
+            if (tasks.isNotEmpty() && tasks.all { it.isCompleted }) {
+                streakCount++
+                streakMap[date] = streakCount
+            } else {
+                streakCount = 0 // Reset streak if a day is missed
+            }
+
+            previousDate = date
+        }
+
+        return streakMap
+    }
+}
