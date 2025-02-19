@@ -63,7 +63,9 @@ class HomeFragment : Fragment() {
             setContent {
                 MediMateTheme {
                     Surface(
-                        modifier = Modifier.fillMaxSize()
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .padding(bottom = 72.dp)
                     ) {
                         HomeScreen(homeViewModel)
                     }
