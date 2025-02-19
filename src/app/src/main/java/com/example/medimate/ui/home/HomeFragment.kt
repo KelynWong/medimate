@@ -38,12 +38,15 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.sp
 import com.example.medimate.data.HomeDataRepository
 import com.example.medimate.ui.theme.MediMateTheme
 import java.time.DayOfWeek
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
+import java.time.temporal.ChronoUnit
+import java.time.temporal.TemporalAdjusters
 
 
 class HomeFragment : Fragment() {
@@ -95,11 +98,19 @@ fun HomeScreen(homeViewModel: HomeViewModel) {
         )
         Spacer(modifier = Modifier.height(16.dp))
         when (homeViewModel.selectedView.value) {
-            CalendarView.WEEK -> WeekView(
-                selectedDate = homeViewModel.selectedDate.value,
-                onDateSelected = homeViewModel::setSelectedDate,
-                streakData = streakData
-            )
+            CalendarView.WEEK -> {
+                val selectedDate = homeViewModel.selectedDate.value
+                // Get start of the week (Monday) for the selected date
+                val startOfWeek = selectedDate.with(DayOfWeek.MONDAY)
+                val weekDays = (0..6).map { startOfWeek.plusDays(it.toLong()) }
+
+                WeekView(
+                    selectedDate = selectedDate,
+                    onDateSelected = homeViewModel::setSelectedDate,
+                    streakData = streakData,
+                    weekDays = weekDays
+                )
+            }
             CalendarView.MONTH -> MonthView(
                 selectedDate = homeViewModel.selectedDate.value,
                 onDateSelected = homeViewModel::setSelectedDate,
@@ -204,51 +215,117 @@ fun CalendarViewOption(
 
 @RequiresApi(Build.VERSION_CODES.O)
 @Composable
-fun WeekView(selectedDate: LocalDate, onDateSelected: (LocalDate) -> Unit, streakData: Map<LocalDate, Int>) {
-    val startOfWeek = selectedDate.with(DayOfWeek.MONDAY) // Start from Monday
-    val weekDays = (0..6).map { startOfWeek.plusDays(it.toLong()) }
+fun WeekView(
+    selectedDate: LocalDate,
+    onDateSelected: (LocalDate) -> Unit,
+    streakData: Map<LocalDate, Int>,
+    weekDays: List<LocalDate>
+) {
+    Column(modifier = Modifier.fillMaxWidth()) {  // Add Column wrapper
+        // Column headers for days of week
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceEvenly
+        ) {
+            DayOfWeek.values().forEach { day ->
+                Text(
+                    text = day.name.take(3),
+                    modifier = Modifier.weight(1f),
+                    textAlign = TextAlign.Center,
+                    fontSize = 12.sp
+                )
+            }
+        }
 
-    LazyRow(
-        modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(8.dp)
-    ) {
-        items(
-            count = weekDays.size,
-            key = { index -> weekDays[index].toString() }
-        ) { index ->
-            val date = weekDays[index]
-            CalendarDay(
-                date = weekDays[index],
-                isSelected = weekDays[index] == selectedDate,
-                streakCount = streakData[date],
-                onClick = { onDateSelected(weekDays[index]) }
-            )
+        LazyVerticalGrid(
+            columns = GridCells.Fixed(7),
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(68.dp)
+                .padding(4.dp)
+        ) {
+            items(weekDays.size) { index ->
+                val date = weekDays[index]
+                CalendarDay(
+                    date = date,
+                    isSelected = date == selectedDate,
+                    streakCount = streakData[date],
+                    onClick = { onDateSelected(date) }
+                )
+            }
         }
     }
 }
 
 @RequiresApi(Build.VERSION_CODES.O)
 @Composable
-fun MonthView(selectedDate: LocalDate, onDateSelected: (LocalDate) -> Unit, streakData: Map<LocalDate, Int>) {
-    val firstDayOfMonth = selectedDate.withDayOfMonth(1)
-    val daysInMonth = firstDayOfMonth.lengthOfMonth()
-    val days = (1..daysInMonth).map { firstDayOfMonth.withDayOfMonth(it) }
+fun MonthView(
+    selectedDate: LocalDate,
+    onDateSelected: (LocalDate) -> Unit,
+    streakData: Map<LocalDate, Int>
+) {
+    val month = selectedDate.month
+    val year = selectedDate.year
 
-    LazyVerticalGrid(
-        columns = GridCells.Fixed(7),
-        modifier = Modifier.fillMaxWidth()
+    // Get the first day of the month and determine the start of the first week
+    val firstDayOfMonth = LocalDate.of(year, month, 1)
+    val lastDayOfMonth = LocalDate.of(year, month, firstDayOfMonth.lengthOfMonth())
+
+    // Find the Monday before or on the first day of month
+    val startOfFirstWeek = firstDayOfMonth.with(TemporalAdjusters.previousOrSame(DayOfWeek.MONDAY))
+
+    // Calculate the last Monday we need to display (the one containing or before the last day)
+    val endOfLastWeek = lastDayOfMonth.with(TemporalAdjusters.nextOrSame(DayOfWeek.SUNDAY))
+
+    // Calculate number of weeks to display
+    val numberOfDays = ChronoUnit.DAYS.between(startOfFirstWeek, endOfLastWeek) + 1
+    val numberOfWeeks = (numberOfDays / 7).toInt()
+
+    // Create list of week start dates
+    val weekStartDates = (0 until numberOfWeeks).map { startOfFirstWeek.plusWeeks(it.toLong()) }
+
+    // Find which week contains the selected date
+    val selectedWeekIndex = weekStartDates.indexOfFirst { weekStart ->
+        val weekEnd = weekStart.plusDays(6)
+        selectedDate in weekStart..weekEnd
+    }.coerceAtLeast(0) // Default to first week if not found
+
+    // Create a pager to scroll through weeks
+    val pagerState = rememberPagerState(
+        initialPage = selectedWeekIndex,
+        pageCount = { weekStartDates.size }
+    )
+
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
     ) {
-        items(
-            count = days.size,
-            key = { index -> days[index].toString() }
-        ) { index ->
-            val date = days[index]
-            CalendarDay(
-                date = days[index],
-                isSelected = days[index] == selectedDate,
-                streakCount = streakData[date],
-                onClick = { onDateSelected(days[index]) }
+        // Horizontal pager to scroll through weeks
+        HorizontalPager(
+            state = pagerState,
+            modifier = Modifier
+                .fillMaxWidth()
+        ) { page ->
+            val weekStartDate = weekStartDates[page]
+            val weekDays = (0..6).map { weekStartDate.plusDays(it.toLong()) }
+
+            // Use the same WeekView component for consistency
+            WeekView(
+                selectedDate = selectedDate,
+                onDateSelected = onDateSelected,
+                streakData = streakData,
+                weekDays = weekDays
             )
+        }
+    }
+
+    // Update selected date when pager moves (optional)
+    LaunchedEffect(pagerState.currentPage) {
+        val newWeekStart = weekStartDates[pagerState.currentPage]
+        // Only update if the selected date is not in current week
+        val currentWeekDays = (0..6).map { newWeekStart.plusDays(it.toLong()) }
+        if (!currentWeekDays.contains(selectedDate)) {
+            onDateSelected(newWeekStart)
         }
     }
 }
@@ -263,6 +340,21 @@ fun YearView(selectedMonth: Int, onMonthSelected: (Int) -> Unit, selectedDate: L
         initialPage = selectedMonth - 1,
         pageCount = { months.size }
     )
+
+    // Column headers for days of week
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.SpaceEvenly
+    ) {
+        DayOfWeek.values().forEach { day ->
+            Text(
+                text = day.name.take(3),
+                modifier = Modifier.weight(1f),
+                textAlign = TextAlign.Center,
+                fontSize = 12.sp
+            )
+        }
+    }
 
     HorizontalPager(
         state = pagerState,
@@ -292,7 +384,7 @@ fun CalendarDay(
     Box(
         modifier = Modifier
             .width(56.dp)
-            .height(80.dp)
+            .height(56.dp)
             .clip(RoundedCornerShape(12.dp))
             .background(
                 when {
@@ -313,11 +405,6 @@ fun CalendarDay(
             verticalArrangement = Arrangement.Center,
             modifier = Modifier.fillMaxSize()
         ) {
-            Text(
-                text = date.dayOfWeek.name.take(3),
-                fontSize = 12.sp,
-                color = if (isSelected) MaterialTheme.colorScheme.primary else Color.Black
-            )
             Text(
                 text = date.dayOfMonth.toString(),
                 fontSize = 18.sp,
