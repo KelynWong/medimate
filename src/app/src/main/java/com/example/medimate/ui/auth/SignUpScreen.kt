@@ -1,9 +1,9 @@
 package com.example.medimate.ui.auth
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -19,8 +19,15 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.style.TextDecoration
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.ui.tooling.preview.Preview
 
-@OptIn(ExperimentalMaterial3Api::class)
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun SignUpScreen(
     onBackClick: () -> Unit,
@@ -31,6 +38,31 @@ fun SignUpScreen(
     var password by remember { mutableStateOf("") }
     var passwordVisible by remember { mutableStateOf(false) }
     var termsAccepted by remember { mutableStateOf(false) }
+    val (showTermsDialog, setShowTermsDialog) = remember { mutableStateOf(false) }
+    val (showPrivacyDialog, setShowPrivacyDialog) = remember { mutableStateOf(false) }
+
+
+    val termsContent = "1. Acceptance of Terms\n" +
+            "By accessing or using our service, you agree to be bound by these Terms.\n\n" +
+            "2. Use of Service\n" +
+            "You agree to use the service only for lawful purposes and in accordance with these Terms.\n\n" +
+            "3. User Accounts\n" +
+            "You are responsible for maintaining the confidentiality of your account information.\n\n" +
+            "4. Intellectual Property\n" +
+            "All content and materials available through our service are protected by intellectual property rights.\n\n" +
+            "5. Limitation of Liability\n" +
+            "We shall not be liable for any indirect, incidental, special, or consequential damages."
+
+    val privacyContent = "1. Information Collection\n" +
+            "We collect personal information that you provide to us, such as name, email address, and usage data.\n\n" +
+            "2. Use of Information\n" +
+            "We use collected information to provide and improve our services, communicate with you, and ensure security.\n\n" +
+            "3. Information Sharing\n" +
+            "We do not sell or rent your personal information to third parties without your consent.\n\n" +
+            "4. Data Security\n" +
+            "We implement appropriate security measures to protect your personal information.\n\n" +
+            "5. Your Rights\n" +
+            "You have the right to access, correct, or delete your personal information."
 
     Column(
         modifier = Modifier
@@ -91,37 +123,99 @@ fun SignUpScreen(
             visualTransformation = if (passwordVisible) VisualTransformation.None else PasswordVisualTransformation()
         )
 
-        Row(
-            modifier = Modifier.padding(vertical = 16.dp),
-            verticalAlignment = Alignment.CenterVertically
+        Row (
+            modifier = Modifier.padding(vertical = 16.dp)
         ) {
             Checkbox(
                 checked = termsAccepted,
                 onCheckedChange = { termsAccepted = it }
             )
-            Text(
-                text = "I agree to the ",
-                modifier = Modifier.padding(start = 8.dp)
+            FlowRow(
+                modifier = Modifier,
+            ) {
+                Text("I agree to the ", modifier = Modifier.padding(start = 8.dp))
+                Text(
+                    text = "Terms of Service",
+                    color = Color.Blue,
+                    textDecoration = TextDecoration.Underline,
+                    modifier = Modifier.clickable {
+                        setShowTermsDialog(true)
+                    }
+                )
+                Text(" and ")
+                Text(
+                    text = "Privacy Policy",
+                    color = Color.Blue,
+                    textDecoration = TextDecoration.Underline,
+                    modifier = Modifier.clickable {
+                        setShowPrivacyDialog(true)
+                    }
+                )
+            }
+        }
+
+
+        if (showTermsDialog) {
+            AlertDialog(
+                onDismissRequest = { setShowTermsDialog(false) },
+                title = { Text("Terms of Service") },
+                text = {
+                    Box(
+                        modifier = Modifier
+                            .heightIn(max = 300.dp)
+                            .verticalScroll(rememberScrollState())
+                    ) {
+                        Text(termsContent)
+                    }
+                },
+                confirmButton = {
+                    Button(
+                        onClick = { setShowTermsDialog(false) }
+                    ) {
+                        Text("OK")
+                    }
+                }
             )
-            TextButton(onClick = { /* Open terms */ }) {
-                Text("Terms of Service")
-            }
-            Text(" and ")
-            TextButton(onClick = { /* Open privacy policy */ }) {
-                Text("Privacy Policy")
-            }
+        }
+
+        if (showPrivacyDialog) {
+            AlertDialog(
+                onDismissRequest = { setShowPrivacyDialog(false) },
+                title = { Text("Privacy Policy") },
+                text = {
+                    Box(
+                        modifier = Modifier
+                            .heightIn(max = 300.dp)
+                            .verticalScroll(rememberScrollState())
+                    ) {
+                        Text(privacyContent)
+                    }
+                },
+                confirmButton = {
+                    Button(
+                        onClick = { setShowPrivacyDialog(false) }
+                    ) {
+                        Text("OK")
+                    }
+                }
+            )
         }
 
         Button(
             onClick = onSignUpSuccess,
             modifier = Modifier
                 .fillMaxWidth()
-                .height(56.dp)
-                .padding(top = 24.dp),
-            shape = MaterialTheme.shapes.medium,
+                .height(56.dp),
             enabled = termsAccepted
         ) {
             Text("Sign Up", fontSize = 18.sp)
         }
     }
+}
+
+@Preview
+@Composable
+fun PreviewSignUpScreen() {
+    SignUpScreen(onBackClick = { },
+        onSignUpSuccess = { })
 }
