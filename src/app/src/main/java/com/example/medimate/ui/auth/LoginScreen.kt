@@ -1,5 +1,6 @@
 package com.example.medimate.ui.auth
 
+import androidx.compose.ui.graphics.Color
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -21,8 +22,8 @@ import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 import com.example.medimate.R
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.tooling.preview.Preview
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun LoginScreen(
     onBackClick: () -> Unit,
@@ -47,7 +48,7 @@ fun LoginScreen(
             text = "Login",
             fontSize = 24.sp,
             fontWeight = FontWeight.Bold,
-            modifier = Modifier.padding(vertical = 32.dp)
+            modifier = Modifier.padding(vertical = 32.dp),
         )
 
         // Email Field
@@ -86,7 +87,7 @@ fun LoginScreen(
             onClick = { /* Handle forgot password */ },
             modifier = Modifier.align(Alignment.End)
         ) {
-            Text("Forgot Password?", color = MaterialTheme.colorScheme.primary)
+            Text("Forgot Password?")
         }
 
         Button(
@@ -94,8 +95,6 @@ fun LoginScreen(
             modifier = Modifier
                 .fillMaxWidth()
                 .height(56.dp)
-                .padding(top = 24.dp),
-            shape = MaterialTheme.shapes.medium
         ) {
             Text("Login", fontSize = 18.sp)
         }
@@ -118,8 +117,7 @@ fun LoginScreen(
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(vertical = 16.dp),
-            textAlign = TextAlign.Center,
-            color = MaterialTheme.colorScheme.onSurfaceVariant
+            textAlign = TextAlign.Center
         )
 
         // Social Sign-in Buttons
@@ -128,16 +126,16 @@ fun LoginScreen(
             modifier = Modifier
                 .fillMaxWidth()
                 .height(56.dp)
-                .padding(vertical = 8.dp),
-            shape = MaterialTheme.shapes.medium
+                .padding(vertical = 8.dp)
         ) {
             Row(
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.Center
+                horizontalArrangement = Arrangement.Start
             ) {
-                Icon(painterResource(R.drawable.ic_launcher_background), contentDescription = null)
-                Spacer(Modifier.width(8.dp))
-                Text("Sign in with Google")
+                Icon(painterResource(R.drawable.google), contentDescription = null, tint = Color.Unspecified)
+                Text("Sign in with Google",
+                    modifier = Modifier.weight(1f),
+                    textAlign = TextAlign.Center)
             }
         }
 
@@ -146,16 +144,16 @@ fun LoginScreen(
             modifier = Modifier
                 .fillMaxWidth()
                 .height(56.dp)
-                .padding(vertical = 8.dp),
-            shape = MaterialTheme.shapes.medium
+                .padding(vertical = 8.dp)
         ) {
             Row(
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.Center
+                horizontalArrangement = Arrangement.Start
             ) {
-                Icon(painterResource(R.drawable.ic_launcher_background), contentDescription = null)
-                Spacer(Modifier.width(8.dp))
-                Text("Sign in with Apple")
+                Icon(painterResource(R.drawable.apple), contentDescription = null, tint = Color.Unspecified)
+                Text("Sign in with Apple",
+                    modifier = Modifier.weight(1f),
+                    textAlign = TextAlign.Center)
             }
         }
 
@@ -165,16 +163,24 @@ fun LoginScreen(
                 .fillMaxWidth()
                 .height(56.dp)
                 .padding(vertical = 8.dp),
-            shape = MaterialTheme.shapes.medium
         ) {
             Row(
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.Center
+                horizontalArrangement = Arrangement.Start
             ) {
-                Icon(painterResource(R.drawable.ic_launcher_background), contentDescription = null)
-                Spacer(Modifier.width(8.dp))
-                Text("Sign in with Facebook")
+                Icon(painterResource(R.drawable.facebook), contentDescription = null, tint = Color.Unspecified)
+                Text("Sign in with Facebook",
+                    modifier = Modifier.weight(1f),
+                    textAlign = TextAlign.Center)
             }
         }
     }
+}
+
+@Preview
+@Composable
+fun PreviewLoginScreen() {
+    LoginScreen(onBackClick = { },
+        onLoginSuccess = { },
+        onSignUpClick = { })
 }
