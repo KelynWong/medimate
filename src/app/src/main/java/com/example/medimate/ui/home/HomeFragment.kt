@@ -473,7 +473,6 @@ fun YearView(
                     Box(
                         modifier = Modifier
                             .aspectRatio(1f)
-                            .padding(2.dp)
                     ) {
                         if (isCurrentMonth) {
                             CalendarDay(
@@ -491,7 +490,7 @@ fun YearView(
                                     .alpha(0.3f),
                                 textAlign = TextAlign.Center,
                                 color = Color.Gray,
-                                fontSize = 12.sp
+                                fontSize = 18.sp
                             )
                         }
                     }
