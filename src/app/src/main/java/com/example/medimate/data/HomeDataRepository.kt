@@ -8,6 +8,8 @@ class HomeDataRepository {
     @RequiresApi(Build.VERSION_CODES.O)
     private val currentDate = LocalDate.now()
 
+    private val taskCompletionStatus = mutableMapOf<String, Boolean>()
+
     @RequiresApi(Build.VERSION_CODES.O)
     fun getTasksForDate(date: LocalDate): Map<TimeOfDay, List<MedicationTask>> {
         return mapOf(
@@ -61,6 +63,10 @@ class HomeDataRepository {
                 date = date
             )
         )
+    }
+
+    fun updateTaskCompletion(taskId: String, isCompleted: Boolean) {
+        taskCompletionStatus[taskId] = isCompleted
     }
 
     @RequiresApi(Build.VERSION_CODES.O)

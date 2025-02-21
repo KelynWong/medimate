@@ -53,4 +53,21 @@ class HomeViewModel : ViewModel() {
         _afternoonTasks.value = tasks[TimeOfDay.AFTERNOON] ?: emptyList()
         _nightTasks.value = tasks[TimeOfDay.NIGHT] ?: emptyList()
     }
+
+
+    fun updateTaskCompletion(taskId: String, isCompleted: Boolean) {
+        // Update the completion status in the repository
+        repository.updateTaskCompletion(taskId, isCompleted)
+
+        // Refresh the task lists to reflect the changes
+        refreshTasks()
+    }
+
+    private fun refreshTasks() {
+        val date = selectedDate.value
+        val tasks = repository.getTasksForDate(date)
+        _morningTasks.value = tasks[TimeOfDay.MORNING] ?: emptyList()
+        _afternoonTasks.value = tasks[TimeOfDay.AFTERNOON] ?: emptyList()
+        _nightTasks.value = tasks[TimeOfDay.NIGHT] ?: emptyList()
+    }
 }

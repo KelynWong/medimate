@@ -18,7 +18,6 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.pager.HorizontalPager
@@ -35,7 +34,6 @@ import androidx.compose.ui.unit.dp
 import com.example.medimate.data.CalendarView
 import com.example.medimate.data.MedicationTask
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -44,6 +42,7 @@ import com.example.medimate.data.HomeDataRepository
 import com.example.medimate.ui.theme.MediMateTheme
 import java.time.DayOfWeek
 import java.time.LocalDate
+import java.time.YearMonth
 import java.time.format.DateTimeFormatter
 import java.time.temporal.ChronoUnit
 import java.time.temporal.TemporalAdjusters
@@ -119,10 +118,16 @@ fun HomeScreen(homeViewModel: HomeViewModel) {
             CalendarView.YEAR -> YearView(
                 selectedMonth = homeViewModel.selectedDate.value.monthValue,
                 onMonthSelected = { month ->
-                    homeViewModel.setSelectedDate(LocalDate.of(LocalDate.now().year, month, 1))
+                    if (homeViewModel.selectedDate.value.monthValue != month) {
+                        val currentDay = homeViewModel.selectedDate.value.dayOfMonth
+                        val daysInNewMonth = YearMonth.of(LocalDate.now().year, month).lengthOfMonth()
+                        val validDay = currentDay.coerceAtMost(daysInNewMonth)
+                        homeViewModel.setSelectedDate(LocalDate.of(LocalDate.now().year, month, validDay))
+                    }
                 },
-                streakData = streakData,
-                selectedDate = homeViewModel.selectedDate.value
+                selectedDate = homeViewModel.selectedDate.value,
+                onDateSelected = homeViewModel::setSelectedDate,
+                streakData = streakData
             )
         }
 
@@ -131,7 +136,10 @@ fun HomeScreen(homeViewModel: HomeViewModel) {
         TasksList(
             morningTasks = homeViewModel.morningTasks.value,
             afternoonTasks = homeViewModel.afternoonTasks.value,
-            nightTasks = homeViewModel.nightTasks.value
+            nightTasks = homeViewModel.nightTasks.value,
+            onTaskCompleted = { taskId, isCompleted ->
+                homeViewModel.updateTaskCompletion(taskId, isCompleted)
+            }
         )
     }
 }
@@ -172,7 +180,8 @@ fun CalendarViewSelector(
             .fillMaxWidth()
             .clip(RoundedCornerShape(24.dp))
             .background(Color(0xFFE0E0E0))
-            .padding(4.dp)
+            .padding(4.dp),
+        horizontalArrangement = Arrangement.SpaceBetween
     ) {
         CalendarViewOption(
             text = "This week",
@@ -227,7 +236,7 @@ fun WeekView(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.SpaceEvenly
         ) {
-            DayOfWeek.values().forEach { day ->
+            DayOfWeek.entries.forEach { day ->
                 Text(
                     text = day.name.take(3),
                     modifier = Modifier.weight(1f),
@@ -332,7 +341,13 @@ fun MonthView(
 
 @RequiresApi(Build.VERSION_CODES.O)
 @Composable
-fun YearView(selectedMonth: Int, onMonthSelected: (Int) -> Unit, selectedDate: LocalDate, streakData: Map<LocalDate, Int>) {
+fun YearView(
+    selectedMonth: Int,
+    onMonthSelected: (Int) -> Unit,
+    selectedDate: LocalDate,
+    onDateSelected: (LocalDate) -> Unit,
+    streakData: Map<LocalDate, Int>
+) {
     val currentYear = LocalDate.now().year
     val months = (1..12).map { month -> LocalDate.of(currentYear, month, 1) }
 
@@ -341,12 +356,11 @@ fun YearView(selectedMonth: Int, onMonthSelected: (Int) -> Unit, selectedDate: L
         pageCount = { months.size }
     )
 
-    // Column headers for days of week
     Row(
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.SpaceEvenly
     ) {
-        DayOfWeek.values().forEach { day ->
+        DayOfWeek.entries.forEach { day ->
             Text(
                 text = day.name.take(3),
                 modifier = Modifier.weight(1f),
@@ -363,7 +377,10 @@ fun YearView(selectedMonth: Int, onMonthSelected: (Int) -> Unit, selectedDate: L
         CalendarMonth(
             month = months[page],
             selectedDate = selectedDate,
-            onDateSelected = { onMonthSelected(it.monthValue) },
+            onDateSelected = { date ->
+                onDateSelected(date)
+                onMonthSelected(date.monthValue)
+            },
             streakData = streakData
         )
     }
@@ -487,20 +504,25 @@ fun DateHeader(selectedDate: LocalDate) {
 fun TasksList(
     morningTasks: List<MedicationTask>,
     afternoonTasks: List<MedicationTask>,
-    nightTasks: List<MedicationTask>
+    nightTasks: List<MedicationTask>,
+    onTaskCompleted: (String, Boolean) -> Unit
 ) {
     val scrollState = rememberScrollState()
     Column (
         modifier = Modifier.verticalScroll(scrollState)
     ) {
-        TaskSection("Morning", morningTasks)
-        TaskSection("Afternoon", afternoonTasks)
-        TaskSection("Night", nightTasks)
+        TaskSection("Morning", morningTasks, onTaskCompleted)
+        TaskSection("Afternoon", afternoonTasks, onTaskCompleted)
+        TaskSection("Night", nightTasks, onTaskCompleted)
     }
 }
 
 @Composable
-fun TaskSection(title: String, tasks: List<MedicationTask>) {
+fun TaskSection(
+    title: String,
+    tasks: List<MedicationTask>,
+    onTaskCompleted: (String, Boolean) -> Unit
+) {
     Text(
         text = title,
         style = MaterialTheme.typography.titleMedium,
@@ -508,12 +530,15 @@ fun TaskSection(title: String, tasks: List<MedicationTask>) {
         modifier = Modifier.padding(vertical = 8.dp)
     )
     tasks.forEach { task ->
-        TaskItem(task)
+        TaskItem(task, onTaskCompleted)
     }
 }
 
 @Composable
-fun TaskItem(task: MedicationTask) {
+fun TaskItem(
+    task: MedicationTask,
+    onTaskCompleted: (String, Boolean) -> Unit = { _, _ -> }
+) {
     Card(
         modifier = Modifier
             .fillMaxWidth()
@@ -524,26 +549,23 @@ fun TaskItem(task: MedicationTask) {
     ) {
         Row(
             modifier = Modifier
-                .padding(16.dp)
+                .padding(8.dp)
                 .fillMaxWidth(),
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically
         ) {
             Text(task.title)
             if (task.hasCheckbox) {
-                if (task.isCompleted) {
-                    Icon(
-                        imageVector = Icons.Default.Check,
-                        contentDescription = "Completed",
-                        tint = Color.White
+                Checkbox(
+                    checked = task.isCompleted,
+                    onCheckedChange = { isChecked ->
+                        onTaskCompleted(task.id, isChecked)
+                    },
+                    colors = CheckboxDefaults.colors(
+                        checkedColor = MaterialTheme.colorScheme.primary,
+                        uncheckedColor = Color.Gray
                     )
-                } else {
-                    Box(
-                        modifier = Modifier
-                            .size(24.dp)
-                            .border(1.dp, Color.Gray, RoundedCornerShape(4.dp))
-                    )
-                }
+                )
             }
         }
     }
