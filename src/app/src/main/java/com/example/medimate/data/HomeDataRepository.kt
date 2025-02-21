@@ -25,14 +25,14 @@ class HomeDataRepository {
             MedicationTask(
                 id = "morning-${date}-1",
                 title = "Take Paracetamol",
-                isCompleted = date.isBefore(currentDate),
+                isCompleted = taskCompletionStatus["morning-${date}-1"] ?: date.isBefore(currentDate),
                 timeOfDay = TimeOfDay.MORNING,
                 date = date
             ),
             MedicationTask(
                 id = "morning-${date}-2",
                 title = "Drink 250ml Water",
-                isCompleted = date.isBefore(currentDate),
+                isCompleted = taskCompletionStatus["morning-${date}-2"] ?: date.isBefore(currentDate),
                 timeOfDay = TimeOfDay.MORNING,
                 date = date
             )
@@ -45,7 +45,7 @@ class HomeDataRepository {
             MedicationTask(
                 id = "afternoon-${date}-1",
                 title = "Take Vitamin C",
-                isCompleted = date.isBefore(currentDate),
+                isCompleted = taskCompletionStatus["afternoon-${date}-1"] ?: date.isBefore(currentDate),
                 timeOfDay = TimeOfDay.AFTERNOON,
                 date = date
             )
@@ -58,7 +58,7 @@ class HomeDataRepository {
             MedicationTask(
                 id = "night-${date}-1",
                 title = "Take Paracetamol",
-                isCompleted = date.isBefore(currentDate),
+                isCompleted = taskCompletionStatus["night-${date}-1"] ?: date.isBefore(currentDate),
                 timeOfDay = TimeOfDay.NIGHT,
                 date = date
             )
