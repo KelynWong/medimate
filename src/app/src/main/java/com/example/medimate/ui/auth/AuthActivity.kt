@@ -8,6 +8,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.example.medimate.MainActivity
+import com.example.medimate.ui.theme.MediMateTheme
 
 class AuthActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -17,29 +18,35 @@ class AuthActivity : ComponentActivity() {
 
             NavHost(navController, startDestination = "welcome") {
                 composable("welcome") {
-                    WelcomeScreen(
-                        onLoginClick = { navController.navigate("login") },
-                        onSignUpClick = { navController.navigate("signup") }
-                    )
+                    MediMateTheme {
+                        WelcomeScreen(
+                            onLoginClick = { navController.navigate("login") },
+                            onSignUpClick = { navController.navigate("signup") }
+                        )
+                    }
                 }
                 composable("login") {
-                    LoginScreen(
-                        onBackClick = { navController.navigateUp() },
-                        onLoginSuccess = {
-                            startActivity(Intent(this@AuthActivity, MainActivity::class.java))
-                            finish()
-                        },
-                        onSignUpClick = { navController.navigate("signup") }
-                    )
+                    MediMateTheme {
+                        LoginScreen(
+                            onBackClick = { navController.navigateUp() },
+                            onLoginSuccess = {
+                                startActivity(Intent(this@AuthActivity, MainActivity::class.java))
+                                finish()
+                            },
+                            onSignUpClick = { navController.navigate("signup") }
+                        )
+                    }
                 }
                 composable("signup") {
-                    SignUpScreen(
-                        onBackClick = { navController.navigateUp() },
-                        onSignUpSuccess = {
-                            startActivity(Intent(this@AuthActivity, MainActivity::class.java))
-                            finish()
-                        }
-                    )
+                    MediMateTheme {
+                        SignUpScreen(
+                            onBackClick = { navController.navigateUp() },
+                            onSignUpSuccess = {
+                                startActivity(Intent(this@AuthActivity, MainActivity::class.java))
+                                finish()
+                            }
+                        )
+                    }
                 }
             }
         }
