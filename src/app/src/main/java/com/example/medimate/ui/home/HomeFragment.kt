@@ -34,7 +34,6 @@ import androidx.compose.ui.unit.dp
 import com.example.medimate.data.CalendarView
 import com.example.medimate.data.MedicationTask
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Person
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -49,6 +48,17 @@ import java.time.format.TextStyle
 import java.time.temporal.ChronoUnit
 import java.time.temporal.TemporalAdjusters
 import java.util.Locale
+import android.content.Intent
+import android.provider.MediaStore
+import android.widget.Toast
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.material.icons.filled.ArrowDropDown
+import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.DateRange
+import androidx.compose.material.icons.filled.Settings
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.window.Dialog
 
 
 class HomeFragment : Fragment() {
@@ -166,8 +176,8 @@ fun Header() {
             )
         }
         Icon(
-            imageVector = Icons.Default.Person,
-            contentDescription = "Profile",
+            imageVector = Icons.Default.Settings,
+            contentDescription = "Settings",
             modifier = Modifier.size(40.dp)
         )
     }
@@ -558,7 +568,19 @@ fun CalendarDay(
 @RequiresApi(Build.VERSION_CODES.O)
 @Composable
 fun DateHeader(selectedDate: LocalDate) {
+    val context = LocalContext.current
     val dateFormatter = DateTimeFormatter.ofPattern("dd MMM, EEEE")
+
+    // Dialog state
+    val showTaskDialog = remember { mutableStateOf(false) }
+
+    // Camera launcher
+    val cameraLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.StartActivityForResult()
+    ) { result ->
+        // Handle camera result here
+    }
+
     Row(
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.SpaceBetween,
@@ -571,7 +593,14 @@ fun DateHeader(selectedDate: LocalDate) {
         )
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Button(
-                onClick = { /* TODO */ },
+                onClick = {
+                    val cameraIntent = Intent(MediaStore.ACTION_IMAGE_CAPTURE)
+                    if (cameraIntent.resolveActivity(context.packageManager) != null) {
+                        cameraLauncher.launch(cameraIntent)
+                    } else {
+                        Toast.makeText(context, "Cannot open camera", Toast.LENGTH_SHORT).show()
+                    }
+                },
                 colors = ButtonDefaults.buttonColors(
                     containerColor = Color(0xFF81D4FA)
                 )
@@ -579,12 +608,171 @@ fun DateHeader(selectedDate: LocalDate) {
                 Text("Add via 📷")
             }
             Button(
-                onClick = { /* TODO */ },
+                onClick = { showTaskDialog.value = true },
                 colors = ButtonDefaults.buttonColors(
                     containerColor = Color(0xFF81D4FA)
                 )
             ) {
                 Text("Add")
+            }
+        }
+    }
+
+    // Create New Task Dialog
+    if (showTaskDialog.value) {
+        CreateTaskDialog(
+            onDismiss = { showTaskDialog.value = false },
+            onTaskCreated = {
+                // Handle new task creation
+                showTaskDialog.value = false
+            }
+        )
+    }
+}
+
+@Composable
+fun CreateTaskDialog(onDismiss: () -> Unit, onTaskCreated: () -> Unit) {
+    val taskName = remember { mutableStateOf("") }
+    val startDate = remember { mutableStateOf<LocalDate?>(null) }
+    val endDate = remember { mutableStateOf<LocalDate?>(null) }
+    val timeOfDay = remember { mutableStateOf("Morning") }
+    val frequency = remember { mutableStateOf("Everyday") }
+
+    Dialog(onDismissRequest = onDismiss) {
+        Surface(
+            shape = RoundedCornerShape(8.dp),
+            color = Color.White
+        ) {
+            Column(modifier = Modifier.padding(16.dp)) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text(
+                        text = "Create New Task",
+                        style = MaterialTheme.typography.titleLarge
+                    )
+                    IconButton(onClick = onDismiss) {
+                        Icon(Icons.Default.Close, contentDescription = "Close")
+                    }
+                }
+
+                Spacer(modifier = Modifier.height(16.dp))
+
+                // Task name field
+                Text("Task name")
+                OutlinedTextField(
+                    value = taskName.value,
+                    onValueChange = { taskName.value = it },
+                    modifier = Modifier.fillMaxWidth()
+                )
+
+                Spacer(modifier = Modifier.height(16.dp))
+
+                // Date fields
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween
+                ) {
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text("Start date")
+                        OutlinedTextField(
+                            value = startDate.value?.toString() ?: "",
+                            onValueChange = {},
+                            readOnly = true,
+                            trailingIcon = {
+                                Icon(
+                                    imageVector = Icons.Default.DateRange,
+                                    contentDescription = "Select date"
+                                )
+                            },
+                            modifier = Modifier.fillMaxWidth()
+                        )
+                    }
+
+                    Spacer(modifier = Modifier.width(16.dp))
+
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text("End date")
+                        OutlinedTextField(
+                            value = endDate.value?.toString() ?: "",
+                            onValueChange = {},
+                            readOnly = true,
+                            trailingIcon = {
+                                Icon(
+                                    imageVector = Icons.Default.DateRange,
+                                    contentDescription = "Select date"
+                                )
+                            },
+                            modifier = Modifier.fillMaxWidth()
+                        )
+                    }
+                }
+
+                Spacer(modifier = Modifier.height(16.dp))
+
+                // Time of day dropdown
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically
+                ){
+                    Text(
+                        modifier = Modifier.weight(1F),
+                        text = "Time of day"
+                    )
+                    OutlinedTextField(
+                        value = timeOfDay.value,
+                        onValueChange = {},
+                        readOnly = true,
+                        trailingIcon = {
+                            Icon(
+                                imageVector = Icons.Default.ArrowDropDown,
+                                contentDescription = "Dropdown"
+                            )
+                        },
+                        modifier = Modifier.weight(2F)
+                    )
+                }
+
+
+                Spacer(modifier = Modifier.height(16.dp))
+
+                // Frequency dropdown
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text(
+                        modifier = Modifier.weight(1F),
+                        text = "Frequency"
+                    )
+                    OutlinedTextField(
+                        value = frequency.value,
+                        onValueChange = {},
+                        readOnly = true,
+                        trailingIcon = {
+                            Icon(
+                                imageVector = Icons.Default.ArrowDropDown,
+                                contentDescription = "Dropdown"
+                            )
+                        },
+                        modifier = Modifier.weight(2F)
+                    )
+                }
+
+                Spacer(modifier = Modifier.height(24.dp))
+
+                // Create button
+                Button(
+                    onClick = onTaskCreated,
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = Color(0xFF4FC3F7)
+                    ),
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Text("Create New")
+                }
             }
         }
     }
