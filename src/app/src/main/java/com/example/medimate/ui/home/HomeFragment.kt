@@ -11,7 +11,6 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.fragment.app.Fragment
-import androidx.lifecycle.ViewModelProvider
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.ComposeView
 import androidx.compose.foundation.background
@@ -31,8 +30,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
-import com.example.medimate.data.CalendarView
-import com.example.medimate.data.MedicationTask
+import com.example.medimate.model.CalendarView
+import com.example.medimate.model.MedicationTask
 import androidx.compose.material.icons.Icons
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.text.font.FontWeight
@@ -59,6 +58,10 @@ import androidx.compose.material.icons.filled.DateRange
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.window.Dialog
+import com.example.medimate.model.Frequency
+import com.example.medimate.model.TimeOfDay
+import java.time.Instant
+import java.time.ZoneId
 
 
 class HomeFragment : Fragment() {
@@ -71,9 +74,9 @@ class HomeFragment : Fragment() {
         container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View {
-        homeViewModel = ViewModelProvider(this).get(HomeViewModel::class.java)
+        val homeDataRepository = HomeDataRepository()
+        homeViewModel = HomeViewModel(homeDataRepository)
 
-        // Replace the traditional view with ComposeView
         val composeView = ComposeView(requireContext()).apply {
             setContent {
                 MediMateTheme {
@@ -95,7 +98,7 @@ class HomeFragment : Fragment() {
 @RequiresApi(Build.VERSION_CODES.O)
 @Composable
 fun HomeScreen(homeViewModel: HomeViewModel) {
-    val streakData = remember { HomeDataRepository().getStreakCount() }
+    val streakData = remember { homeViewModel.getStreakCount() }
 
     Column(
         modifier = Modifier
@@ -112,7 +115,6 @@ fun HomeScreen(homeViewModel: HomeViewModel) {
         when (homeViewModel.selectedView.value) {
             CalendarView.WEEK -> {
                 val selectedDate = homeViewModel.selectedDate.value
-                // Get start of the week (Monday) for the selected date
                 val startOfWeek = selectedDate.with(DayOfWeek.MONDAY)
                 val weekDays = (0..6).map { startOfWeek.plusDays(it.toLong()) }
 
@@ -145,7 +147,7 @@ fun HomeScreen(homeViewModel: HomeViewModel) {
         }
 
         Spacer(modifier = Modifier.height(16.dp))
-        DateHeader(homeViewModel.selectedDate.value)
+        DateHeader(homeViewModel.selectedDate.value, homeViewModel) // Pass the ViewModel here
         TasksList(
             morningTasks = homeViewModel.morningTasks.value,
             afternoonTasks = homeViewModel.afternoonTasks.value,
@@ -567,14 +569,12 @@ fun CalendarDay(
 
 @RequiresApi(Build.VERSION_CODES.O)
 @Composable
-fun DateHeader(selectedDate: LocalDate) {
+fun DateHeader(selectedDate: LocalDate, homeViewModel: HomeViewModel) {
     val context = LocalContext.current
     val dateFormatter = DateTimeFormatter.ofPattern("dd MMM, EEEE")
 
-    // Dialog state
     val showTaskDialog = remember { mutableStateOf(false) }
 
-    // Camera launcher
     val cameraLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.StartActivityForResult()
     ) { result ->
@@ -618,25 +618,30 @@ fun DateHeader(selectedDate: LocalDate) {
         }
     }
 
-    // Create New Task Dialog
     if (showTaskDialog.value) {
         CreateTaskDialog(
             onDismiss = { showTaskDialog.value = false },
             onTaskCreated = {
                 // Handle new task creation
                 showTaskDialog.value = false
-            }
+            },
+            homeViewModel = homeViewModel
         )
     }
 }
 
+@RequiresApi(Build.VERSION_CODES.O)
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun CreateTaskDialog(onDismiss: () -> Unit, onTaskCreated: () -> Unit) {
+fun CreateTaskDialog(onDismiss: () -> Unit, onTaskCreated: () -> Unit, homeViewModel: HomeViewModel) {
     val taskName = remember { mutableStateOf("") }
     val startDate = remember { mutableStateOf<LocalDate?>(null) }
     val endDate = remember { mutableStateOf<LocalDate?>(null) }
-    val timeOfDay = remember { mutableStateOf("Morning") }
-    val frequency = remember { mutableStateOf("Everyday") }
+    val selectedTimeOfDay = remember { mutableStateOf(TimeOfDay.MORNING) }
+    val selectedFrequency = remember { mutableStateOf(Frequency.DAILY) }
+
+    val showStartDatePicker = remember { mutableStateOf(false) }
+    val showEndDatePicker = remember { mutableStateOf(false) }
 
     Dialog(onDismissRequest = onDismiss) {
         Surface(
@@ -682,10 +687,12 @@ fun CreateTaskDialog(onDismiss: () -> Unit, onTaskCreated: () -> Unit) {
                             onValueChange = {},
                             readOnly = true,
                             trailingIcon = {
-                                Icon(
-                                    imageVector = Icons.Default.DateRange,
-                                    contentDescription = "Select date"
-                                )
+                                IconButton(onClick = { showStartDatePicker.value = true }) {
+                                    Icon(
+                                        imageVector = Icons.Default.DateRange,
+                                        contentDescription = "Select start date"
+                                    )
+                                }
                             },
                             modifier = Modifier.fillMaxWidth()
                         )
@@ -700,10 +707,12 @@ fun CreateTaskDialog(onDismiss: () -> Unit, onTaskCreated: () -> Unit) {
                             onValueChange = {},
                             readOnly = true,
                             trailingIcon = {
-                                Icon(
-                                    imageVector = Icons.Default.DateRange,
-                                    contentDescription = "Select date"
-                                )
+                                IconButton(onClick = { showEndDatePicker.value = true }) {
+                                    Icon(
+                                        imageVector = Icons.Default.DateRange,
+                                        contentDescription = "Select end date"
+                                    )
+                                }
                             },
                             modifier = Modifier.fillMaxWidth()
                         )
@@ -712,68 +721,145 @@ fun CreateTaskDialog(onDismiss: () -> Unit, onTaskCreated: () -> Unit) {
 
                 Spacer(modifier = Modifier.height(16.dp))
 
-                // Time of day dropdown
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    verticalAlignment = Alignment.CenterVertically
-                ){
-                    Text(
-                        modifier = Modifier.weight(1F),
-                        text = "Time of day"
-                    )
+                // Time of Day Dropdown
+                Text("Time of Day")
+                var expandedTimeOfDay by remember { mutableStateOf(false) }
+                Box {
                     OutlinedTextField(
-                        value = timeOfDay.value,
+                        value = selectedTimeOfDay.value.name,
                         onValueChange = {},
                         readOnly = true,
                         trailingIcon = {
-                            Icon(
-                                imageVector = Icons.Default.ArrowDropDown,
-                                contentDescription = "Dropdown"
-                            )
+                            IconButton(onClick = { expandedTimeOfDay = true }) {
+                                Icon(Icons.Default.ArrowDropDown, contentDescription = "Dropdown")
+                            }
                         },
-                        modifier = Modifier.weight(2F)
+                        modifier = Modifier.fillMaxWidth()
                     )
+                    DropdownMenu(
+                        expanded = expandedTimeOfDay,
+                        onDismissRequest = { expandedTimeOfDay = false }
+                    ) {
+                        TimeOfDay.entries.forEach { timeOfDay ->
+                            DropdownMenuItem(
+                                text = { Text(timeOfDay.name) },
+                                onClick = {
+                                    selectedTimeOfDay.value = timeOfDay
+                                    expandedTimeOfDay = false
+                                }
+                            )
+                        }
+                    }
                 }
-
 
                 Spacer(modifier = Modifier.height(16.dp))
 
-                // Frequency dropdown
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Text(
-                        modifier = Modifier.weight(1F),
-                        text = "Frequency"
-                    )
+                // Frequency Dropdown
+                Text("Frequency")
+                var expandedFrequency by remember { mutableStateOf(false) }
+                Box {
                     OutlinedTextField(
-                        value = frequency.value,
+                        value = selectedFrequency.value.name,
                         onValueChange = {},
                         readOnly = true,
                         trailingIcon = {
-                            Icon(
-                                imageVector = Icons.Default.ArrowDropDown,
-                                contentDescription = "Dropdown"
-                            )
+                            IconButton(onClick = { expandedFrequency = true }) {
+                                Icon(Icons.Default.ArrowDropDown, contentDescription = "Dropdown")
+                            }
                         },
-                        modifier = Modifier.weight(2F)
+                        modifier = Modifier.fillMaxWidth()
                     )
+                    DropdownMenu(
+                        expanded = expandedFrequency,
+                        onDismissRequest = { expandedFrequency = false }
+                    ) {
+                        Frequency.entries.forEach { frequency ->
+                            DropdownMenuItem(
+                                text = { Text(frequency.name) },
+                                onClick = {
+                                    selectedFrequency.value = frequency
+                                    expandedFrequency = false
+                                }
+                            )
+                        }
+                    }
                 }
 
                 Spacer(modifier = Modifier.height(24.dp))
 
                 // Create button
                 Button(
-                    onClick = onTaskCreated,
-                    colors = ButtonDefaults.buttonColors(
-                        containerColor = Color(0xFF4FC3F7)
-                    ),
+                    onClick = {
+                        val newTask = MedicationTask(
+                            id = "${selectedTimeOfDay.value}-${startDate.value}-new",
+                            title = taskName.value,
+                            timeOfDay = selectedTimeOfDay.value,
+                            date = startDate.value ?: LocalDate.now()
+                        )
+                        homeViewModel.addTask(newTask)
+                        onTaskCreated()
+                        onDismiss()
+                    },
+                    colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF4FC3F7)),
                     modifier = Modifier.fillMaxWidth()
                 ) {
                     Text("Create New")
                 }
             }
+        }
+    }
+
+    if (showStartDatePicker.value) {
+        val datePickerState = rememberDatePickerState()
+
+        DatePickerDialog(
+            onDismissRequest = { showStartDatePicker.value = false },
+            confirmButton = {
+                TextButton(onClick = {
+                    datePickerState.selectedDateMillis?.let {
+                        startDate.value = Instant.ofEpochMilli(it)
+                            .atZone(ZoneId.systemDefault())
+                            .toLocalDate()
+                    }
+                    showStartDatePicker.value = false
+                }) {
+                    Text("OK")
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { showStartDatePicker.value = false }) {
+                    Text("Cancel")
+                }
+            }
+        ) {
+            DatePicker(state = datePickerState)
+        }
+    }
+
+    if (showEndDatePicker.value) {
+        val datePickerState = rememberDatePickerState()
+
+        DatePickerDialog(
+            onDismissRequest = { showEndDatePicker.value = false },
+            confirmButton = {
+                TextButton(onClick = {
+                    datePickerState.selectedDateMillis?.let {
+                        endDate.value = Instant.ofEpochMilli(it)
+                            .atZone(ZoneId.systemDefault())
+                            .toLocalDate()
+                    }
+                    showEndDatePicker.value = false
+                }) {
+                    Text("OK")
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { showEndDatePicker.value = false }) {
+                    Text("Cancel")
+                }
+            }
+        ) {
+            DatePicker(state = datePickerState)
         }
     }
 }
@@ -853,5 +939,5 @@ fun TaskItem(
 @Preview
 @Composable
 fun PreviewHomeScreen() {
-    HomeScreen(homeViewModel = HomeViewModel()) // Use default or mock ViewModel for preview
+    HomeScreen(homeViewModel = HomeViewModel(HomeDataRepository()))
 }
