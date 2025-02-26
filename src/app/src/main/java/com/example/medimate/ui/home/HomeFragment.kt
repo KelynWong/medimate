@@ -893,8 +893,23 @@ fun TaskSection(
         color = Color.Gray,
         modifier = Modifier.padding(vertical = 8.dp)
     )
-    tasks.forEach { task ->
-        TaskItem(task, onTaskCompleted)
+    if (tasks.isEmpty()) {
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(vertical = 4.dp),
+            contentAlignment = Alignment.Center
+        ) {
+            Text(
+                text = "No task",
+                style = MaterialTheme.typography.bodyMedium,
+                color = Color.Gray
+            )
+        }
+    } else {
+        tasks.forEach { task ->
+            TaskItem(task, onTaskCompleted)
+        }
     }
 }
 
