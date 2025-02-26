@@ -20,17 +20,29 @@ class HomeViewModel(private val repository: HomeDataRepository) : ViewModel() {
     private val _selectedView = mutableStateOf(CalendarView.WEEK)
     val selectedView: State<CalendarView> = _selectedView
 
-    private val _morningTasks = mutableStateOf<List<MedicationTask>>(emptyList())
+    private val _morningTasks = mutableStateOf(listOf<MedicationTask>())
     val morningTasks: State<List<MedicationTask>> = _morningTasks
 
-    private val _afternoonTasks = mutableStateOf<List<MedicationTask>>(emptyList())
+    private val _afternoonTasks = mutableStateOf(listOf<MedicationTask>())
     val afternoonTasks: State<List<MedicationTask>> = _afternoonTasks
 
-    private val _nightTasks = mutableStateOf<List<MedicationTask>>(emptyList())
+    private val _nightTasks = mutableStateOf(listOf<MedicationTask>())
     val nightTasks: State<List<MedicationTask>> = _nightTasks
 
     init {
         loadTasksForSelectedDate()
+    }
+
+    fun updateTaskCompletion(taskId: String, isCompleted: Boolean) {
+        _morningTasks.value = _morningTasks.value.map { task ->
+            if (task.id == taskId) task.copy(isCompleted = isCompleted) else task
+        }
+        _afternoonTasks.value = _afternoonTasks.value.map { task ->
+            if (task.id == taskId) task.copy(isCompleted = isCompleted) else task
+        }
+        _nightTasks.value = _nightTasks.value.map { task ->
+            if (task.id == taskId) task.copy(isCompleted = isCompleted) else task
+        }
     }
 
     fun setSelectedDate(date: LocalDate) {
@@ -47,11 +59,6 @@ class HomeViewModel(private val repository: HomeDataRepository) : ViewModel() {
         _morningTasks.value = tasks[TimeOfDay.MORNING] ?: emptyList()
         _afternoonTasks.value = tasks[TimeOfDay.AFTERNOON] ?: emptyList()
         _nightTasks.value = tasks[TimeOfDay.NIGHT] ?: emptyList()
-    }
-
-    fun updateTaskCompletion(taskId: String, isCompleted: Boolean) {
-        repository.updateTaskCompletion(taskId, isCompleted)
-        refreshTasks()
     }
 
     private fun refreshTasks() {
