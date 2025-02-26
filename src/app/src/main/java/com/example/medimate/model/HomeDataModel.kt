@@ -1,4 +1,4 @@
-package com.example.medimate.data
+package com.example.medimate.model
 
 import java.time.LocalDate
 
@@ -15,6 +15,12 @@ enum class TimeOfDay {
     MORNING,
     AFTERNOON,
     NIGHT
+}
+
+enum class Frequency {
+    DAILY,
+    ONCEAWEEK,
+    ONCEAMONTH
 }
 
 enum class CalendarView {
