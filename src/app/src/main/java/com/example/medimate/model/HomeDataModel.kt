@@ -12,15 +12,27 @@ data class MedicationTask(
 )
 
 enum class TimeOfDay {
-    MORNING,
-    AFTERNOON,
-    NIGHT
+    Morning,
+    Afternoon,
+    Night
 }
 
+data class CustomFrequency(
+    val days: Int
+)
+
 enum class Frequency {
-    DAILY,
-    ONCEAWEEK,
-    ONCEAMONTH
+    Daily,
+    Weekly,
+    Custom;
+
+    companion object {
+        fun getDisplayName(frequency: Frequency): String = when (frequency) {
+            Daily -> "Every day"
+            Weekly -> "Every week"
+            Custom -> "Custom interval"
+        }
+    }
 }
 
 enum class CalendarView {
@@ -28,9 +40,3 @@ enum class CalendarView {
     MONTH,
     YEAR
 }
-
-data class DayData(
-    val date: Int,
-    val hasStreak: Boolean = false,
-    val isSelected: Boolean = false
-)

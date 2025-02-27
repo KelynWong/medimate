@@ -2,6 +2,8 @@ package com.example.medimate.data
 
 import android.os.Build
 import androidx.annotation.RequiresApi
+import com.example.medimate.model.CustomFrequency
+import com.example.medimate.model.Frequency
 import com.example.medimate.model.MedicationTask
 import com.example.medimate.model.TimeOfDay
 import java.time.LocalDate
@@ -32,28 +34,28 @@ class HomeDataRepository {
                         id = "morning-${date}-1",
                         title = "Take Paracetamol",
                         isCompleted = taskCompletionStatus["morning-${date}-1"] ?: date.isBefore(currentDate),
-                        timeOfDay = TimeOfDay.MORNING,
+                        timeOfDay = TimeOfDay.Morning,
                         date = date
                     ),
                     MedicationTask(
                         id = "morning-${date}-2",
                         title = "Drink 250ml Water",
                         isCompleted = taskCompletionStatus["morning-${date}-2"] ?: date.isBefore(currentDate),
-                        timeOfDay = TimeOfDay.MORNING,
+                        timeOfDay = TimeOfDay.Morning,
                         date = date
                     ),
                     MedicationTask(
                         id = "afternoon-${date}-1",
                         title = "Take Vitamin C",
                         isCompleted = taskCompletionStatus["afternoon-${date}-1"] ?: date.isBefore(currentDate),
-                        timeOfDay = TimeOfDay.AFTERNOON,
+                        timeOfDay = TimeOfDay.Afternoon,
                         date = date
                     ),
                     MedicationTask(
                         id = "night-${date}-1",
                         title = "Take Paracetamol",
                         isCompleted = taskCompletionStatus["night-${date}-1"] ?: date.isBefore(currentDate),
-                        timeOfDay = TimeOfDay.NIGHT,
+                        timeOfDay = TimeOfDay.Night,
                         date = date
                     )
                 )
@@ -65,25 +67,25 @@ class HomeDataRepository {
     @RequiresApi(Build.VERSION_CODES.O)
     fun getTasksForDate(date: LocalDate): Map<TimeOfDay, List<MedicationTask>> {
         return mapOf(
-            TimeOfDay.MORNING to getMorningTasksForDate(date),
-            TimeOfDay.AFTERNOON to getAfternoonTasksForDate(date),
-            TimeOfDay.NIGHT to getNightTasksForDate(date)
+            TimeOfDay.Morning to getMorningTasksForDate(date),
+            TimeOfDay.Afternoon to getAfternoonTasksForDate(date),
+            TimeOfDay.Night to getNightTasksForDate(date)
         )
     }
 
     @RequiresApi(Build.VERSION_CODES.O)
     private fun getMorningTasksForDate(date: LocalDate): List<MedicationTask> {
-        return tasks.filter { it.date == date && it.timeOfDay == TimeOfDay.MORNING }
+        return tasks.filter { it.date == date && it.timeOfDay == TimeOfDay.Morning }
     }
 
     @RequiresApi(Build.VERSION_CODES.O)
     private fun getAfternoonTasksForDate(date: LocalDate): List<MedicationTask> {
-        return tasks.filter { it.date == date && it.timeOfDay == TimeOfDay.AFTERNOON }
+        return tasks.filter { it.date == date && it.timeOfDay == TimeOfDay.Afternoon }
     }
 
     @RequiresApi(Build.VERSION_CODES.O)
     private fun getNightTasksForDate(date: LocalDate): List<MedicationTask> {
-        return tasks.filter { it.date == date && it.timeOfDay == TimeOfDay.NIGHT }
+        return tasks.filter { it.date == date && it.timeOfDay == TimeOfDay.Night }
     }
 
     fun updateTaskCompletion(taskId: String, isCompleted: Boolean) {
@@ -96,31 +98,33 @@ class HomeDataRepository {
     }
 
     @RequiresApi(Build.VERSION_CODES.O)
-    fun getStreakCount(): Map<LocalDate, Int> {
-        val streakMap = mutableMapOf<LocalDate, Int>()
-        val completedTasksByDate = tasks
-            .filter { it.isCompleted }
-            .groupBy { it.date }
-            .mapValues { (_, tasks) -> tasks.size } // Count completed tasks per day
+    fun addRepeatedTasks(
+        title: String,
+        startDate: LocalDate,
+        endDate: LocalDate,
+        timeOfDay: TimeOfDay,
+        frequency: Frequency,
+        customFrequency: CustomFrequency? = null
+    ) {
+        var currentDate = startDate
+        while (!currentDate.isAfter(endDate)) {
+            val taskId = "${timeOfDay.name}-$currentDate-$title"
+            val task = MedicationTask(
+                id = taskId,
+                title = title,
+                timeOfDay = timeOfDay,
+                date = currentDate,
+                isCompleted = false,
+                hasCheckbox = true
+            )
+            tasks.add(task)
 
-        var streakCount = 0
-        var lastDate: LocalDate? = null
-
-        completedTasksByDate.keys.sorted().forEach { date ->
-            if (completedTasksByDate[date]!! >= 3) { // Only count days with 3+ completed tasks
-                if (lastDate == null || lastDate!!.plusDays(1) == date) {
-                    streakCount++
-                } else {
-                    streakCount = 1 // Reset streak if the day is not consecutive
-                }
-                streakMap[date] = streakCount
-            } else {
-                streakCount = 0 // Reset if the day doesn't have enough completed tasks
+            currentDate = when (frequency) {
+                Frequency.Daily -> currentDate.plusDays(1)
+                Frequency.Weekly -> currentDate.plusWeeks(1)
+                Frequency.Custom -> currentDate.plusDays(customFrequency?.days?.toLong() ?: 1)
             }
-            lastDate = date
         }
-
-        return streakMap
     }
 
     fun addTask(task: MedicationTask) {

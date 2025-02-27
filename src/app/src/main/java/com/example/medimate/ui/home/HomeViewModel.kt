@@ -9,9 +9,11 @@ import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import com.example.medimate.model.CalendarView
 import com.example.medimate.data.HomeDataRepository
+import com.example.medimate.model.Frequency
 import com.example.medimate.model.MedicationTask
 import com.example.medimate.model.TimeOfDay
 import java.time.LocalDate
+import com.example.medimate.model.CustomFrequency
 
 @RequiresApi(Build.VERSION_CODES.O)
 class HomeViewModel(private val repository: HomeDataRepository) : ViewModel() {
@@ -66,9 +68,9 @@ class HomeViewModel(private val repository: HomeDataRepository) : ViewModel() {
 
     private fun loadTasksForSelectedDate() {
         val tasks = repository.getTasksForDate(_selectedDate.value)
-        _morningTasks.value = tasks[TimeOfDay.MORNING] ?: emptyList()
-        _afternoonTasks.value = tasks[TimeOfDay.AFTERNOON] ?: emptyList()
-        _nightTasks.value = tasks[TimeOfDay.NIGHT] ?: emptyList()
+        _morningTasks.value = tasks[TimeOfDay.Morning] ?: emptyList()
+        _afternoonTasks.value = tasks[TimeOfDay.Afternoon] ?: emptyList()
+        _nightTasks.value = tasks[TimeOfDay.Night] ?: emptyList()
     }
 
     @RequiresApi(Build.VERSION_CODES.O)
@@ -84,9 +86,23 @@ class HomeViewModel(private val repository: HomeDataRepository) : ViewModel() {
     private fun refreshTasks() {
         val date = selectedDate.value
         val tasks = repository.getTasksForDate(date)
-        _morningTasks.value = tasks[TimeOfDay.MORNING] ?: emptyList()
-        _afternoonTasks.value = tasks[TimeOfDay.AFTERNOON] ?: emptyList()
-        _nightTasks.value = tasks[TimeOfDay.NIGHT] ?: emptyList()
+        _morningTasks.value = tasks[TimeOfDay.Morning] ?: emptyList()
+        _afternoonTasks.value = tasks[TimeOfDay.Afternoon] ?: emptyList()
+        _nightTasks.value = tasks[TimeOfDay.Night] ?: emptyList()
+    }
+
+    @RequiresApi(Build.VERSION_CODES.O)
+    fun addRepeatedTasks(
+        title: String,
+        startDate: LocalDate,
+        endDate: LocalDate,
+        timeOfDay: TimeOfDay,
+        frequency: Frequency,
+        customFrequency: CustomFrequency? = null
+    ) {
+        repository.addRepeatedTasks(title, startDate, endDate, timeOfDay, frequency, customFrequency)
+        refreshTasks()
+        loadStreakData()
     }
 
     private fun loadStreakData() {

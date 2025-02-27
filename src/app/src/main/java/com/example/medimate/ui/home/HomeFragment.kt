@@ -52,17 +52,20 @@ import android.provider.MediaStore
 import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.compose.material.icons.filled.ArrowDropDown
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.DateRange
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.runtime.livedata.observeAsState
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.window.Dialog
 import com.example.medimate.model.Frequency
 import com.example.medimate.model.TimeOfDay
 import java.time.Instant
 import java.time.ZoneId
+import com.example.medimate.model.CustomFrequency
 
 
 class HomeFragment : Fragment() {
@@ -660,13 +663,20 @@ fun DateHeader(selectedDate: LocalDate, homeViewModel: HomeViewModel) {
 @Composable
 fun CreateTaskDialog(onDismiss: () -> Unit, onTaskCreated: () -> Unit, homeViewModel: HomeViewModel) {
     val taskName = remember { mutableStateOf("") }
+    val isRepeatEnabled = remember { mutableStateOf(false) } // Toggle state
+
     val startDate = remember { mutableStateOf<LocalDate?>(null) }
     val endDate = remember { mutableStateOf<LocalDate?>(null) }
-    val selectedTimeOfDay = remember { mutableStateOf(TimeOfDay.MORNING) }
-    val selectedFrequency = remember { mutableStateOf(Frequency.DAILY) }
+    val selectedDate = remember { mutableStateOf<LocalDate?>(null) } // For non-repeating tasks
 
+    val selectedTimeOfDay = remember { mutableStateOf(TimeOfDay.Morning) }
+    val selectedFrequency = remember { mutableStateOf(Frequency.Daily) }
+
+    val showDatePicker = remember { mutableStateOf(false) }
     val showStartDatePicker = remember { mutableStateOf(false) }
     val showEndDatePicker = remember { mutableStateOf(false) }
+
+    val customDays = remember { mutableStateOf(2) } // Default to 2 days for custom frequency
 
     Dialog(onDismissRequest = onDismiss) {
         Surface(
@@ -674,6 +684,7 @@ fun CreateTaskDialog(onDismiss: () -> Unit, onTaskCreated: () -> Unit, homeViewM
             color = Color.White
         ) {
             Column(modifier = Modifier.padding(16.dp)) {
+                // Header
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.SpaceBetween,
@@ -688,7 +699,7 @@ fun CreateTaskDialog(onDismiss: () -> Unit, onTaskCreated: () -> Unit, homeViewM
                     }
                 }
 
-                Spacer(modifier = Modifier.height(16.dp))
+                Spacer(modifier = Modifier.height(8.dp))
 
                 // Task name field
                 Text("Task name")
@@ -698,70 +709,122 @@ fun CreateTaskDialog(onDismiss: () -> Unit, onTaskCreated: () -> Unit, homeViewM
                     modifier = Modifier.fillMaxWidth()
                 )
 
-                Spacer(modifier = Modifier.height(16.dp))
+                Spacer(modifier = Modifier.height(8.dp))
 
-                // Date fields
+                // Repeat Toggle
                 Row(
                     modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Column(modifier = Modifier.weight(1f)) {
-                        Text("Start date")
-                        OutlinedTextField(
-                            value = startDate.value?.toString() ?: "",
-                            onValueChange = {},
-                            readOnly = true,
-                            trailingIcon = {
-                                IconButton(onClick = { showStartDatePicker.value = true }) {
-                                    Icon(
-                                        imageVector = Icons.Default.DateRange,
-                                        contentDescription = "Select start date"
-                                    )
-                                }
-                            },
-                            modifier = Modifier.fillMaxWidth()
-                        )
-                    }
-
-                    Spacer(modifier = Modifier.width(16.dp))
-
-                    Column(modifier = Modifier.weight(1f)) {
-                        Text("End date")
-                        OutlinedTextField(
-                            value = endDate.value?.toString() ?: "",
-                            onValueChange = {},
-                            readOnly = true,
-                            trailingIcon = {
-                                IconButton(onClick = { showEndDatePicker.value = true }) {
-                                    Icon(
-                                        imageVector = Icons.Default.DateRange,
-                                        contentDescription = "Select end date"
-                                    )
-                                }
-                            },
-                            modifier = Modifier.fillMaxWidth()
-                        )
-                    }
+                    Text("Repeat Task")
+                    Switch(
+                        checked = isRepeatEnabled.value,
+                        onCheckedChange = { isRepeatEnabled.value = it }
+                    )
                 }
 
-                Spacer(modifier = Modifier.height(16.dp))
+                Spacer(modifier = Modifier.height(8.dp))
+
+                // Conditional UI based on Repeat Toggle
+                if (isRepeatEnabled.value) {
+                    // Start and End Date Fields
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween
+                    ) {
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text("Start date")
+                            OutlinedTextField(
+                                value = startDate.value?.toString() ?: "",
+                                onValueChange = {},
+                                readOnly = true,
+                                trailingIcon = {
+                                    IconButton(onClick = { showStartDatePicker.value = true }) {
+                                        Icon(
+                                            imageVector = Icons.Default.DateRange,
+                                            contentDescription = "Select start date"
+                                        )
+                                    }
+                                },
+                                modifier = Modifier.fillMaxWidth()
+                            )
+                        }
+
+                        Spacer(modifier = Modifier.width(8.dp))
+
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text("End date")
+                            OutlinedTextField(
+                                value = endDate.value?.toString() ?: "",
+                                onValueChange = {},
+                                readOnly = true,
+                                trailingIcon = {
+                                    IconButton(onClick = { showEndDatePicker.value = true }) {
+                                        Icon(
+                                            imageVector = Icons.Default.DateRange,
+                                            contentDescription = "Select end date"
+                                        )
+                                    }
+                                },
+                                modifier = Modifier.fillMaxWidth()
+                            )
+                        }
+                    }
+
+                    Spacer(modifier = Modifier.height(8.dp))
+
+                    // Frequency Dropdown
+                    FrequencySelector(
+                        frequency = selectedFrequency.value,
+                        customDays = customDays.value,
+                        onFrequencyChange = { selectedFrequency.value = it },
+                        onCustomDaysChange = { customDays.value = it }
+                    )
+
+                    Spacer(modifier = Modifier.height(8.dp))
+                } else {
+                    // Single Date Field
+                    Text("Date")
+                    OutlinedTextField(
+                        value = selectedDate.value?.toString() ?: "",
+                        onValueChange = {},
+                        readOnly = true,
+                        trailingIcon = {
+                            IconButton(onClick = { showDatePicker.value = true }) {
+                                Icon(
+                                    imageVector = Icons.Default.DateRange,
+                                    contentDescription = "Select date"
+                                )
+                            }
+                        },
+                        modifier = Modifier.fillMaxWidth()
+                    )
+
+                    Spacer(modifier = Modifier.height(8.dp))
+                }
 
                 // Time of Day Dropdown
                 Text("Time of Day")
                 var expandedTimeOfDay by remember { mutableStateOf(false) }
-                Box {
+                ExposedDropdownMenuBox(
+                    expanded = expandedTimeOfDay,
+                    onExpandedChange = { expandedTimeOfDay = it }
+                ) {
                     OutlinedTextField(
                         value = selectedTimeOfDay.value.name,
                         onValueChange = {},
                         readOnly = true,
                         trailingIcon = {
-                            IconButton(onClick = { expandedTimeOfDay = true }) {
-                                Icon(Icons.Default.ArrowDropDown, contentDescription = "Dropdown")
-                            }
+                            ExposedDropdownMenuDefaults.TrailingIcon(expanded = expandedTimeOfDay)
                         },
-                        modifier = Modifier.fillMaxWidth()
+                        colors = ExposedDropdownMenuDefaults.outlinedTextFieldColors(),
+                        modifier = Modifier
+                            .menuAnchor(type = MenuAnchorType.PrimaryNotEditable, enabled = true)
+                            .fillMaxWidth()
                     )
-                    DropdownMenu(
+
+                    ExposedDropdownMenu(
                         expanded = expandedTimeOfDay,
                         onDismissRequest = { expandedTimeOfDay = false }
                     ) {
@@ -779,49 +842,30 @@ fun CreateTaskDialog(onDismiss: () -> Unit, onTaskCreated: () -> Unit, homeViewM
 
                 Spacer(modifier = Modifier.height(16.dp))
 
-                // Frequency Dropdown
-                Text("Frequency")
-                var expandedFrequency by remember { mutableStateOf(false) }
-                Box {
-                    OutlinedTextField(
-                        value = selectedFrequency.value.name,
-                        onValueChange = {},
-                        readOnly = true,
-                        trailingIcon = {
-                            IconButton(onClick = { expandedFrequency = true }) {
-                                Icon(Icons.Default.ArrowDropDown, contentDescription = "Dropdown")
-                            }
-                        },
-                        modifier = Modifier.fillMaxWidth()
-                    )
-                    DropdownMenu(
-                        expanded = expandedFrequency,
-                        onDismissRequest = { expandedFrequency = false }
-                    ) {
-                        Frequency.entries.forEach { frequency ->
-                            DropdownMenuItem(
-                                text = { Text(frequency.name) },
-                                onClick = {
-                                    selectedFrequency.value = frequency
-                                    expandedFrequency = false
-                                }
-                            )
-                        }
-                    }
-                }
-
-                Spacer(modifier = Modifier.height(24.dp))
-
                 // Create button
                 Button(
                     onClick = {
-                        val newTask = MedicationTask(
-                            id = "${selectedTimeOfDay.value}-${startDate.value}-new",
-                            title = taskName.value,
-                            timeOfDay = selectedTimeOfDay.value,
-                            date = startDate.value ?: LocalDate.now()
-                        )
-                        homeViewModel.addTask(newTask)
+                        if (isRepeatEnabled.value) {
+                            // Add multiple tasks based on repeat logic
+                            homeViewModel.addRepeatedTasks(
+                                title = taskName.value,
+                                startDate = startDate.value ?: LocalDate.now(),
+                                endDate = endDate.value ?: LocalDate.now(),
+                                timeOfDay = selectedTimeOfDay.value,
+                                frequency = selectedFrequency.value,
+                                customFrequency = if (selectedFrequency.value == Frequency.Custom)
+                                    CustomFrequency(customDays.value) else null
+                            )
+                        } else {
+                            // Add a single task
+                            val newTask = MedicationTask(
+                                id = "${selectedTimeOfDay.value}-${selectedDate.value}-new",
+                                title = taskName.value,
+                                timeOfDay = selectedTimeOfDay.value,
+                                date = selectedDate.value ?: LocalDate.now()
+                            )
+                            homeViewModel.addTask(newTask)
+                        }
                         onTaskCreated()
                         onDismiss()
                     },
@@ -831,6 +875,33 @@ fun CreateTaskDialog(onDismiss: () -> Unit, onTaskCreated: () -> Unit, homeViewM
                     Text("Create New")
                 }
             }
+        }
+    }
+
+    if (showDatePicker.value) {
+        val datePickerState = rememberDatePickerState()
+
+        DatePickerDialog(
+            onDismissRequest = { showDatePicker.value = false },
+            confirmButton = {
+                TextButton(onClick = {
+                    datePickerState.selectedDateMillis?.let {
+                        selectedDate.value = Instant.ofEpochMilli(it)
+                            .atZone(ZoneId.systemDefault())
+                            .toLocalDate()
+                    }
+                    showDatePicker.value = false
+                }) {
+                    Text("OK")
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { showDatePicker.value = false }) {
+                    Text("Cancel")
+                }
+            }
+        ) {
+            DatePicker(state = datePickerState)
         }
     }
 
@@ -885,6 +956,83 @@ fun CreateTaskDialog(onDismiss: () -> Unit, onTaskCreated: () -> Unit, homeViewM
             }
         ) {
             DatePicker(state = datePickerState)
+        }
+    }
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun FrequencySelector(
+    frequency: Frequency,
+    customDays: Int,
+    onFrequencyChange: (Frequency) -> Unit,
+    onCustomDaysChange: (Int) -> Unit
+) {
+    var expanded by remember { mutableStateOf(false) }
+
+    Column {
+        // Frequency dropdown
+        Text("Frequency")
+        ExposedDropdownMenuBox(
+            expanded = expanded,
+            onExpandedChange = { expanded = it }
+        ) {
+            OutlinedTextField(
+                value = Frequency.getDisplayName(frequency),
+                onValueChange = {},
+                readOnly = true,
+                trailingIcon = {
+                    ExposedDropdownMenuDefaults.TrailingIcon(expanded = expanded)
+                },
+                colors = ExposedDropdownMenuDefaults.outlinedTextFieldColors(),
+                modifier = Modifier
+                    .menuAnchor(type = MenuAnchorType.PrimaryNotEditable, enabled = true)
+                    .fillMaxWidth()
+            )
+
+            ExposedDropdownMenu(
+                expanded = expanded,
+                onDismissRequest = { expanded = false }
+            ) {
+                Frequency.entries.forEach { frequencyOption ->
+                    DropdownMenuItem(
+                        text = { Text(Frequency.getDisplayName(frequencyOption)) },
+                        onClick = {
+                            onFrequencyChange(frequencyOption)
+                            expanded = false
+                        }
+                    )
+                }
+            }
+        }
+
+        // Custom frequency input
+        AnimatedVisibility(visible = frequency == Frequency.Custom) {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(top = 8.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text(
+                    text = "Every",
+                    modifier = Modifier.padding(end = 8.dp)
+                )
+                OutlinedTextField(
+                    value = customDays.toString(),
+                    onValueChange = { value ->
+                        value.toIntOrNull()?.let {
+                            if (it > 0) onCustomDaysChange(it)
+                        }
+                    },
+                    modifier = Modifier.width(64.dp),
+                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number)
+                )
+                Text(
+                    text = "days",
+                    modifier = Modifier.padding(start = 8.dp)
+                )
+            }
         }
     }
 }
