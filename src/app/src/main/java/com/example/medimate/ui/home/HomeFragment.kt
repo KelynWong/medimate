@@ -56,6 +56,7 @@ import androidx.compose.material.icons.filled.ArrowDropDown
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.DateRange
 import androidx.compose.material.icons.filled.Settings
+import androidx.compose.runtime.livedata.observeAsState
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.window.Dialog
 import com.example.medimate.model.Frequency
@@ -98,7 +99,7 @@ class HomeFragment : Fragment() {
 @RequiresApi(Build.VERSION_CODES.O)
 @Composable
 fun HomeScreen(homeViewModel: HomeViewModel) {
-    val streakData = remember { homeViewModel.getStreakCount() }
+    val streakData by homeViewModel.streakData.observeAsState(emptyMap())
 
     Column(
         modifier = Modifier
@@ -122,13 +123,15 @@ fun HomeScreen(homeViewModel: HomeViewModel) {
                     selectedDate = selectedDate,
                     onDateSelected = homeViewModel::setSelectedDate,
                     streakData = streakData,
-                    weekDays = weekDays
+                    weekDays = weekDays,
+                    homeViewModel = homeViewModel
                 )
             }
             CalendarView.MONTH -> MonthView(
                 selectedDate = homeViewModel.selectedDate.value,
                 onDateSelected = homeViewModel::setSelectedDate,
-                streakData = streakData
+                streakData = streakData,
+                homeViewModel = homeViewModel
             )
             CalendarView.YEAR -> YearView(
                 selectedMonth = homeViewModel.selectedDate.value.monthValue,
@@ -142,7 +145,8 @@ fun HomeScreen(homeViewModel: HomeViewModel) {
                 },
                 selectedDate = homeViewModel.selectedDate.value,
                 onDateSelected = homeViewModel::setSelectedDate,
-                streakData = streakData
+                streakData = streakData,
+                homeViewModel = homeViewModel
             )
         }
 
@@ -243,7 +247,8 @@ fun WeekView(
     selectedDate: LocalDate,
     onDateSelected: (LocalDate) -> Unit,
     streakData: Map<LocalDate, Int>,
-    weekDays: List<LocalDate>
+    weekDays: List<LocalDate>,
+    homeViewModel: HomeViewModel
 ) {
     Column(modifier = Modifier.fillMaxWidth()) {  // Add Column wrapper
         // Column headers for days of week
@@ -270,10 +275,12 @@ fun WeekView(
         ) {
             items(weekDays.size) { index ->
                 val date = weekDays[index]
+                val tasksForDate = homeViewModel.getTasksForDate(date)
                 CalendarDay(
                     date = date,
                     isSelected = date == selectedDate,
                     streakCount = streakData[date],
+                    tasks = tasksForDate,
                     onClick = { onDateSelected(date) }
                 )
             }
@@ -286,7 +293,8 @@ fun WeekView(
 fun MonthView(
     selectedDate: LocalDate,
     onDateSelected: (LocalDate) -> Unit,
-    streakData: Map<LocalDate, Int>
+    streakData: Map<LocalDate, Int>,
+    homeViewModel: HomeViewModel
 ) {
     val month = selectedDate.month
     val year = selectedDate.year
@@ -361,10 +369,12 @@ fun MonthView(
                         .aspectRatio(1f)
                 ) {
                     if (isCurrentMonth) {
+                        val tasksForDate = homeViewModel.getTasksForDate(date)
                         CalendarDay(
                             date = date,
                             isSelected = date == selectedDate,
                             streakCount = streakData[date],
+                            tasks = tasksForDate,
                             onClick = { onDateSelected(date) }
                         )
                     } else {
@@ -392,7 +402,8 @@ fun YearView(
     onMonthSelected: (Int) -> Unit,
     selectedDate: LocalDate,
     onDateSelected: (LocalDate) -> Unit,
-    streakData: Map<LocalDate, Int>
+    streakData: Map<LocalDate, Int>,
+    homeViewModel: HomeViewModel
 ) {
     val currentYear = LocalDate.now().year
     val months = (1..12).map { month -> LocalDate.of(currentYear, month, 1) }
@@ -487,10 +498,12 @@ fun YearView(
                             .aspectRatio(1f)
                     ) {
                         if (isCurrentMonth) {
+                            val tasksForDate = homeViewModel.getTasksForDate(date)
                             CalendarDay(
                                 date = date,
                                 isSelected = date == selectedDate,
                                 streakCount = streakData[date],
+                                tasks = tasksForDate,
                                 onClick = { onDateSelected(date) }
                             )
                         } else {
@@ -522,8 +535,20 @@ fun CalendarDay(
     date: LocalDate,
     isSelected: Boolean,
     streakCount: Int? = null,
-    onClick: () -> Unit
+    onClick: () -> Unit,
+    tasks: List<MedicationTask> = emptyList()
 ) {
+    val currentDate = LocalDate.now()
+
+    // Calculate background color based on task completion status and date
+    val backgroundColor = when {
+        date.isAfter(currentDate) -> Color.Transparent // Future dates are always transparent
+        tasks.isEmpty() -> Color.Transparent // No tasks
+        tasks.all { it.isCompleted } -> Color(0xFFB2DFBA) // Light green - all completed
+        tasks.none { it.isCompleted } -> Color(0xFFFFCDD2) // Light red - none completed
+        else -> Color(0xFFFFE0B2) // Light yellow - partially completed
+    }
+
     Box(
         modifier = Modifier
             .width(56.dp)
@@ -532,7 +557,7 @@ fun CalendarDay(
             .background(
                 when {
                     isSelected -> MaterialTheme.colorScheme.primary.copy(alpha = 0.2f)
-                    else -> Color.Transparent
+                    else -> backgroundColor
                 }
             )
             .border(
@@ -918,6 +943,9 @@ fun TaskItem(
     task: MedicationTask,
     onTaskCompleted: (String, Boolean) -> Unit = { _, _ -> }
 ) {
+    val currentDate = LocalDate.now()
+    val isTaskInFuture = task.date.isAfter(currentDate)
+
     Card(
         modifier = Modifier
             .fillMaxWidth()
@@ -938,11 +966,16 @@ fun TaskItem(
                 Checkbox(
                     checked = task.isCompleted,
                     onCheckedChange = { isChecked ->
-                        onTaskCompleted(task.id, isChecked)
+                        if (!isTaskInFuture) { // Only allow changes for past or current dates
+                            onTaskCompleted(task.id, isChecked)
+                        }
                     },
+                    enabled = !isTaskInFuture, // Disable checkbox for future dates
                     colors = CheckboxDefaults.colors(
                         checkedColor = MaterialTheme.colorScheme.primary,
-                        uncheckedColor = Color.Gray
+                        uncheckedColor = Color.Gray,
+                        disabledCheckedColor = Color.Gray,
+                        disabledUncheckedColor = Color.LightGray
                     )
                 )
             }

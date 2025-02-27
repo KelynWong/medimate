@@ -88,23 +88,36 @@ class HomeDataRepository {
 
     fun updateTaskCompletion(taskId: String, isCompleted: Boolean) {
         taskCompletionStatus[taskId] = isCompleted
+
+        tasks.find { it.id == taskId }?.let { task ->
+            val updatedTask = task.copy(isCompleted = isCompleted)
+            tasks[tasks.indexOf(task)] = updatedTask
+        }
     }
 
     @RequiresApi(Build.VERSION_CODES.O)
     fun getStreakCount(): Map<LocalDate, Int> {
         val streakMap = mutableMapOf<LocalDate, Int>()
+        val completedTasksByDate = tasks
+            .filter { it.isCompleted }
+            .groupBy { it.date }
+            .mapValues { (_, tasks) -> tasks.size } // Count completed tasks per day
+
         var streakCount = 0
+        var lastDate: LocalDate? = null
 
-        for (i in 30 downTo 0) { // Check last 30 days
-            val date = LocalDate.now().minusDays(i.toLong())
-            val tasks = getTasksForDate(date).values.flatten()
-
-            if (tasks.isNotEmpty() && tasks.all { it.isCompleted }) {
-                streakCount++
+        completedTasksByDate.keys.sorted().forEach { date ->
+            if (completedTasksByDate[date]!! >= 3) { // Only count days with 3+ completed tasks
+                if (lastDate == null || lastDate!!.plusDays(1) == date) {
+                    streakCount++
+                } else {
+                    streakCount = 1 // Reset streak if the day is not consecutive
+                }
                 streakMap[date] = streakCount
             } else {
-                streakCount = 0 // Reset streak if a day is missed
+                streakCount = 0 // Reset if the day doesn't have enough completed tasks
             }
+            lastDate = date
         }
 
         return streakMap
