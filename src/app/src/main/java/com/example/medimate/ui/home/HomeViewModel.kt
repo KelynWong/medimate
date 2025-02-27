@@ -31,15 +31,11 @@ class HomeViewModel(private val repository: HomeDataRepository) : ViewModel() {
     private val _nightTasks = mutableStateOf(listOf<MedicationTask>())
     val nightTasks: State<List<MedicationTask>> = _nightTasks
 
-    private val _streakCount = mutableStateOf(0)
-    val streakCount: State<Int> = _streakCount
-
     private val _streakData = MutableLiveData<Map<LocalDate, Int>>()
     val streakData: LiveData<Map<LocalDate, Int>> = _streakData
 
     init {
         loadTasksForSelectedDate()
-        updateStreakCount()
         loadStreakData()
     }
 
@@ -55,13 +51,13 @@ class HomeViewModel(private val repository: HomeDataRepository) : ViewModel() {
         _nightTasks.value = _nightTasks.value.map { task ->
             if (task.id == taskId) task.copy(isCompleted = isCompleted) else task
         }
-        updateStreakCount()
+
+        loadStreakData()
     }
 
     fun setSelectedDate(date: LocalDate) {
         _selectedDate.value = date
         loadTasksForSelectedDate()
-        updateStreakCount()
     }
 
     fun setCalendarView(view: CalendarView) {
@@ -91,52 +87,60 @@ class HomeViewModel(private val repository: HomeDataRepository) : ViewModel() {
         _morningTasks.value = tasks[TimeOfDay.MORNING] ?: emptyList()
         _afternoonTasks.value = tasks[TimeOfDay.AFTERNOON] ?: emptyList()
         _nightTasks.value = tasks[TimeOfDay.NIGHT] ?: emptyList()
-        updateStreakCount()
     }
 
     private fun loadStreakData() {
-        _streakData.value = repository.getStreakCount()
+        _streakData.value = getStreakCount()
     }
 
-    private fun calculateStreakCount(date: LocalDate): Int {
-        var count = 0
-        var currentDate = date
-        val startOfYear = LocalDate.of(date.year, 1, 1)
+    private fun getStreakCount(): Map<LocalDate, Int> {
+        val streakMap = mutableMapOf<LocalDate, Int>()
+        val startOfYear = LocalDate.of(LocalDate.now().year, 1, 1)
+        val endOfYear = LocalDate.of(LocalDate.now().year, 12, 31)
 
-        // Go backwards until start of year or until we find an incomplete day
-        while (currentDate.isAfter(startOfYear.minusDays(1))) {
-            val tasks = repository.getTasksForDate(currentDate).values.flatten()
-            if (tasks.isNotEmpty() && tasks.all { it.isCompleted }) {
-                count++
-            } else {
-                break
-            }
-            currentDate = currentDate.minusDays(1)
-        }
-
-        return if (count >= 3) count else 0
-    }
-
-    private fun calculateConsecutiveDays(startDate: LocalDate): Int {
-        var count = 0
-        var currentDate = startDate
-        val endOfYear = LocalDate.of(startDate.year, 12, 31)
+        var currentDate = startOfYear
+        var streakCount = 0
+        var streakStartDate: LocalDate? = null
 
         while (!currentDate.isAfter(endOfYear)) {
             val tasks = repository.getTasksForDate(currentDate).values.flatten()
+
             if (tasks.isNotEmpty() && tasks.all { it.isCompleted }) {
-                count++
-                currentDate = currentDate.plusDays(1)
+                streakCount++
+                if (streakStartDate == null) {
+                    streakStartDate = currentDate
+                }
             } else {
-                break
+                // Reset streak if tasks are not complete or no tasks exist
+                if (streakCount >= 3) {
+                    // Add incrementing streak count to each day
+                    var dayCount = 1
+                    var streakDate = streakStartDate
+                    while (streakDate != null && !streakDate.isAfter(currentDate.minusDays(1))) {
+                        streakMap[streakDate] = dayCount
+                        dayCount++
+                        streakDate = streakDate.plusDays(1)
+                    }
+                }
+                streakCount = 0
+                streakStartDate = null
+            }
+
+            currentDate = currentDate.plusDays(1)
+        }
+
+        // Handle streak that ends at the end of year
+        if (streakCount >= 3) {
+            var dayCount = 1
+            var streakDate = streakStartDate
+            while (streakDate != null && !streakDate.isAfter(currentDate.minusDays(1))) {
+                streakMap[streakDate] = dayCount
+                dayCount++
+                streakDate = streakDate.plusDays(1)
             }
         }
 
-        return count
+        return streakMap
     }
 
-    private fun updateStreakCount() {
-        val currentStreak = calculateStreakCount(selectedDate.value)
-        _streakCount.value = currentStreak
-    }
 }
