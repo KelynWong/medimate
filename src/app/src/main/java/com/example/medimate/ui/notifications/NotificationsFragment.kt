@@ -5,13 +5,18 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.setContent
 import androidx.annotation.RequiresApi
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.*
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.Card
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.ProgressIndicatorDefaults
@@ -20,7 +25,12 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.StrokeJoin
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.ComposeView
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
@@ -129,6 +139,8 @@ fun TreatmentsScreen(
         Spacer(modifier = Modifier.height(16.dp))
 
         ViewHealthDataButton()
+
+        HealthDataScreen()
     }
 //    }
 }
@@ -225,5 +237,158 @@ fun ViewHealthDataButton() {
         colors = ButtonDefaults.buttonColors(Color(0xFF3B82F6))
     ) {
         Text("View Health Data", fontSize = 16.sp, color = Color.White)
+    }
+}
+
+class MainActivity : ComponentActivity() {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContent {
+            HealthDataScreen()
+        }
+    }
+}
+
+@Composable
+fun HealthDataScreen() {
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(16.dp)
+    ) {
+        Text("Health data", fontSize = 22.sp, fontWeight = FontWeight.Bold, color = Color(0xFF3B82F6))
+
+        Spacer(modifier = Modifier.height(16.dp))
+
+        GraphCard(
+            title = "Medication adherence",
+            subtitle = "Comparison by week",
+            icon = R.drawable.ic_graph, // Replace with actual resource ID
+            lineColor = Color(0xFF3B82F6),
+            fillColor = Color(0xFF3B82F6).copy(alpha = 0.2f),
+            dataPoints = listOf(3, 6, 5, 8, 7, 9, 10),
+            infoBoxText = "100% completion for 5 days this week!"
+        )
+
+        Spacer(modifier = Modifier.height(16.dp))
+
+        GraphCard(
+            title = "Average Heart Rate",
+            subtitle = "Comparison by week",
+            icon = R.drawable.ic_heart, // Replace with actual resource ID
+            lineColor = Color(0xFF60A5FA),
+            fillColor = Color(0xFF60A5FA).copy(alpha = 0.2f),
+            dataPoints = listOf(4, 7, 6, 9, 8, 10, 11),
+            infoBoxText = "60 bpm"
+        )
+    }
+}
+
+@Composable
+fun GraphCard(
+    title: String,
+    subtitle: String,
+    icon: Int,
+    lineColor: Color,
+    fillColor: Color,
+    dataPoints: List<Int>,
+    infoBoxText: String
+) {
+    Card(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(16.dp)),
+//        elevation = 4.dp
+    ) {
+        Column(modifier = Modifier.padding(16.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Icon(
+                    painter = painterResource(id = icon),
+                    contentDescription = null,
+                    tint = Color.Unspecified,
+                    modifier = Modifier.size(24.dp)
+                )
+
+                Spacer(modifier = Modifier.width(8.dp))
+
+                Column {
+                    Text(title, fontWeight = FontWeight.Bold, fontSize = 16.sp)
+                    Text(subtitle, fontSize = 12.sp, color = Color.Gray)
+                }
+
+                Spacer(modifier = Modifier.weight(1f))
+
+                InfoBox(text = infoBoxText)
+            }
+
+            Spacer(modifier = Modifier.height(8.dp))
+
+            LineChart(dataPoints, lineColor, fillColor)
+        }
+    }
+}
+
+@Composable
+fun LineChart(dataPoints: List<Int>, lineColor: Color, fillColor: Color) {
+    Canvas(
+        modifier = Modifier
+            .fillMaxWidth()
+            .height(100.dp)
+            .padding(horizontal = 8.dp)
+    ) {
+        val maxValue = dataPoints.maxOrNull()?.toFloat() ?: 1f
+        val minValue = dataPoints.minOrNull()?.toFloat() ?: 0f
+        val range = maxValue - minValue
+        val spacing = size.width / (dataPoints.size - 1)
+
+        val path = Path()
+        val fillPath = Path()
+
+        dataPoints.forEachIndexed { index, value ->
+            val x = index * spacing
+            val y = size.height - ((value - minValue) / range * size.height)
+
+            if (index == 0) {
+                path.moveTo(x, y)
+                fillPath.moveTo(x, size.height)
+                fillPath.lineTo(x, y)
+            } else {
+                path.lineTo(x, y)
+                fillPath.lineTo(x, y)
+            }
+        }
+
+        fillPath.lineTo(size.width, size.height)
+        fillPath.close()
+
+        drawPath(
+            path = fillPath,
+            color = fillColor
+        )
+
+        drawPath(
+            path = path,
+            color = lineColor,
+            style = Stroke(width = 4.dp.toPx(), cap = StrokeCap.Round, join = StrokeJoin.Round)
+        )
+
+        // Draw points at each data value
+        dataPoints.forEachIndexed { index, value ->
+            val x = index * spacing
+            val y = size.height - ((value - minValue) / range * size.height)
+            drawCircle(color = lineColor, radius = 6.dp.toPx(), center = androidx.compose.ui.geometry.Offset(x, y))
+        }
+    }
+}
+
+@Composable
+fun InfoBox(text: String) {
+    Box(
+        modifier = Modifier
+            .background(Color(0xFFF1F5F9), shape = RoundedCornerShape(12.dp))
+            .padding(horizontal = 10.dp, vertical = 6.dp),
+        contentAlignment = Alignment.Center
+    ) {
+        Text(text, fontSize = 12.sp, fontWeight = FontWeight.Medium, color = Color.Gray)
     }
 }
