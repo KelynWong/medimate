@@ -4,9 +4,11 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Send
 import androidx.compose.material.icons.filled.ThumbUp
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -18,6 +20,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import kotlinx.coroutines.launch
 
 @Composable
 fun ChatScreen(
@@ -26,14 +29,24 @@ fun ChatScreen(
 ) {
     val messages by viewModel.messages.collectAsState()
     val quickReplies by viewModel.quickReplies.collectAsState()
+    val inputText by viewModel.inputText.collectAsState()
+    val isLoading by viewModel.isLoading.collectAsState()
+    val listState = rememberLazyListState()
+    val coroutineScope = rememberCoroutineScope()
+
+    LaunchedEffect(messages.size) {
+        if (messages.isNotEmpty()) {
+            listState.animateScrollToItem(messages.size - 1)
+        }
+    }
 
     Column(
         modifier = modifier
             .fillMaxSize()
             .background(Color(0xFFF8F8F8))
     ) {
-        // Chat messages
         LazyColumn(
+            state = listState,
             modifier = Modifier
                 .weight(1f)
                 .fillMaxWidth()
@@ -44,9 +57,43 @@ fun ChatScreen(
             items(messages) { message ->
                 ChatMessageItem(message)
             }
+
+            if (isLoading) {
+                item {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.Start
+                    ) {
+                        LikeButton(
+                            onLike = { },
+                            modifier = Modifier.padding(top = 8.dp, end = 4.dp)
+                        )
+
+                        Box(
+                            modifier = Modifier
+                                .widthIn(max = 280.dp)
+                                .clip(
+                                    RoundedCornerShape(
+                                        topStart = 16.dp,
+                                        topEnd = 16.dp,
+                                        bottomStart = 4.dp,
+                                        bottomEnd = 16.dp
+                                    )
+                                )
+                                .background(Color(0xFFEEEEEE))
+                                .padding(12.dp)
+                        ) {
+                            CircularProgressIndicator(
+                                modifier = Modifier.size(16.dp),
+                                strokeWidth = 2.dp,
+                                color = Color.Gray
+                            )
+                        }
+                    }
+                }
+            }
         }
 
-        // Quick replies
         if (quickReplies.isNotEmpty()) {
             QuickRepliesSection(
                 quickReplies = quickReplies,
@@ -55,6 +102,20 @@ fun ChatScreen(
                 }
             )
         }
+
+        MessageInputField(
+            text = inputText,
+            onTextChange = viewModel::updateInputText,
+            onSendClick = {
+                if (inputText.isNotBlank()) {
+                    viewModel.sendMessage(inputText)
+                    coroutineScope.launch {
+                        listState.animateScrollToItem(messages.size)
+                    }
+                }
+            },
+            isLoading = isLoading
+        )
     }
 }
 
@@ -64,10 +125,9 @@ fun ChatMessageItem(message: ChatMessage) {
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = if (message.isFromUser) Arrangement.End else Arrangement.Start
     ) {
-        // Like button for bot messages
         if (!message.isFromUser) {
             LikeButton(
-                onLike = { /* Handle like action */ },
+                onLike = { },
                 modifier = Modifier.padding(top = 8.dp, end = 4.dp)
             )
         }
@@ -75,7 +135,6 @@ fun ChatMessageItem(message: ChatMessage) {
         Column(
             horizontalAlignment = if (message.isFromUser) Alignment.End else Alignment.Start
         ) {
-            // Message bubble
             Box(
                 modifier = Modifier
                     .widthIn(max = 280.dp)
@@ -98,14 +157,12 @@ fun ChatMessageItem(message: ChatMessage) {
                 )
             }
 
-            // Pharmacy card if present
             if (message.pharmacyInfo != null) {
                 Spacer(modifier = Modifier.height(8.dp))
                 PharmacyCard(pharmacyInfo = message.pharmacyInfo)
             }
         }
 
-        // Like button for user messages (invisible but keeps layout consistent)
         if (message.isFromUser) {
             Spacer(modifier = Modifier.width(28.dp))
         }
@@ -221,6 +278,66 @@ fun QuickRepliesSection(
                 )
             ) {
                 Text(text = reply)
+            }
+        }
+    }
+}
+
+@Composable
+fun MessageInputField(
+    text: String,
+    onTextChange: (String) -> Unit,
+    onSendClick: () -> Unit,
+    isLoading: Boolean,
+    modifier: Modifier = Modifier
+) {
+    Row(
+        modifier = modifier
+            .fillMaxWidth()
+            .padding(16.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        TextField(
+            value = text,
+            onValueChange = onTextChange,
+            modifier = Modifier
+                .weight(1f)
+                .clip(RoundedCornerShape(24.dp)),
+            placeholder = { Text("Type a message...") },
+            colors = TextFieldDefaults.colors(
+                focusedContainerColor = Color.White,
+                unfocusedContainerColor = Color.White,
+                disabledContainerColor = Color.White,
+                focusedIndicatorColor = Color.Transparent,
+                unfocusedIndicatorColor = Color.Transparent
+            ),
+            maxLines = 3
+        )
+
+        Spacer(modifier = Modifier.width(8.dp))
+
+        IconButton(
+            onClick = onSendClick,
+            enabled = !isLoading && text.isNotBlank(),
+            modifier = Modifier
+                .size(48.dp)
+                .clip(CircleShape)
+                .background(
+                    if (!isLoading && text.isNotBlank()) Color(0xFF4169E1) else Color.LightGray
+                )
+        ) {
+            if (isLoading) {
+                CircularProgressIndicator(
+                    color = Color.White,
+                    modifier = Modifier.size(24.dp),
+                    strokeWidth = 2.dp
+                )
+            } else {
+                Icon(
+                    imageVector = Icons.Default.Send,
+                    contentDescription = "Send",
+                    tint = Color.White
+                )
             }
         }
     }
