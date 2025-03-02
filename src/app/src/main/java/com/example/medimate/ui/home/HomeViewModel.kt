@@ -184,4 +184,10 @@ class HomeViewModel(private val repository: HomeDataRepository) : ViewModel() {
         refreshTasks()
         loadStreakData()
     }
+
+    fun deleteRepeatingTask(task: MedicationTask) {
+        repository.deleteRepeatingTasks(task)
+        refreshTasks()
+        loadStreakData()
+    }
 }

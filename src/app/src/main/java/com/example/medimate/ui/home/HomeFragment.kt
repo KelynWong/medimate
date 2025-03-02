@@ -813,7 +813,7 @@ fun TaskDialog(
                 var expandedTimeOfDay by remember { mutableStateOf(false) }
                 ExposedDropdownMenuBox(
                     expanded = expandedTimeOfDay,
-                    onExpandedChange = { expandedTimeOfDay = it }
+                    onExpandedChange = { expandedTimeOfDay = !expandedTimeOfDay }
                 ) {
                     OutlinedTextField(
                         value = selectedTimeOfDay.value.name,
@@ -1140,7 +1140,8 @@ fun TaskItem(
     val isTaskInFuture = task.date.isAfter(currentDate)
 
     var showEditDialog by remember { mutableStateOf(false) }
-    var showDeleteDialog by remember { mutableStateOf(false) } // State for delete confirmation
+    var showDeleteDialog by remember { mutableStateOf(false) }
+    var deleteAllRepeating by remember { mutableStateOf(false) }
 
     Card(
         modifier = Modifier
@@ -1166,7 +1167,7 @@ fun TaskItem(
                     Checkbox(
                         checked = task.isCompleted,
                         onCheckedChange = { isChecked ->
-                            if (!isTaskInFuture) { // Only allow changes for past or current dates
+                            if (!isTaskInFuture) {
                                 onTaskCompleted(task.id, isChecked)
                             }
                         },
@@ -1180,13 +1181,13 @@ fun TaskItem(
                     )
                 }
                 IconButton(
-                    onClick = { showEditDialog = true }, // Open edit dialog
+                    onClick = { showEditDialog = true },
                     modifier = Modifier.size(32.dp)
                 ) {
                     Icon(Icons.Default.Edit, contentDescription = "Edit Task")
                 }
                 IconButton(
-                    onClick = { showDeleteDialog = true }, // Open delete confirmation dialog
+                    onClick = { showDeleteDialog = true },
                     modifier = Modifier.size(32.dp)
                 ) {
                     Icon(Icons.Default.Delete, contentDescription = "Delete Task")
@@ -1210,11 +1211,31 @@ fun TaskItem(
         AlertDialog(
             onDismissRequest = { showDeleteDialog = false },
             title = { Text("Delete Task") },
-            text = { Text("Are you sure you want to delete this task? This action cannot be undone.") },
+            text = {
+                Column {
+                    Text("Are you sure you want to delete this task? This action cannot be undone.")
+                    if (task.isRepeating) { // Only show checkbox if task is repeating
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            modifier = Modifier.padding(top = 8.dp)
+                        ) {
+                            Checkbox(
+                                checked = deleteAllRepeating,
+                                onCheckedChange = { deleteAllRepeating = it }
+                            )
+                            Text("Delete all repeating tasks")
+                        }
+                    }
+                }
+            },
             confirmButton = {
                 Button(
                     onClick = {
-                        homeViewModel.deleteTask(task) // Call delete function
+                        if (deleteAllRepeating) {
+                            homeViewModel.deleteRepeatingTask(task) // Delete all repeating tasks
+                        } else {
+                            homeViewModel.deleteTask(task) // Delete only this task
+                        }
                         showDeleteDialog = false
                     }
                 ) {
@@ -1231,6 +1252,7 @@ fun TaskItem(
         )
     }
 }
+
 
 
 @RequiresApi(Build.VERSION_CODES.O)

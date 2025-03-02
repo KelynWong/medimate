@@ -145,7 +145,7 @@ class HomeDataRepository {
         newFrequency: Frequency,
         newCustomFrequency: CustomFrequency?
     ) {
-        tasks.removeAll { it.isRepeating && it.title == originalTask.title && it.startDate == originalTask.startDate }
+        tasks.removeAll { it.isRepeating && it.title == originalTask.title && it.startDate == originalTask.startDate && it.endDate == originalTask.endDate && it.timeOfDay == originalTask.timeOfDay && it.frequency == originalTask.frequency && it.customFrequency == originalTask.customFrequency }
 
         var currentDate = newStartDate
         while (!currentDate.isAfter(newEndDate)) {
@@ -178,5 +178,11 @@ class HomeDataRepository {
     fun deleteTask(task: MedicationTask) {
         tasks.removeIf { it.id == task.id }
         taskCompletionStatus.remove(task.id)
+    }
+
+    fun deleteRepeatingTasks(task: MedicationTask) {
+        tasks.removeAll {
+            it.isRepeating && it.title == task.title && it.startDate == task.startDate && it.endDate == task.endDate && it.timeOfDay == task.timeOfDay && it.frequency == task.frequency && it.customFrequency == task.customFrequency
+        }
     }
 }
