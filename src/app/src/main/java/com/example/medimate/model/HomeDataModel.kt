@@ -8,7 +8,12 @@ data class MedicationTask(
     val isCompleted: Boolean = false,
     val timeOfDay: TimeOfDay,
     val hasCheckbox: Boolean = true,
-    val date: LocalDate
+    val date: LocalDate,
+    val isRepeating: Boolean = false,
+    val frequency: Frequency? = null,
+    val customFrequency: CustomFrequency? = null,
+    val startDate: LocalDate? = null,
+    val endDate: LocalDate? = null
 )
 
 enum class TimeOfDay {

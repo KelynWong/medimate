@@ -115,7 +115,12 @@ class HomeDataRepository {
                 timeOfDay = timeOfDay,
                 date = currentDate,
                 isCompleted = false,
-                hasCheckbox = true
+                hasCheckbox = true,
+                isRepeating = true,
+                frequency = frequency,
+                customFrequency = customFrequency,
+                startDate = startDate,
+                endDate = endDate
             )
             tasks.add(task)
 
@@ -127,8 +132,51 @@ class HomeDataRepository {
         }
     }
 
+    fun editTask(updatedTask: MedicationTask) {
+        tasks.replaceAll { if (it.id == updatedTask.id) updatedTask else it }
+    }
+
+    fun editRepeatedTasks(
+        originalTask: MedicationTask,
+        newTitle: String,
+        newStartDate: LocalDate,
+        newEndDate: LocalDate,
+        newTimeOfDay: TimeOfDay,
+        newFrequency: Frequency,
+        newCustomFrequency: CustomFrequency?
+    ) {
+        tasks.removeAll { it.isRepeating && it.title == originalTask.title && it.startDate == originalTask.startDate }
+
+        var currentDate = newStartDate
+        while (!currentDate.isAfter(newEndDate)) {
+            tasks.add(
+                MedicationTask(
+                    id = "${newTimeOfDay.name}-$currentDate-$newTitle",
+                    title = newTitle,
+                    timeOfDay = newTimeOfDay,
+                    date = currentDate,
+                    isRepeating = true,
+                    frequency = newFrequency,
+                    customFrequency = if (newFrequency == Frequency.Custom) newCustomFrequency else null,
+                    startDate = newStartDate,
+                    endDate = newEndDate
+                )
+            )
+            currentDate = when (newFrequency) {
+                Frequency.Daily -> currentDate.plusDays(1)
+                Frequency.Weekly -> currentDate.plusWeeks(1)
+                Frequency.Custom -> currentDate.plusDays(newCustomFrequency?.days?.toLong() ?: 1)
+            }
+        }
+    }
+
     fun addTask(task: MedicationTask) {
         tasks.add(task)
         taskCompletionStatus[task.id] = task.isCompleted
+    }
+
+    fun deleteTask(task: MedicationTask) {
+        tasks.removeIf { it.id == task.id }
+        taskCompletionStatus.remove(task.id)
     }
 }

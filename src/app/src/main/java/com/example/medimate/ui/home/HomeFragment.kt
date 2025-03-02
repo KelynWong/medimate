@@ -56,6 +56,8 @@ import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.DateRange
+import androidx.compose.material.icons.filled.Delete
+import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.runtime.livedata.observeAsState
 import androidx.compose.ui.platform.LocalContext
@@ -161,7 +163,8 @@ fun HomeScreen(homeViewModel: HomeViewModel) {
             nightTasks = homeViewModel.nightTasks.value,
             onTaskCompleted = { taskId, isCompleted ->
                 homeViewModel.updateTaskCompletion(taskId, isCompleted)
-            }
+            },
+            homeViewModel = homeViewModel
         )
     }
 }
@@ -647,9 +650,9 @@ fun DateHeader(selectedDate: LocalDate, homeViewModel: HomeViewModel) {
     }
 
     if (showTaskDialog.value) {
-        CreateTaskDialog(
+        TaskDialog(
             onDismiss = { showTaskDialog.value = false },
-            onTaskCreated = {
+            onTaskSaved = {
                 // Handle new task creation
                 showTaskDialog.value = false
             },
@@ -661,22 +664,27 @@ fun DateHeader(selectedDate: LocalDate, homeViewModel: HomeViewModel) {
 @RequiresApi(Build.VERSION_CODES.O)
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun CreateTaskDialog(onDismiss: () -> Unit, onTaskCreated: () -> Unit, homeViewModel: HomeViewModel) {
-    val taskName = remember { mutableStateOf("") }
-    val isRepeatEnabled = remember { mutableStateOf(false) } // Toggle state
+fun TaskDialog(
+    onDismiss: () -> Unit,
+    onTaskSaved: () -> Unit,
+    homeViewModel: HomeViewModel,
+    existingTask: MedicationTask? = null  // Optional parameter for editing
+) {
+    val taskName = remember { mutableStateOf(existingTask?.title ?: "") }
+    val isRepeatEnabled = remember { mutableStateOf(existingTask?.isRepeating ?: false) }
 
-    val startDate = remember { mutableStateOf<LocalDate?>(null) }
-    val endDate = remember { mutableStateOf<LocalDate?>(null) }
-    val selectedDate = remember { mutableStateOf<LocalDate?>(null) } // For non-repeating tasks
+    val startDate = remember { mutableStateOf(existingTask?.startDate) }
+    val endDate = remember { mutableStateOf(existingTask?.endDate) }
+    val selectedDate = remember { mutableStateOf(existingTask?.date) }
 
-    val selectedTimeOfDay = remember { mutableStateOf(TimeOfDay.Morning) }
-    val selectedFrequency = remember { mutableStateOf(Frequency.Daily) }
+    val selectedTimeOfDay = remember { mutableStateOf(existingTask?.timeOfDay ?: TimeOfDay.Morning) }
+    val selectedFrequency = remember { mutableStateOf(existingTask?.frequency ?: Frequency.Daily) }
 
     val showDatePicker = remember { mutableStateOf(false) }
     val showStartDatePicker = remember { mutableStateOf(false) }
     val showEndDatePicker = remember { mutableStateOf(false) }
 
-    val customDays = remember { mutableStateOf(2) } // Default to 2 days for custom frequency
+    val customDays = remember { mutableStateOf(existingTask?.customFrequency?.days ?: 2) }
 
     Dialog(onDismissRequest = onDismiss) {
         Surface(
@@ -691,7 +699,7 @@ fun CreateTaskDialog(onDismiss: () -> Unit, onTaskCreated: () -> Unit, homeViewM
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Text(
-                        text = "Create New Task",
+                        text = if (existingTask == null) "Create New Task" else "Edit Task",
                         style = MaterialTheme.typography.titleLarge
                     )
                     IconButton(onClick = onDismiss) {
@@ -728,7 +736,6 @@ fun CreateTaskDialog(onDismiss: () -> Unit, onTaskCreated: () -> Unit, homeViewM
 
                 // Conditional UI based on Repeat Toggle
                 if (isRepeatEnabled.value) {
-                    // Start and End Date Fields
                     Row(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.SpaceBetween
@@ -742,7 +749,7 @@ fun CreateTaskDialog(onDismiss: () -> Unit, onTaskCreated: () -> Unit, homeViewM
                                 trailingIcon = {
                                     IconButton(onClick = { showStartDatePicker.value = true }) {
                                         Icon(
-                                            imageVector = Icons.Default.DateRange,
+                                            Icons.Default.DateRange,
                                             contentDescription = "Select start date"
                                         )
                                     }
@@ -762,7 +769,7 @@ fun CreateTaskDialog(onDismiss: () -> Unit, onTaskCreated: () -> Unit, homeViewM
                                 trailingIcon = {
                                     IconButton(onClick = { showEndDatePicker.value = true }) {
                                         Icon(
-                                            imageVector = Icons.Default.DateRange,
+                                            Icons.Default.DateRange,
                                             contentDescription = "Select end date"
                                         )
                                     }
@@ -792,10 +799,7 @@ fun CreateTaskDialog(onDismiss: () -> Unit, onTaskCreated: () -> Unit, homeViewM
                         readOnly = true,
                         trailingIcon = {
                             IconButton(onClick = { showDatePicker.value = true }) {
-                                Icon(
-                                    imageVector = Icons.Default.DateRange,
-                                    contentDescription = "Select date"
-                                )
+                                Icon(Icons.Default.DateRange, contentDescription = "Select date")
                             }
                         },
                         modifier = Modifier.fillMaxWidth()
@@ -819,9 +823,7 @@ fun CreateTaskDialog(onDismiss: () -> Unit, onTaskCreated: () -> Unit, homeViewM
                             ExposedDropdownMenuDefaults.TrailingIcon(expanded = expandedTimeOfDay)
                         },
                         colors = ExposedDropdownMenuDefaults.outlinedTextFieldColors(),
-                        modifier = Modifier
-                            .menuAnchor(type = MenuAnchorType.PrimaryNotEditable, enabled = true)
-                            .fillMaxWidth()
+                        modifier = Modifier.fillMaxWidth()
                     )
 
                     ExposedDropdownMenu(
@@ -842,37 +844,74 @@ fun CreateTaskDialog(onDismiss: () -> Unit, onTaskCreated: () -> Unit, homeViewM
 
                 Spacer(modifier = Modifier.height(16.dp))
 
-                // Create button
+                // Create/Update button
                 Button(
                     onClick = {
-                        if (isRepeatEnabled.value) {
-                            // Add multiple tasks based on repeat logic
-                            homeViewModel.addRepeatedTasks(
-                                title = taskName.value,
-                                startDate = startDate.value ?: LocalDate.now(),
-                                endDate = endDate.value ?: LocalDate.now(),
-                                timeOfDay = selectedTimeOfDay.value,
-                                frequency = selectedFrequency.value,
-                                customFrequency = if (selectedFrequency.value == Frequency.Custom)
-                                    CustomFrequency(customDays.value) else null
-                            )
+                        if (existingTask == null) {
+                            // New Task Creation
+                            if (isRepeatEnabled.value) {
+                                homeViewModel.addRepeatedTasks(
+                                    title = taskName.value,
+                                    startDate = startDate.value ?: LocalDate.now(),
+                                    endDate = endDate.value ?: LocalDate.now(),
+                                    timeOfDay = selectedTimeOfDay.value,
+                                    frequency = selectedFrequency.value,
+                                    customFrequency = if (selectedFrequency.value == Frequency.Custom) CustomFrequency(
+                                        customDays.value
+                                    ) else null
+                                )
+                            } else {
+                                homeViewModel.addTask(
+                                    MedicationTask(
+                                        id = "${selectedTimeOfDay.value}-${selectedDate.value}-new",
+                                        title = taskName.value,
+                                        timeOfDay = selectedTimeOfDay.value,
+                                        date = selectedDate.value ?: LocalDate.now(),
+                                        isRepeating = isRepeatEnabled.value,
+                                        frequency = if (isRepeatEnabled.value) selectedFrequency.value else null,
+                                        customFrequency = if (isRepeatEnabled.value && selectedFrequency.value == Frequency.Custom)
+                                            CustomFrequency(customDays.value) else null,
+                                        startDate = if (isRepeatEnabled.value) startDate.value else null,
+                                        endDate = if (isRepeatEnabled.value) endDate.value else null
+                                    )
+                                )
+                            }
                         } else {
-                            // Add a single task
-                            val newTask = MedicationTask(
-                                id = "${selectedTimeOfDay.value}-${selectedDate.value}-new",
-                                title = taskName.value,
-                                timeOfDay = selectedTimeOfDay.value,
-                                date = selectedDate.value ?: LocalDate.now()
-                            )
-                            homeViewModel.addTask(newTask)
+                            // Task Update (Single or Repeated)
+                            if (existingTask.isRepeating) {
+                                homeViewModel.editRepeatedTasks(
+                                    originalTask = existingTask,
+                                    newTitle = taskName.value,
+                                    newStartDate = startDate.value ?: LocalDate.now(),
+                                    newEndDate = endDate.value ?: LocalDate.now(),
+                                    newTimeOfDay = selectedTimeOfDay.value,
+                                    newFrequency = selectedFrequency.value,
+                                    newCustomFrequency = if (selectedFrequency.value == Frequency.Custom) CustomFrequency(
+                                        customDays.value
+                                    ) else null
+                                )
+                            } else {
+                                val updatedTask = existingTask.copy(
+                                    title = taskName.value,
+                                    timeOfDay = selectedTimeOfDay.value,
+                                    date = selectedDate.value ?: LocalDate.now(),
+                                    isRepeating = isRepeatEnabled.value,
+                                    frequency = if (isRepeatEnabled.value) selectedFrequency.value else null,
+                                    customFrequency = if (isRepeatEnabled.value && selectedFrequency.value == Frequency.Custom)
+                                        CustomFrequency(customDays.value) else null,
+                                    startDate = if (isRepeatEnabled.value) startDate.value else null,
+                                    endDate = if (isRepeatEnabled.value) endDate.value else null
+                                )
+                                homeViewModel.editTask(updatedTask)
+                            }
                         }
-                        onTaskCreated()
+                        onTaskSaved()
                         onDismiss()
                     },
                     colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF4FC3F7)),
                     modifier = Modifier.fillMaxWidth()
                 ) {
-                    Text("Create New")
+                    Text(if (existingTask == null) "Create New" else "Update Task")
                 }
             }
         }
@@ -1037,28 +1076,32 @@ fun FrequencySelector(
     }
 }
 
+@RequiresApi(Build.VERSION_CODES.O)
 @Composable
 fun TasksList(
     morningTasks: List<MedicationTask>,
     afternoonTasks: List<MedicationTask>,
     nightTasks: List<MedicationTask>,
-    onTaskCompleted: (String, Boolean) -> Unit
+    onTaskCompleted: (String, Boolean) -> Unit,
+    homeViewModel: HomeViewModel
 ) {
     val scrollState = rememberScrollState()
     Column (
         modifier = Modifier.verticalScroll(scrollState)
     ) {
-        TaskSection("Morning", morningTasks, onTaskCompleted)
-        TaskSection("Afternoon", afternoonTasks, onTaskCompleted)
-        TaskSection("Night", nightTasks, onTaskCompleted)
+        TaskSection("Morning", morningTasks, onTaskCompleted, homeViewModel)
+        TaskSection("Afternoon", afternoonTasks, onTaskCompleted, homeViewModel)
+        TaskSection("Night", nightTasks, onTaskCompleted, homeViewModel)
     }
 }
 
+@RequiresApi(Build.VERSION_CODES.O)
 @Composable
 fun TaskSection(
     title: String,
     tasks: List<MedicationTask>,
-    onTaskCompleted: (String, Boolean) -> Unit
+    onTaskCompleted: (String, Boolean) -> Unit,
+    homeViewModel: HomeViewModel
 ) {
     Text(
         text = title,
@@ -1081,18 +1124,23 @@ fun TaskSection(
         }
     } else {
         tasks.forEach { task ->
-            TaskItem(task, onTaskCompleted)
+            TaskItem(task, onTaskCompleted, homeViewModel)
         }
     }
 }
 
+@RequiresApi(Build.VERSION_CODES.O)
 @Composable
 fun TaskItem(
     task: MedicationTask,
-    onTaskCompleted: (String, Boolean) -> Unit = { _, _ -> }
+    onTaskCompleted: (String, Boolean) -> Unit = { _, _ -> },
+    homeViewModel: HomeViewModel
 ) {
     val currentDate = LocalDate.now()
     val isTaskInFuture = task.date.isAfter(currentDate)
+
+    var showEditDialog by remember { mutableStateOf(false) }
+    var showDeleteDialog by remember { mutableStateOf(false) } // State for delete confirmation
 
     Card(
         modifier = Modifier
@@ -1110,26 +1158,80 @@ fun TaskItem(
             verticalAlignment = Alignment.CenterVertically
         ) {
             Text(task.title)
-            if (task.hasCheckbox) {
-                Checkbox(
-                    checked = task.isCompleted,
-                    onCheckedChange = { isChecked ->
-                        if (!isTaskInFuture) { // Only allow changes for past or current dates
-                            onTaskCompleted(task.id, isChecked)
-                        }
-                    },
-                    enabled = !isTaskInFuture, // Disable checkbox for future dates
-                    colors = CheckboxDefaults.colors(
-                        checkedColor = MaterialTheme.colorScheme.primary,
-                        uncheckedColor = Color.Gray,
-                        disabledCheckedColor = Color.Gray,
-                        disabledUncheckedColor = Color.LightGray
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(4.dp)
+            ) {
+                if (task.hasCheckbox) {
+                    Checkbox(
+                        checked = task.isCompleted,
+                        onCheckedChange = { isChecked ->
+                            if (!isTaskInFuture) { // Only allow changes for past or current dates
+                                onTaskCompleted(task.id, isChecked)
+                            }
+                        },
+                        enabled = !isTaskInFuture,
+                        colors = CheckboxDefaults.colors(
+                            checkedColor = MaterialTheme.colorScheme.primary,
+                            uncheckedColor = Color.Gray,
+                            disabledCheckedColor = Color.Gray,
+                            disabledUncheckedColor = Color.LightGray
+                        )
                     )
-                )
+                }
+                IconButton(
+                    onClick = { showEditDialog = true }, // Open edit dialog
+                    modifier = Modifier.size(32.dp)
+                ) {
+                    Icon(Icons.Default.Edit, contentDescription = "Edit Task")
+                }
+                IconButton(
+                    onClick = { showDeleteDialog = true }, // Open delete confirmation dialog
+                    modifier = Modifier.size(32.dp)
+                ) {
+                    Icon(Icons.Default.Delete, contentDescription = "Delete Task")
+                }
             }
         }
     }
+
+    // Show the TaskDialog when editing
+    if (showEditDialog) {
+        TaskDialog(
+            existingTask = task,
+            onDismiss = { showEditDialog = false },
+            onTaskSaved = { showEditDialog = false },
+            homeViewModel = homeViewModel
+        )
+    }
+
+    // Show the Delete Confirmation Dialog
+    if (showDeleteDialog) {
+        AlertDialog(
+            onDismissRequest = { showDeleteDialog = false },
+            title = { Text("Delete Task") },
+            text = { Text("Are you sure you want to delete this task? This action cannot be undone.") },
+            confirmButton = {
+                Button(
+                    onClick = {
+                        homeViewModel.deleteTask(task) // Call delete function
+                        showDeleteDialog = false
+                    }
+                ) {
+                    Text("Delete")
+                }
+            },
+            dismissButton = {
+                Button(
+                    onClick = { showDeleteDialog = false }
+                ) {
+                    Text("Cancel")
+                }
+            }
+        )
+    }
 }
+
 
 @RequiresApi(Build.VERSION_CODES.O)
 @Preview

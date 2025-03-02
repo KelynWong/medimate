@@ -105,6 +105,26 @@ class HomeViewModel(private val repository: HomeDataRepository) : ViewModel() {
         loadStreakData()
     }
 
+    fun editTask(updatedTask: MedicationTask) {
+        repository.editTask(updatedTask)
+        refreshTasks()
+        loadStreakData()
+    }
+
+    fun editRepeatedTasks(
+        originalTask: MedicationTask,
+        newTitle: String,
+        newStartDate: LocalDate,
+        newEndDate: LocalDate,
+        newTimeOfDay: TimeOfDay,
+        newFrequency: Frequency,
+        newCustomFrequency: CustomFrequency?
+    ) {
+        repository.editRepeatedTasks(originalTask, newTitle, newStartDate, newEndDate, newTimeOfDay, newFrequency, newCustomFrequency)
+        refreshTasks()
+        loadStreakData()
+    }
+
     private fun loadStreakData() {
         _streakData.value = getStreakCount()
     }
@@ -159,4 +179,9 @@ class HomeViewModel(private val repository: HomeDataRepository) : ViewModel() {
         return streakMap
     }
 
+    fun deleteTask(task: MedicationTask) {
+        repository.deleteTask(task)
+        refreshTasks()
+        loadStreakData()
+    }
 }
