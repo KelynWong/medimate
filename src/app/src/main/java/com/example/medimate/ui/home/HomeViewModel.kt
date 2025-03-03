@@ -94,13 +94,14 @@ class HomeViewModel(private val repository: HomeDataRepository) : ViewModel() {
     @RequiresApi(Build.VERSION_CODES.O)
     fun addRepeatedTasks(
         title: String,
+        description: String,
         startDate: LocalDate,
         endDate: LocalDate,
         timeOfDay: TimeOfDay,
         frequency: Frequency,
         customFrequency: CustomFrequency? = null
     ) {
-        repository.addRepeatedTasks(title, startDate, endDate, timeOfDay, frequency, customFrequency)
+        repository.addRepeatedTasks(title, description, startDate, endDate, timeOfDay, frequency, customFrequency)
         refreshTasks()
         loadStreakData()
     }

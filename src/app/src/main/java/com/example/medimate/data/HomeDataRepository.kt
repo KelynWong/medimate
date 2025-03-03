@@ -100,6 +100,7 @@ class HomeDataRepository {
     @RequiresApi(Build.VERSION_CODES.O)
     fun addRepeatedTasks(
         title: String,
+        description: String,
         startDate: LocalDate,
         endDate: LocalDate,
         timeOfDay: TimeOfDay,
@@ -111,6 +112,7 @@ class HomeDataRepository {
             val taskId = "${timeOfDay.name}-$currentDate-$title"
             val task = MedicationTask(
                 id = taskId,
+                description = description,
                 title = title,
                 timeOfDay = timeOfDay,
                 date = currentDate,
