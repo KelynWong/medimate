@@ -1024,7 +1024,7 @@ fun RecommendTaskDialog(
     homeViewModel: HomeViewModel
 ) {
     val tasks = remember { mutableStateListOf<MedicationTask>() }
-    val taskName = remember { mutableStateOf("") }
+    val description = remember { mutableStateOf("") }
 
     Dialog(onDismissRequest = onDismiss) {
         Surface(
@@ -1055,8 +1055,8 @@ fun RecommendTaskDialog(
                 // Summary Description
                 Text("Summary Description")
                 OutlinedTextField(
-                    value = taskName.value,
-                    onValueChange = { taskName.value = it },
+                    value = description.value,
+                    onValueChange = { description.value = it },
                     modifier = Modifier.fillMaxWidth()
                 )
 
@@ -1070,8 +1070,7 @@ fun RecommendTaskDialog(
                         DialogTaskItem(
                             task = task,
                             onUpdate = { updatedTask -> tasks[index] = updatedTask },
-                            onRemove = { tasks.removeAt(index) },
-                            index = index
+                            onRemove = { tasks.removeAt(index) }
                         )
                     }
                 }
@@ -1092,7 +1091,24 @@ fun RecommendTaskDialog(
 
                 Button(
                     onClick = {
-                        tasks.forEach { homeViewModel.addTask(it) }
+                        tasks.forEach { task ->
+                            val updatedTask = task.copy(
+                                id = "${task.timeOfDay.name}-${task.startDate ?: task.date}-${task.title}",
+                                description = description.value
+                            )
+                            if (task.isRepeating) {
+                                homeViewModel.addRepeatedTasks(
+                                    title = updatedTask.title,
+                                    startDate = updatedTask.startDate ?: LocalDate.now(),
+                                    endDate = updatedTask.endDate ?: LocalDate.now(),
+                                    timeOfDay = updatedTask.timeOfDay,
+                                    frequency = updatedTask.frequency ?: Frequency.Daily,
+                                    customFrequency = updatedTask.customFrequency
+                                )
+                            } else {
+                                homeViewModel.addTask(updatedTask)
+                            }
+                        }
                         onTaskSaved()
                         onDismiss()
                     },
@@ -1111,8 +1127,7 @@ fun RecommendTaskDialog(
 fun DialogTaskItem(
     task: MedicationTask,
     onUpdate: (MedicationTask) -> Unit,
-    onRemove: () -> Unit,
-    index: Int
+    onRemove: () -> Unit
 ) {
     val taskName = remember { mutableStateOf(task.title) }
     val isRepeatEnabled = remember { mutableStateOf(task.isRepeating) }
@@ -1143,7 +1158,10 @@ fun DialogTaskItem(
         Text("Task name")
         OutlinedTextField(
             value = taskName.value,
-            onValueChange = { taskName.value = it },
+            onValueChange = {
+                taskName.value = it
+                onUpdate(task.copy(title = it))
+            },
             modifier = Modifier.fillMaxWidth()
         )
 
@@ -1158,7 +1176,10 @@ fun DialogTaskItem(
             Text("Repeat Task")
             Switch(
                 checked = isRepeatEnabled.value,
-                onCheckedChange = { isRepeatEnabled.value = it }
+                onCheckedChange = {
+                    isRepeatEnabled.value = it
+                    onUpdate(task.copy(isRepeating = it))
+                }
             )
         }
 
@@ -1215,8 +1236,14 @@ fun DialogTaskItem(
             FrequencySelector(
                 frequency = selectedFrequency.value ?: Frequency.Daily,
                 customDays = customDays.value,
-                onFrequencyChange = { selectedFrequency.value = it },
-                onCustomDaysChange = { customDays.value = it }
+                onFrequencyChange = {
+                    selectedFrequency.value = it
+                    onUpdate(task.copy(frequency = it))
+                },
+                onCustomDaysChange = {
+                    customDays.value = it
+                    onUpdate(task.copy(customFrequency = CustomFrequency(it)))
+                }
             )
 
             Spacer(modifier = Modifier.height(8.dp))
@@ -1266,6 +1293,7 @@ fun DialogTaskItem(
                         text = { Text(timeOfDay.name) },
                         onClick = {
                             selectedTimeOfDay.value = timeOfDay
+                            onUpdate(task.copy(timeOfDay = timeOfDay))
                             expandedTimeOfDay = false
                         }
                     )
@@ -1290,6 +1318,7 @@ fun DialogTaskItem(
                         selectedDate.value = Instant.ofEpochMilli(it)
                             .atZone(ZoneId.systemDefault())
                             .toLocalDate()
+                        onUpdate(task.copy(date = selectedDate.value))
                     }
                     showDatePicker.value = false
                 }) {
@@ -1317,6 +1346,7 @@ fun DialogTaskItem(
                         startDate.value = Instant.ofEpochMilli(it)
                             .atZone(ZoneId.systemDefault())
                             .toLocalDate()
+                        onUpdate(task.copy(startDate = startDate.value))
                     }
                     showStartDatePicker.value = false
                 }) {
@@ -1344,6 +1374,7 @@ fun DialogTaskItem(
                         endDate.value = Instant.ofEpochMilli(it)
                             .atZone(ZoneId.systemDefault())
                             .toLocalDate()
+                        onUpdate(task.copy(endDate = endDate.value))
                     }
                     showEndDatePicker.value = false
                 }) {
@@ -1505,56 +1536,69 @@ fun TaskItem(
     var showEditDialog by remember { mutableStateOf(false) }
     var showDeleteDialog by remember { mutableStateOf(false) }
     var deleteAllRepeating by remember { mutableStateOf(false) }
+    var isExpanded by remember { mutableStateOf(false) }
 
     Card(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(vertical = 4.dp),
+            .padding(vertical = 4.dp)
+            .clickable { isExpanded = !isExpanded },
         colors = CardDefaults.cardColors(
             containerColor = if (task.isCompleted) Color(0xFF81D4FA) else Color.White
         )
     ) {
-        Row(
-            modifier = Modifier
-                .padding(8.dp)
-                .fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Text(task.title)
+        Column(modifier = Modifier.padding(8.dp)) {
             Row(
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(4.dp)
+                modifier = Modifier
+                    .fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
             ) {
-                if (task.hasCheckbox) {
-                    Checkbox(
-                        checked = task.isCompleted,
-                        onCheckedChange = { isChecked ->
-                            if (!isTaskInFuture) {
-                                onTaskCompleted(task.id, isChecked)
-                            }
-                        },
-                        enabled = !isTaskInFuture,
-                        colors = CheckboxDefaults.colors(
-                            checkedColor = MaterialTheme.colorScheme.primary,
-                            uncheckedColor = Color.Gray,
-                            disabledCheckedColor = Color.Gray,
-                            disabledUncheckedColor = Color.LightGray
+                Text(task.title)
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(4.dp)
+                ) {
+                    if (task.hasCheckbox) {
+                        Checkbox(
+                            checked = task.isCompleted,
+                            onCheckedChange = { isChecked ->
+                                if (!isTaskInFuture) {
+                                    onTaskCompleted(task.id, isChecked)
+                                }
+                            },
+                            enabled = !isTaskInFuture,
+                            colors = CheckboxDefaults.colors(
+                                checkedColor = MaterialTheme.colorScheme.primary,
+                                uncheckedColor = Color.Gray,
+                                disabledCheckedColor = Color.Gray,
+                                disabledUncheckedColor = Color.LightGray
+                            )
                         )
-                    )
+                    }
+                    IconButton(
+                        onClick = { showEditDialog = true },
+                        modifier = Modifier.size(32.dp)
+                    ) {
+                        Icon(Icons.Default.Edit, contentDescription = "Edit Task")
+                    }
+                    IconButton(
+                        onClick = { showDeleteDialog = true },
+                        modifier = Modifier.size(32.dp)
+                    ) {
+                        Icon(Icons.Default.Delete, contentDescription = "Delete Task")
+                    }
                 }
-                IconButton(
-                    onClick = { showEditDialog = true },
-                    modifier = Modifier.size(32.dp)
-                ) {
-                    Icon(Icons.Default.Edit, contentDescription = "Edit Task")
-                }
-                IconButton(
-                    onClick = { showDeleteDialog = true },
-                    modifier = Modifier.size(32.dp)
-                ) {
-                    Icon(Icons.Default.Delete, contentDescription = "Delete Task")
-                }
+            }
+
+            // Display description if available and expanded
+            if (isExpanded && !task.description.isNullOrEmpty()) {
+                Text(
+                    text = task.description,
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = Color.Gray,
+                    modifier = Modifier.padding(top = 4.dp)
+                )
             }
         }
     }
