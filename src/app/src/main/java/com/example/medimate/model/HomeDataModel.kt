@@ -5,6 +5,7 @@ import java.time.LocalDate
 data class MedicationTask(
     val id: String,
     val title: String,
+    val description: String? = null,
     val isCompleted: Boolean = false,
     val timeOfDay: TimeOfDay,
     val hasCheckbox: Boolean = true,
