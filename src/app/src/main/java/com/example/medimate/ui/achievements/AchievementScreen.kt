@@ -1,5 +1,6 @@
 package com.example.medimate.ui.achievements
 
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -73,24 +74,26 @@ fun ProfileSection() {
         shape = RoundedCornerShape(12.dp),
         modifier = Modifier
             .fillMaxWidth()
-            .height(150.dp)
+            .height(230.dp)
     ) {
         Row(
-            modifier = Modifier.padding(16.dp),
+            modifier = Modifier.padding(10.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
             Column(modifier = Modifier.weight(1f)) {
                 Box(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .height(90.dp)
+                        .height(180.dp)
                         .padding(top = 8.dp),
                     contentAlignment = Alignment.Center
                 ) {
-                    Icon(
-                        painter = painterResource(id = R.drawable.ic_trophy_black_24),
-                        contentDescription = "Dino Avatar",
-                        modifier = Modifier.size(140.dp)
+                    Image(
+                        painter = painterResource(id = R.drawable.avatar1_1), // Replace with your image
+                        contentDescription = "Pet Image",
+                        modifier = Modifier
+                            .size(180.dp)
+                            .align(Alignment.TopCenter)
                     )
                 }
                 Text(text = "5 Lvl", fontSize = 15.sp, fontWeight = FontWeight.Bold)
@@ -146,6 +149,7 @@ fun ProfileSection() {
                         modifier = Modifier.fillMaxHeight()
                     )
                 }
+
                 Button(
                     onClick = { /* Redeem Reward */ },
                     shape = RoundedCornerShape(bottomStart = 12.dp, bottomEnd = 12.dp),
@@ -155,6 +159,20 @@ fun ProfileSection() {
                         .padding(top = 8.dp)
                 ) {
                     Text(text = "Redeem Reward")
+                    Icon(
+                        painter = painterResource(id = R.drawable.ic_trophy_black_24),
+                        contentDescription = "Redeem"
+                    )
+                }
+                Button(
+                    onClick = { /* Redeem Reward */ },
+                    shape = RoundedCornerShape(12.dp),
+                    modifier = Modifier
+                        .weight(1f)
+                        .fillMaxWidth()
+                        .padding(top = 8.dp)
+                ) {
+                    Text(text = "Play Games")
                     Icon(
                         painter = painterResource(id = R.drawable.ic_trophy_black_24),
                         contentDescription = "Redeem"
