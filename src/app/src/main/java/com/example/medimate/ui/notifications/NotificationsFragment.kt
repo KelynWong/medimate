@@ -31,6 +31,7 @@ import androidx.compose.material3.ProgressIndicatorDefaults
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -47,6 +48,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.fragment.app.Fragment
 import com.example.medimate.R
+import com.example.medimate.ui.notifications.NotificationHelper.createNotificationChannel
 import com.example.medimate.ui.theme.MediMateTheme
 
 /*
@@ -149,14 +151,7 @@ fun TreatmentsScreen(
 
         Spacer(modifier = Modifier.height(16.dp))
 
-        val context = LocalContext.current
-        // Notification test
-        Button(
-            onClick = { NotificationHelper.sendNotification(context) },
-            modifier = Modifier.padding(16.dp)
-        ) {
-            Text("Send Notification")
-        }
+        NotificationButton()
 
         SymptomsSection()
 
@@ -167,6 +162,23 @@ fun TreatmentsScreen(
         HealthDataScreen()
     }
 //    }
+}
+
+@Composable
+fun NotificationButton() {
+    // Notification test
+    val context = LocalContext.current
+
+    LaunchedEffect(Unit) {
+        createNotificationChannel(context)
+    }
+
+    Button(
+        onClick = { NotificationHelper.sendNotification(context) },
+        modifier = Modifier.padding(16.dp)
+    ) {
+        Text("Send Notification")
+    }
 }
 
 @Composable
