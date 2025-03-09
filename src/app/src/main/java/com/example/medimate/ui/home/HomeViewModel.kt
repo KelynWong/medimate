@@ -94,13 +94,34 @@ class HomeViewModel(private val repository: HomeDataRepository) : ViewModel() {
     @RequiresApi(Build.VERSION_CODES.O)
     fun addRepeatedTasks(
         title: String,
+        description: String,
         startDate: LocalDate,
         endDate: LocalDate,
         timeOfDay: TimeOfDay,
         frequency: Frequency,
         customFrequency: CustomFrequency? = null
     ) {
-        repository.addRepeatedTasks(title, startDate, endDate, timeOfDay, frequency, customFrequency)
+        repository.addRepeatedTasks(title, description, startDate, endDate, timeOfDay, frequency, customFrequency)
+        refreshTasks()
+        loadStreakData()
+    }
+
+    fun editTask(updatedTask: MedicationTask) {
+        repository.editTask(updatedTask)
+        refreshTasks()
+        loadStreakData()
+    }
+
+    fun editRepeatedTasks(
+        originalTask: MedicationTask,
+        newTitle: String,
+        newStartDate: LocalDate,
+        newEndDate: LocalDate,
+        newTimeOfDay: TimeOfDay,
+        newFrequency: Frequency,
+        newCustomFrequency: CustomFrequency?
+    ) {
+        repository.editRepeatedTasks(originalTask, newTitle, newStartDate, newEndDate, newTimeOfDay, newFrequency, newCustomFrequency)
         refreshTasks()
         loadStreakData()
     }
@@ -159,4 +180,15 @@ class HomeViewModel(private val repository: HomeDataRepository) : ViewModel() {
         return streakMap
     }
 
+    fun deleteTask(task: MedicationTask) {
+        repository.deleteTask(task)
+        refreshTasks()
+        loadStreakData()
+    }
+
+    fun deleteRepeatingTask(task: MedicationTask) {
+        repository.deleteRepeatingTasks(task)
+        refreshTasks()
+        loadStreakData()
+    }
 }
