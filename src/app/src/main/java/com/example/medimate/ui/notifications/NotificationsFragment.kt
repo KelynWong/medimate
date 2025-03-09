@@ -5,10 +5,9 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import androidx.activity.ComponentActivity
-import androidx.activity.compose.setContent
 import androidx.annotation.RequiresApi
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -25,6 +24,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.ProgressIndicatorDefaults
@@ -35,6 +35,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
@@ -54,7 +55,7 @@ import com.example.medimate.ui.theme.MediMateTheme
 /*
 TODO for this screen:
 
-Seperate screens
+Separate screens
 
 Add nicer graphs
 
@@ -117,49 +118,17 @@ fun TreatmentsScreen(
             .fillMaxSize()
             .padding(horizontal = 16.dp, vertical = 8.dp)
     ) {
-        Text("Treatments", fontSize = 22.sp, fontWeight = FontWeight.Bold)
+        TreatmentSection()
 
-        Spacer(modifier = Modifier.height(8.dp))
-
-        TreatmentItem(
-            "Migraine",
-            "1 medication",
-            "20 qty remaining",
-            10,
-            12,
-            R.drawable.ic_pill,
-            Color(0xFF34D399)
-        )
-        TreatmentItem(
-            "Fever",
-            "1 medication",
-            "20 qty remaining",
-            11,
-            13,
-            R.drawable.ic_thermometer,
-            Color(0xFF8B5CF6)
-        )
-        TreatmentItem(
-            "Thyroid disease",
-            "2 medication",
-            "20 qty remaining",
-            5,
-            10,
-            R.drawable.ic_thyroid,
-            Color(0xFFEC6B56)
-        )
-
-        Spacer(modifier = Modifier.height(16.dp))
+        Spacer(modifier = Modifier.height(32.dp))
 
         NotificationButton()
 
         SymptomsSection()
 
-        Spacer(modifier = Modifier.height(16.dp))
+        Spacer(modifier = Modifier.height(32.dp))
 
         ViewHealthDataButton()
-
-        HealthDataScreen()
     }
 //    }
 }
@@ -179,6 +148,41 @@ fun NotificationButton() {
     ) {
         Text("Send Notification")
     }
+}
+
+@Composable
+fun TreatmentSection() {
+    Text("Treatments", fontSize = 36.sp)
+
+    Spacer(modifier = Modifier.height(8.dp))
+
+    TreatmentItem(
+        "Migraine",
+        "1 medication",
+        "20 qty remaining",
+        10,
+        12,
+        R.drawable.ic_pill,
+        Color(0xFF34D399)
+    )
+    TreatmentItem(
+        "Fever",
+        "1 medication",
+        "20 qty remaining",
+        11,
+        13,
+        R.drawable.ic_thermometer,
+        Color(0xFF8B5CF6)
+    )
+    TreatmentItem(
+        "Thyroid disease",
+        "2 medication",
+        "20 qty remaining",
+        5,
+        10,
+        R.drawable.ic_thyroid,
+        Color(0xFFEC6B56)
+    )
 }
 
 @Composable
@@ -209,36 +213,46 @@ fun TreatmentItem(
         Spacer(modifier = Modifier.width(12.dp))
 
         Column(modifier = Modifier.weight(1f)) {
-            Text(title, fontWeight = FontWeight.Bold)
-            Text(subtitle, fontSize = 12.sp, color = Color.Gray)
-            Text(quantity, fontSize = 12.sp, color = Color.Gray)
+            Text(title, fontSize = 18.sp, fontWeight = FontWeight.Bold)
+            Text(subtitle, fontSize = 12.sp)
+            Text(quantity, fontSize = 12.sp)
         }
 
         CircularProgressIndicator(
             progress = { progress / total.toFloat() },
             color = color,
-            modifier = Modifier.size(24.dp),
+            modifier = Modifier.size(30.dp),
             trackColor = ProgressIndicatorDefaults.circularIndeterminateTrackColor,
         )
 
         Spacer(modifier = Modifier.width(8.dp))
 
-        Text("$progress / $total days", fontSize = 12.sp, color = Color.Gray)
+        Text("$progress / $total days", fontSize = 12.sp, color = Color(0xFF606060))
     }
 }
 
 @Composable
 fun SymptomsSection() {
     Column {
-        Text("Symptoms", fontWeight = FontWeight.Bold, color = Color(0xFF3B82F6), fontSize = 18.sp)
-        Text("How are you feeling today?", fontSize = 14.sp, color = Color.Gray)
+        Text("Symptoms", color = Color(0xFF5169F1), fontSize = 21.sp)
 
         Spacer(modifier = Modifier.height(8.dp))
 
-        Row {
-            SymptomChip("Headache", R.drawable.ic_headache, Color(0xFFFFC107))
-            Spacer(modifier = Modifier.width(8.dp))
-            SymptomChip("Nausea", R.drawable.ic_nausea, Color(0xFF34D399))
+        Card(
+            colors = CardDefaults.cardColors(
+                containerColor = Color.White,
+            ),
+            modifier = Modifier
+                .size(width = 390.dp, height = 100.dp)
+        ) {
+            Text("How are you feeling today?", fontSize = 14.sp, color = Color(0xFF5169F1), modifier = Modifier
+                .padding(8.dp))
+
+            Row {
+                SymptomChip("Headache", R.drawable.ic_headache, Color(0xFF00BCD4))
+                Spacer(modifier = Modifier.width(8.dp))
+                SymptomChip("Nausea", R.drawable.ic_nausea, Color(0xFF00BCD4))
+            }
         }
     }
 }
@@ -247,41 +261,49 @@ fun SymptomsSection() {
 fun SymptomChip(label: String, iconRes: Int, color: Color) {
     Row(
         modifier = Modifier
-            .background(color.copy(alpha = 0.2f), shape = RoundedCornerShape(20.dp))
+            .background(color.copy(alpha = 0.2f), shape = RoundedCornerShape(30.dp))
             .padding(horizontal = 12.dp, vertical = 6.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Icon(
+        Image(
             painter = painterResource(id = iconRes),
             contentDescription = label,
-//            tint = color,
-            modifier = Modifier.size(18.dp)
+            modifier = Modifier.size(30.dp)
         )
-        Spacer(modifier = Modifier.width(4.dp))
+        Spacer(modifier = Modifier.width(8.dp))
         Text(label, fontSize = 14.sp, fontWeight = FontWeight.Medium)
     }
 }
 
 @Composable
 fun ViewHealthDataButton() {
+//    Button(
+//        onClick = { /* Navigate to health data */ },
+//        modifier = Modifier
+//            .fillMaxWidth()
+//            .padding(vertical = 8.dp),
+//        shape = RoundedCornerShape(12.dp),
+//        colors = ButtonDefaults.buttonColors(Color(0xFF3B82F6))
+//    ) {
+//        Text("View Health Data", fontSize = 16.sp, color = Color.White)
+//    }
+
     Button(
-        onClick = { /* Navigate to health data */ },
         modifier = Modifier
             .fillMaxWidth()
-            .padding(vertical = 8.dp),
-        shape = RoundedCornerShape(12.dp),
-        colors = ButtonDefaults.buttonColors(Color(0xFF3B82F6))
+            .background(
+                brush = Brush.horizontalGradient(
+                    colors = listOf(
+                        Color.White,
+                        Color(0xFF8DAFEC),
+                    )
+                ), shape = ButtonDefaults.shape
+            )
+            .height(ButtonDefaults.MinHeight),
+        onClick = { /* Navigate to health data */},
+        colors = ButtonDefaults.buttonColors(containerColor = Color.Transparent)
     ) {
-        Text("View Health Data", fontSize = 16.sp, color = Color.White)
-    }
-}
-
-class MainActivity : ComponentActivity() {
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-        setContent {
-            HealthDataScreen()
-        }
+        Text("View Health Data", fontSize = 16.sp, color = Color(0xFF5169F1))
     }
 }
 
