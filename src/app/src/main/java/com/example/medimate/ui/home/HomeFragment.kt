@@ -1,5 +1,6 @@
 package com.example.medimate.ui.home
 
+import LocalExtendedColorScheme
 import android.app.Activity
 import android.os.Build
 import android.os.Bundle
@@ -210,7 +211,7 @@ fun CalendarViewSelector(
         modifier = Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(24.dp))
-            .background(Color(0xFFE0E0E0))
+            .background(MaterialTheme.colorScheme.secondaryContainer)
             .padding(4.dp),
         horizontalArrangement = Arrangement.SpaceBetween
     ) {
@@ -241,14 +242,14 @@ fun CalendarViewOption(
     Box(
         modifier = Modifier
             .clip(RoundedCornerShape(20.dp))
-            .background(if (isSelected) Color(0xFF81D4FA) else Color.Transparent)
+            .background(if (isSelected) MaterialTheme.colorScheme.inversePrimary else Color.Transparent)
             .clickable(onClick = onClick)
             .padding(vertical = 8.dp, horizontal = 12.dp),
         contentAlignment = Alignment.Center
     ) {
         Text(
             text = text,
-            color = if (isSelected) Color.White else Color.Gray
+            color = if (isSelected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outline
         )
     }
 }
@@ -397,7 +398,7 @@ fun MonthView(
                                 .fillMaxSize()
                                 .alpha(0.3f),
                             textAlign = TextAlign.Center,
-                            color = Color.Gray,
+                            color = MaterialTheme.colorScheme.outlineVariant,
                             fontSize = 18.sp
                         )
                     }
@@ -526,7 +527,7 @@ fun YearView(
                                     .fillMaxSize()
                                     .alpha(0.3f),
                                 textAlign = TextAlign.Center,
-                                color = Color.Gray,
+                                color = MaterialTheme.colorScheme.outlineVariant,
                                 fontSize = 18.sp
                             )
                         }
@@ -556,9 +557,9 @@ fun CalendarDay(
     val backgroundColor = when {
         date.isAfter(currentDate) -> Color.Transparent // Future dates are always transparent
         tasks.isEmpty() -> Color.Transparent // No tasks
-        tasks.all { it.isCompleted } -> Color(0xFFB2DFBA) // Light green - all completed
-        tasks.none { it.isCompleted } -> Color(0xFFFFCDD2) // Light red - none completed
-        else -> Color(0xFFFFE0B2) // Light yellow - partially completed
+        tasks.all { it.isCompleted } -> LocalExtendedColorScheme.current.taskCompleted
+        tasks.none { it.isCompleted } -> LocalExtendedColorScheme.current.taskNone
+        else -> LocalExtendedColorScheme.current.taskPartial
     }
 
     Box(
@@ -574,7 +575,7 @@ fun CalendarDay(
             )
             .border(
                 width = 1.dp,
-                color = if (isSelected) MaterialTheme.colorScheme.primary else Color.LightGray,
+                color = if (isSelected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant,
                 shape = RoundedCornerShape(12.dp)
             )
             .clickable(onClick = onClick),
@@ -589,14 +590,14 @@ fun CalendarDay(
                 text = date.dayOfMonth.toString(),
                 fontSize = 18.sp,
                 fontWeight = FontWeight.Bold,
-                color = if (isSelected) MaterialTheme.colorScheme.primary else Color.Black
+                color = if (isSelected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.inverseSurface
             )
             if (streakCount != null) {
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.Center
                 ) {
-                    Text(text = streakCount.toString(), fontSize = 12.sp, color = Color.Black)
+                    Text(text = streakCount.toString(), fontSize = 12.sp, color = MaterialTheme.colorScheme.inverseSurface)
                     Text(text = "🔥", fontSize = 14.sp)
                 }
             }
@@ -628,7 +629,7 @@ fun DateHeader(selectedDate: LocalDate, homeViewModel: HomeViewModel) {
     ) {
         Text(
             text = selectedDate.format(dateFormatter),
-            style = MaterialTheme.typography.titleMedium,
+            style = MaterialTheme.typography.titleLarge,
             color = MaterialTheme.colorScheme.primary
         )
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -642,15 +643,14 @@ fun DateHeader(selectedDate: LocalDate, homeViewModel: HomeViewModel) {
                     }
                 },
                 colors = ButtonDefaults.buttonColors(
-                    containerColor = Color(0xFF81D4FA)
-                )
+                    containerColor = MaterialTheme.colorScheme.inversePrimary                )
             ) {
                 Text("Add via 📷")
             }
             Button(
                 onClick = { showTaskDialog.value = true },
                 colors = ButtonDefaults.buttonColors(
-                    containerColor = Color(0xFF81D4FA)
+                    containerColor = MaterialTheme.colorScheme.inversePrimary
                 )
             ) {
                 Text("Add")
@@ -706,7 +706,10 @@ fun TaskDialog(
     Dialog(onDismissRequest = onDismiss) {
         Surface(
             shape = RoundedCornerShape(8.dp),
-            color = Color.White
+            color = MaterialTheme.colorScheme.surface,
+            modifier = Modifier
+                .border(1.dp, MaterialTheme.colorScheme.primary, RoundedCornerShape(8.dp)),
+            shadowElevation = 8.dp
         ) {
             Column(modifier = Modifier.padding(16.dp)) {
                 // Header
@@ -723,6 +726,8 @@ fun TaskDialog(
                         Icon(Icons.Default.Close, contentDescription = "Close")
                     }
                 }
+
+                HorizontalDivider(modifier = Modifier.padding(vertical = 8.dp))
 
                 Spacer(modifier = Modifier.height(8.dp))
 
@@ -927,7 +932,7 @@ fun TaskDialog(
                         onTaskSaved()
                         onDismiss()
                     },
-                    colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF4FC3F7)),
+                    colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.inversePrimary),
                     modifier = Modifier.fillMaxWidth()
                 ) {
                     Text(if (existingTask == null) "Create New" else "Update Task")
@@ -1019,7 +1024,6 @@ fun TaskDialog(
 }
 
 @RequiresApi(Build.VERSION_CODES.O)
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun RecommendTaskDialog(
     onDismiss: () -> Unit,
@@ -1032,10 +1036,12 @@ fun RecommendTaskDialog(
     Dialog(onDismissRequest = onDismiss) {
         Surface(
             shape = RoundedCornerShape(8.dp),
-            color = Color.White,
+            color = MaterialTheme.colorScheme.surface,
             modifier = Modifier
+                .border(1.dp, MaterialTheme.colorScheme.primary, RoundedCornerShape(8.dp))
                 .fillMaxWidth()
-                .heightIn(max = LocalConfiguration.current.screenHeightDp.dp * 0.8f)
+                .heightIn(max = LocalConfiguration.current.screenHeightDp.dp * 0.8f),
+            shadowElevation = 8.dp
         ) {
             Column(modifier = Modifier.padding(16.dp)) {
                 // Header
@@ -1052,6 +1058,8 @@ fun RecommendTaskDialog(
                         Icon(Icons.Default.Close, contentDescription = "Close")
                     }
                 }
+
+                HorizontalDivider(modifier = Modifier.padding(vertical = 8.dp))
 
                 Spacer(modifier = Modifier.height(8.dp))
 
@@ -1513,7 +1521,7 @@ fun TaskSection(
     Text(
         text = title,
         style = MaterialTheme.typography.titleMedium,
-        color = Color.Gray,
+        color = MaterialTheme.colorScheme.outline,
         modifier = Modifier.padding(vertical = 8.dp)
     )
     if (tasks.isEmpty()) {
@@ -1526,7 +1534,7 @@ fun TaskSection(
             Text(
                 text = "No task",
                 style = MaterialTheme.typography.bodyMedium,
-                color = Color.Gray
+                color = MaterialTheme.colorScheme.inverseSurface
             )
         }
     } else {
@@ -1559,7 +1567,7 @@ fun TaskItem(
                 if (task.description.isNullOrEmpty()) Modifier else Modifier.clickable { isExpanded = !isExpanded }
             ),
         colors = CardDefaults.cardColors(
-            containerColor = if (task.isCompleted) Color(0xFF81D4FA) else Color.White
+            containerColor = if (task.isCompleted) MaterialTheme.colorScheme.inversePrimary else MaterialTheme.colorScheme.surfaceVariant
         )
     ) {
         Column(modifier = Modifier.padding(8.dp)) {
