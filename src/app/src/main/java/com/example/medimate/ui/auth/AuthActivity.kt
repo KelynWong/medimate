@@ -14,38 +14,47 @@ class AuthActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContent {
-            val navController = rememberNavController()
+            MediMateTheme {
+                val navController = rememberNavController()
 
-            NavHost(navController, startDestination = "welcome") {
-                composable("welcome") {
-                    MediMateTheme {
+                NavHost(navController, startDestination = "welcome") {
+                    composable("welcome") {
                         WelcomeScreen(
                             onLoginClick = { navController.navigate("login") },
                             onSignUpClick = { navController.navigate("signup") }
                         )
                     }
-                }
-                composable("login") {
-                    MediMateTheme {
-                        LoginScreen(
-                            onBackClick = { navController.navigateUp() },
-                            onLoginSuccess = {
-                                startActivity(Intent(this@AuthActivity, MainActivity::class.java))
-                                finish()
-                            },
-                            onSignUpClick = { navController.navigate("signup") }
-                        )
+                    composable("login") {
+                            LoginScreen(
+                                onBackClick = { navController.navigateUp() },
+                                onLoginSuccess = {
+                                    startActivity(
+                                        Intent(
+                                            this@AuthActivity,
+                                            MainActivity::class.java
+                                        )
+                                    )
+                                    finish()
+                                },
+                                onSignUpClick = { navController.navigate("signup") }
+                            )
+
                     }
-                }
-                composable("signup") {
-                    MediMateTheme {
-                        SignUpScreen(
-                            onBackClick = { navController.navigateUp() },
-                            onSignUpSuccess = {
-                                startActivity(Intent(this@AuthActivity, MainActivity::class.java))
-                                finish()
-                            }
-                        )
+                    composable("signup") {
+
+                            SignUpScreen(
+                                onBackClick = { navController.navigateUp() },
+                                onSignUpSuccess = {
+                                    startActivity(
+                                        Intent(
+                                            this@AuthActivity,
+                                            MainActivity::class.java
+                                        )
+                                    )
+                                    finish()
+                                }
+                            )
+
                     }
                 }
             }
