@@ -2,6 +2,26 @@ package com.example.medimate.ui.theme
 
 import androidx.compose.ui.graphics.Color
 
+// Light mode colors
+val taskCompletedLight = Color(0xFFB2DFBA) // Light green
+val taskPartialLight = Color(0xFFFFE0B2) // Light yellow
+val taskNoneLight = Color(0xFFFFCDD2) // Light red
+
+// Dark mode colors
+val taskCompletedDark = Color(0xFF4CAF50) // Dark green
+val taskPartialDark = Color(0xFFFFB74D) // Dark yellow
+val taskNoneDark = Color(0xFFE57373) // Dark red
+
+// Medium contrast
+val taskCompletedMediumContrast = Color(0xFF388E3C)
+val taskPartialMediumContrast = Color(0xFFFFB74D)
+val taskNoneMediumContrast = Color(0xFFE57373)
+
+// High contrast
+val taskCompletedHighContrast = Color(0xFF2E7D32)
+val taskPartialHighContrast = Color(0xFFFF9800)
+val taskNoneHighContrast = Color(0xFFC62828)
+
 val primaryLight = Color(0xFF00687A)
 val onPrimaryLight = Color(0xFFFFFFFF)
 val primaryContainerLight = Color(0xFFACEDFF)

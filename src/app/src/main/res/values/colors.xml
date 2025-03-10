@@ -1,4 +1,3 @@
-<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <color name="primary_light">#00687A</color>
     <color name="on_primary_light">#FFFFFF</color>
@@ -35,6 +34,79 @@
     <color name="surface_container_light">#E9EFF1</color>
     <color name="surface_container_high_light">#E4E9EB</color>
     <color name="surface_container_highest_light">#DEE3E5</color>
+
+    <color name="primary_light_medium_contrast">#003C47</color>
+    <color name="on_primary_light_medium_contrast">#FFFFFF</color>
+    <color name="primary_container_light_medium_contrast">#1E778A</color>
+    <color name="on_primary_container_light_medium_contrast">#FFFFFF</color>
+    <color name="secondary_light_medium_contrast">#233A40</color>
+    <color name="on_secondary_light_medium_contrast">#FFFFFF</color>
+    <color name="secondary_container_light_medium_contrast">#597178</color>
+    <color name="on_secondary_container_light_medium_contrast">#FFFFFF</color>
+    <color name="tertiary_light_medium_contrast">#2E3453</color>
+    <color name="on_tertiary_light_medium_contrast">#FFFFFF</color>
+    <color name="tertiary_container_light_medium_contrast">#656B8D</color>
+    <color name="on_tertiary_container_light_medium_contrast">#FFFFFF</color>
+    <color name="error_light_medium_contrast">#740006</color>
+    <color name="on_error_light_medium_contrast">#FFFFFF</color>
+    <color name="error_container_light_medium_contrast">#CF2C27</color>
+    <color name="on_error_container_light_medium_contrast">#FFFFFF</color>
+    <color name="background_light_medium_contrast">#F5FAFC</color>
+    <color name="on_background_light_medium_contrast">#171C1E</color>
+    <color name="surface_light_medium_contrast">#F5FAFC</color>
+    <color name="on_surface_light_medium_contrast">#0C1214</color>
+    <color name="surface_variant_light_medium_contrast">#DBE4E7</color>
+    <color name="on_surface_variant_light_medium_contrast">#2F383A</color>
+    <color name="outline_light_medium_contrast">#4B5457</color>
+    <color name="outline_variant_light_medium_contrast">#666F71</color>
+    <color name="scrim_light_medium_contrast">#000000</color>
+    <color name="inverse_surface_light_medium_contrast">#2C3133</color>
+    <color name="inverse_on_surface_light_medium_contrast">#ECF2F4</color>
+    <color name="inverse_primary_light_medium_contrast">#84D2E7</color>
+    <color name="surface_dim_light_medium_contrast">#C2C7C9</color>
+    <color name="surface_bright_light_medium_contrast">#F5FAFC</color>
+    <color name="surface_container_lowest_light_medium_contrast">#FFFFFF</color>
+    <color name="surface_container_low_light_medium_contrast">#EFF4F7</color>
+    <color name="surface_container_light_medium_contrast">#E4E9EB</color>
+    <color name="surface_container_high_light_medium_contrast">#D8DEE0</color>
+    <color name="surface_container_highest_light_medium_contrast">#CDD2D5</color>
+
+    <color name="primary_light_high_contrast">#00313B</color>
+    <color name="on_primary_light_high_contrast">#FFFFFF</color>
+    <color name="primary_container_light_high_contrast">#00515F</color>
+    <color name="on_primary_container_light_high_contrast">#FFFFFF</color>
+    <color name="secondary_light_high_contrast">#182F36</color>
+    <color name="on_secondary_light_high_contrast">#FFFFFF</color>
+    <color name="secondary_container_light_high_contrast">#364D53</color>
+    <color name="on_secondary_container_light_high_contrast">#FFFFFF</color>
+    <color name="tertiary_light_high_contrast">#242A48</color>
+    <color name="on_tertiary_light_high_contrast">#FFFFFF</color>
+    <color name="tertiary_container_light_high_contrast">#414767</color>
+    <color name="on_tertiary_container_light_high_contrast">#FFFFFF</color>
+    <color name="error_light_high_contrast">#600004</color>
+    <color name="on_error_light_high_contrast">#FFFFFF</color>
+    <color name="error_container_light_high_contrast">#98000A</color>
+    <color name="on_error_container_light_high_contrast">#FFFFFF</color>
+    <color name="background_light_high_contrast">#F5FAFC</color>
+    <color name="on_background_light_high_contrast">#171C1E</color>
+    <color name="surface_light_high_contrast">#F5FAFC</color>
+    <color name="on_surface_light_high_contrast">#000000</color>
+    <color name="surface_variant_light_high_contrast">#DBE4E7</color>
+    <color name="on_surface_variant_light_high_contrast">#000000</color>
+    <color name="outline_light_high_contrast">#252D30</color>
+    <color name="outline_variant_light_high_contrast">#424B4D</color>
+    <color name="scrim_light_high_contrast">#000000</color>
+    <color name="inverse_surface_light_high_contrast">#2C3133</color>
+    <color name="inverse_on_surface_light_high_contrast">#FFFFFF</color>
+    <color name="inverse_primary_light_high_contrast">#84D2E7</color>
+    <color name="surface_dim_light_high_contrast">#B4BABC</color>
+    <color name="surface_bright_light_high_contrast">#F5FAFC</color>
+    <color name="surface_container_lowest_light_high_contrast">#FFFFFF</color>
+    <color name="surface_container_low_light_high_contrast">#ECF2F4</color>
+    <color name="surface_container_light_high_contrast">#DEE3E5</color>
+    <color name="surface_container_high_light_high_contrast">#D0D5D7</color>
+    <color name="surface_container_highest_light_high_contrast">#C2C7C9</color>
+
     <color name="primary_dark">#84D2E7</color>
     <color name="on_primary_dark">#003640</color>
     <color name="primary_container_dark">#004E5C</color>
@@ -66,8 +138,8 @@
     <color name="surface_dim_dark">#0F1416</color>
     <color name="surface_bright_dark">#343A3C</color>
     <color name="surface_container_lowest_dark">#090F11</color>
-    <color name="surface_container_low_dark">#171C1E</color>
-    <color name="surface_container_dark">#1B2022</color>
-    <color name="surface_container_high_dark">#252B2D</color>
-    <color name="surface_container_highest_dark">#303638</color>
+    <color name="surface_container_low_dark">#1C2426</color>
+    <color name="surface_container_dark">#262E30</color>
+    <color name="surface_container_high_dark">#2C3537</color>
+    <color name="surface_container_highest_dark">#353E40</color>
 </resources>

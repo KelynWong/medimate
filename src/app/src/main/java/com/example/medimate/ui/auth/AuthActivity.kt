@@ -4,6 +4,9 @@ import android.content.Intent
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.material3.Surface
+import androidx.compose.ui.Modifier
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
@@ -14,38 +17,52 @@ class AuthActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContent {
-            val navController = rememberNavController()
+            MediMateTheme {
+                Surface(
+                    modifier = Modifier
+                        .fillMaxSize()
+                ) {
+                    val navController = rememberNavController()
 
-            NavHost(navController, startDestination = "welcome") {
-                composable("welcome") {
-                    MediMateTheme {
-                        WelcomeScreen(
-                            onLoginClick = { navController.navigate("login") },
-                            onSignUpClick = { navController.navigate("signup") }
-                        )
-                    }
-                }
-                composable("login") {
-                    MediMateTheme {
-                        LoginScreen(
-                            onBackClick = { navController.navigateUp() },
-                            onLoginSuccess = {
-                                startActivity(Intent(this@AuthActivity, MainActivity::class.java))
-                                finish()
-                            },
-                            onSignUpClick = { navController.navigate("signup") }
-                        )
-                    }
-                }
-                composable("signup") {
-                    MediMateTheme {
-                        SignUpScreen(
-                            onBackClick = { navController.navigateUp() },
-                            onSignUpSuccess = {
-                                startActivity(Intent(this@AuthActivity, MainActivity::class.java))
-                                finish()
-                            }
-                        )
+                    NavHost(navController, startDestination = "welcome") {
+                        composable("welcome") {
+                            WelcomeScreen(
+                                onLoginClick = { navController.navigate("login") },
+                                onSignUpClick = { navController.navigate("signup") }
+                            )
+                        }
+                        composable("login") {
+                            LoginScreen(
+                                onBackClick = { navController.navigateUp() },
+                                onLoginSuccess = {
+                                    startActivity(
+                                        Intent(
+                                            this@AuthActivity,
+                                            MainActivity::class.java
+                                        )
+                                    )
+                                    finish()
+                                },
+                                onSignUpClick = { navController.navigate("signup") }
+                            )
+
+                        }
+                        composable("signup") {
+
+                            SignUpScreen(
+                                onBackClick = { navController.navigateUp() },
+                                onSignUpSuccess = {
+                                    startActivity(
+                                        Intent(
+                                            this@AuthActivity,
+                                            MainActivity::class.java
+                                        )
+                                    )
+                                    finish()
+                                }
+                            )
+
+                        }
                     }
                 }
             }
