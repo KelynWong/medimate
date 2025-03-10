@@ -19,7 +19,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -136,7 +135,7 @@ fun SignUpScreen(
                 Text("I agree to the ", modifier = Modifier.padding(start = 8.dp))
                 Text(
                     text = "Terms of Service",
-                    color = Color.Blue,
+                    color = MaterialTheme.colorScheme.tertiary,
                     textDecoration = TextDecoration.Underline,
                     modifier = Modifier.clickable {
                         setShowTermsDialog(true)
@@ -145,7 +144,7 @@ fun SignUpScreen(
                 Text(" and ")
                 Text(
                     text = "Privacy Policy",
-                    color = Color.Blue,
+                    color = MaterialTheme.colorScheme.tertiary,
                     textDecoration = TextDecoration.Underline,
                     modifier = Modifier.clickable {
                         setShowPrivacyDialog(true)

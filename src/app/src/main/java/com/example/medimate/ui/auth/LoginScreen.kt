@@ -23,6 +23,7 @@ import androidx.compose.ui.text.input.VisualTransformation
 import com.example.medimate.R
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.foundation.isSystemInDarkTheme
 
 @Composable
 fun LoginScreen(
@@ -150,7 +151,8 @@ fun LoginScreen(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.Start
             ) {
-                Icon(painterResource(R.drawable.apple), contentDescription = null, tint = Color.Unspecified)
+                val tintColor = if (isSystemInDarkTheme()) Color.White else Color.Unspecified
+                Icon(painterResource(R.drawable.apple), contentDescription = null, tint = tintColor)
                 Text("Sign in with Apple",
                     modifier = Modifier.weight(1f),
                     textAlign = TextAlign.Center)

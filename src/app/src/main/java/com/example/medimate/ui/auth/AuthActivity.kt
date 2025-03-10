@@ -4,6 +4,9 @@ import android.content.Intent
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.material3.Surface
+import androidx.compose.ui.Modifier
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
@@ -15,16 +18,20 @@ class AuthActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         setContent {
             MediMateTheme {
-                val navController = rememberNavController()
+                Surface (
+                    modifier = Modifier
+                    .fillMaxSize()
+                ) {
+                    val navController = rememberNavController()
 
-                NavHost(navController, startDestination = "welcome") {
-                    composable("welcome") {
-                        WelcomeScreen(
-                            onLoginClick = { navController.navigate("login") },
-                            onSignUpClick = { navController.navigate("signup") }
-                        )
-                    }
-                    composable("login") {
+                    NavHost(navController, startDestination = "welcome") {
+                        composable("welcome") {
+                            WelcomeScreen(
+                                onLoginClick = { navController.navigate("login") },
+                                onSignUpClick = { navController.navigate("signup") }
+                            )
+                        }
+                        composable("login") {
                             LoginScreen(
                                 onBackClick = { navController.navigateUp() },
                                 onLoginSuccess = {
@@ -39,8 +46,8 @@ class AuthActivity : ComponentActivity() {
                                 onSignUpClick = { navController.navigate("signup") }
                             )
 
-                    }
-                    composable("signup") {
+                        }
+                        composable("signup") {
 
                             SignUpScreen(
                                 onBackClick = { navController.navigateUp() },
@@ -55,6 +62,7 @@ class AuthActivity : ComponentActivity() {
                                 }
                             )
 
+                        }
                     }
                 }
             }
