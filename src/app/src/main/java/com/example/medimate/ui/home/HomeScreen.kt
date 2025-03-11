@@ -2,55 +2,42 @@ package com.example.medimate.ui.home
 
 import LocalExtendedColorScheme
 import android.app.Activity
-import android.os.Build
-import androidx.annotation.RequiresApi
-import androidx.compose.foundation.layout.Column
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
-import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.Modifier
-import androidx.compose.foundation.background
-import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.lazy.grid.GridCells
-import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
-import androidx.compose.foundation.pager.HorizontalPager
-import androidx.compose.foundation.pager.rememberPagerState
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.*
-import androidx.compose.runtime.*
-import androidx.compose.ui.Alignment
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.unit.dp
-import com.example.medimate.model.CalendarView
-import com.example.medimate.model.MedicationTask
-import androidx.compose.material.icons.Icons
-import androidx.compose.ui.draw.alpha
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.unit.sp
-import com.example.medimate.data.HomeDataRepository
-import java.time.DayOfWeek
-import java.time.LocalDate
-import java.time.YearMonth
-import java.time.format.DateTimeFormatter
-import java.time.format.TextStyle
-import java.time.temporal.ChronoUnit
-import java.time.temporal.TemporalAdjusters
-import java.util.Locale
 import android.content.Intent
+import android.os.Build
 import android.provider.MediaStore
 import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.annotation.RequiresApi
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.pager.HorizontalPager
+import androidx.compose.foundation.pager.rememberPagerState
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowRight
 import androidx.compose.material.icons.filled.ArrowDropDown
 import androidx.compose.material.icons.filled.Close
@@ -58,16 +45,65 @@ import androidx.compose.material.icons.filled.DateRange
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.Checkbox
+import androidx.compose.material3.DatePicker
+import androidx.compose.material3.DatePickerDialog
+import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.ExposedDropdownMenuBox
+import androidx.compose.material3.ExposedDropdownMenuDefaults
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.MenuAnchorType
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Switch
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.material3.rememberDatePickerState
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.livedata.observeAsState
-import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.text.input.KeyboardType
-import androidx.compose.ui.window.Dialog
-import com.example.medimate.model.Frequency
-import com.example.medimate.model.TimeOfDay
-import java.time.Instant
-import java.time.ZoneId
-import com.example.medimate.model.CustomFrequency
+import androidx.compose.runtime.mutableStateListOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.compose.ui.window.Dialog
+import com.example.medimate.model.CalendarView
+import com.example.medimate.model.CustomFrequency
+import com.example.medimate.model.Frequency
+import com.example.medimate.model.MedicationTask
+import com.example.medimate.model.TimeOfDay
+import java.time.DayOfWeek
+import java.time.Instant
+import java.time.LocalDate
+import java.time.YearMonth
+import java.time.ZoneId
+import java.time.format.DateTimeFormatter
+import java.time.format.TextStyle
+import java.time.temporal.ChronoUnit
+import java.time.temporal.TemporalAdjusters
+import java.util.Locale
 
 @RequiresApi(Build.VERSION_CODES.O)
 @Composable
@@ -103,20 +139,29 @@ fun HomeScreen(
                     homeViewModel = homeViewModel
                 )
             }
+
             CalendarView.MONTH -> MonthView(
                 selectedDate = homeViewModel.selectedDate.value,
                 onDateSelected = homeViewModel::setSelectedDate,
                 streakData = streakData,
                 homeViewModel = homeViewModel
             )
+
             CalendarView.YEAR -> YearView(
                 selectedMonth = homeViewModel.selectedDate.value.monthValue,
                 onMonthSelected = { month ->
                     if (homeViewModel.selectedDate.value.monthValue != month) {
                         val currentDay = homeViewModel.selectedDate.value.dayOfMonth
-                        val daysInNewMonth = YearMonth.of(LocalDate.now().year, month).lengthOfMonth()
+                        val daysInNewMonth =
+                            YearMonth.of(LocalDate.now().year, month).lengthOfMonth()
                         val validDay = currentDay.coerceAtMost(daysInNewMonth)
-                        homeViewModel.setSelectedDate(LocalDate.of(LocalDate.now().year, month, validDay))
+                        homeViewModel.setSelectedDate(
+                            LocalDate.of(
+                                LocalDate.now().year,
+                                month,
+                                validDay
+                            )
+                        )
                     }
                 },
                 selectedDate = homeViewModel.selectedDate.value,
@@ -395,7 +440,10 @@ fun YearView(
     Column(modifier = Modifier.fillMaxWidth()) {
         // Month header
         Text(
-            text = months[pagerState.currentPage].month.getDisplayName(TextStyle.FULL, Locale.getDefault()),
+            text = months[pagerState.currentPage].month.getDisplayName(
+                TextStyle.FULL,
+                Locale.getDefault()
+            ),
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(bottom = 8.dp),
@@ -431,7 +479,8 @@ fun YearView(
             val lastDayOfMonth = LocalDate.of(year, month, firstDayOfMonth.lengthOfMonth())
 
             // Find the Monday before or on the first day of month
-            val startOfFirstWeek = firstDayOfMonth.with(TemporalAdjusters.previousOrSame(DayOfWeek.MONDAY))
+            val startOfFirstWeek =
+                firstDayOfMonth.with(TemporalAdjusters.previousOrSame(DayOfWeek.MONDAY))
 
             // Calculate the last Sunday we need to display
             val endOfLastWeek = lastDayOfMonth.with(TemporalAdjusters.nextOrSame(DayOfWeek.SUNDAY))
@@ -563,7 +612,11 @@ fun CalendarDay(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.Center
                 ) {
-                    Text(text = streakCount.toString(), fontSize = 12.sp, color = MaterialTheme.colorScheme.inverseSurface)
+                    Text(
+                        text = streakCount.toString(),
+                        fontSize = 12.sp,
+                        color = MaterialTheme.colorScheme.inverseSurface
+                    )
                     Text(text = "🔥", fontSize = 14.sp)
                 }
             }
@@ -609,7 +662,8 @@ fun DateHeader(selectedDate: LocalDate, homeViewModel: HomeViewModel) {
                     }
                 },
                 colors = ButtonDefaults.buttonColors(
-                    containerColor = MaterialTheme.colorScheme.inversePrimary                )
+                    containerColor = MaterialTheme.colorScheme.inversePrimary
+                )
             ) {
                 Text("Add via 📷")
             }
@@ -660,7 +714,8 @@ fun TaskDialog(
     val endDate = remember { mutableStateOf(existingTask?.endDate) }
     val selectedDate = remember { mutableStateOf(existingTask?.date) }
 
-    val selectedTimeOfDay = remember { mutableStateOf(existingTask?.timeOfDay ?: TimeOfDay.Morning) }
+    val selectedTimeOfDay =
+        remember { mutableStateOf(existingTask?.timeOfDay ?: TimeOfDay.Morning) }
     val selectedFrequency = remember { mutableStateOf(existingTask?.frequency ?: Frequency.Daily) }
 
     val showDatePicker = remember { mutableStateOf(false) }
@@ -811,7 +866,8 @@ fun TaskDialog(
                             ExposedDropdownMenuDefaults.TrailingIcon(expanded = expandedTimeOfDay)
                         },
                         colors = ExposedDropdownMenuDefaults.outlinedTextFieldColors(),
-                        modifier = Modifier.fillMaxWidth()
+                        modifier = Modifier
+                            .fillMaxWidth()
                             .menuAnchor(type = MenuAnchorType.PrimaryNotEditable, enabled = true)
                     )
 
@@ -1064,12 +1120,16 @@ fun RecommendTaskDialog(
                     horizontalArrangement = Arrangement.spacedBy(8.dp) // Optional: Add spacing between buttons
                 ) {
                     Button(
-                        onClick = { tasks.add(MedicationTask(
-                            id = "",
-                            title = "",
-                            timeOfDay = TimeOfDay.Morning,
-                            date = LocalDate.now()
-                        )) },
+                        onClick = {
+                            tasks.add(
+                                MedicationTask(
+                                    id = "",
+                                    title = "",
+                                    timeOfDay = TimeOfDay.Morning,
+                                    date = LocalDate.now()
+                                )
+                            )
+                        },
                         modifier = Modifier.weight(1f)
                     ) {
                         Text("Add Task")
@@ -1132,7 +1192,9 @@ fun DialogTaskItem(
 
 
 
-    Column(modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp)) {
+    Column(modifier = Modifier
+        .fillMaxWidth()
+        .padding(vertical = 8.dp)) {
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.SpaceBetween,
@@ -1267,7 +1329,8 @@ fun DialogTaskItem(
                     ExposedDropdownMenuDefaults.TrailingIcon(expanded = expandedTimeOfDay)
                 },
                 colors = ExposedDropdownMenuDefaults.outlinedTextFieldColors(),
-                modifier = Modifier.fillMaxWidth()
+                modifier = Modifier
+                    .fillMaxWidth()
                     .menuAnchor(type = MenuAnchorType.PrimaryNotEditable, enabled = true)
             )
 
@@ -1467,7 +1530,7 @@ fun TasksList(
     homeViewModel: HomeViewModel
 ) {
     val scrollState = rememberScrollState()
-    Column (
+    Column(
         modifier = Modifier.verticalScroll(scrollState)
     ) {
         TaskSection("Morning", morningTasks, onTaskCompleted, homeViewModel)
@@ -1530,7 +1593,9 @@ fun TaskItem(
             .fillMaxWidth()
             .padding(vertical = 4.dp)
             .then(
-                if (task.description.isNullOrEmpty()) Modifier else Modifier.clickable { isExpanded = !isExpanded }
+                if (task.description.isNullOrEmpty()) Modifier else Modifier.clickable {
+                    isExpanded = !isExpanded
+                }
             ),
         colors = CardDefaults.cardColors(
             containerColor = if (task.isCompleted) MaterialTheme.colorScheme.inversePrimary else MaterialTheme.colorScheme.surfaceVariant
@@ -1627,7 +1692,6 @@ fun TaskItem(
         )
     }
 }
-
 
 
 //@RequiresApi(Build.VERSION_CODES.O)
