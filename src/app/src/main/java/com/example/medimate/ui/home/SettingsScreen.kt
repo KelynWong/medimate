@@ -14,10 +14,16 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
+import com.example.medimate.ui.common.TermsDialog
+import com.example.medimate.ui.common.PrivacyDialog
+import com.example.medimate.ui.common.InfoDialog
 
 @Composable
 fun SettingsScreen(navController: NavController) {
     var showLanguageDialog by remember { mutableStateOf(false) }
+    var showTermsDialog by remember { mutableStateOf(false) }
+    var showPrivacyDialog by remember { mutableStateOf(false) }
+    var showAppInfoDialog by remember { mutableStateOf(false) }
 
     Column(
         modifier = Modifier
@@ -78,7 +84,13 @@ fun SettingsScreen(navController: NavController) {
         ) {
             Column {
                 infoItems.forEach { (title, icon) ->
-                    SettingsItem(title, icon)
+                    SettingsItem(title, icon) {
+                        when (title) {
+                            "About App" -> showAppInfoDialog = true
+                            "Terms of Service" -> showTermsDialog = true
+                            "Privacy Policy" -> showPrivacyDialog = true
+                        }
+                    }
                 }
             }
         }
@@ -114,6 +126,18 @@ fun SettingsScreen(navController: NavController) {
             }
         )
     }
+
+    if (showTermsDialog) {
+        TermsDialog(onDismissRequest = { showTermsDialog = false })
+    }
+
+    if (showPrivacyDialog) {
+        PrivacyDialog(onDismissRequest = { showPrivacyDialog = false })
+    }
+
+    if (showAppInfoDialog) {
+        AppInfoDialog(onDismissRequest = { showAppInfoDialog = false })
+    }
 }
 
 @Composable
@@ -129,6 +153,22 @@ fun SettingsItem(title: String, icon: ImageVector, onClick: () -> Unit = {}) {
         Spacer(modifier = Modifier.width(16.dp))
         Text(text = title, style = MaterialTheme.typography.bodyLarge)
     }
+}
+
+@Composable
+fun AppInfoDialog(onDismissRequest: () -> Unit) {
+    val appInfoContent = "MediMate is an AI powered mobile application designed to support individuals on short-term or long-term medication. " +
+            "It helps users stay on track with smart medication reminders, motivates adherence through gamified rewards, and simplifies health management with tracking. " +
+            "The AI-powered chatbot provides instant medical assistance, while the community feature fosters accountability and support.\n\n" +
+            "Version: 1.0.0\n" +
+            "Developed by: Kelyn Wong, Gabriel Wong, Soh Yao Hui, Clara Tan"
+
+    InfoDialog(
+        title = "About App",
+        content = appInfoContent,
+        onDismissRequest = onDismissRequest,
+        icon = Icons.Outlined.Info
+    )
 }
 
 @Composable
