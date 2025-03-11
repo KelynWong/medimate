@@ -1,6 +1,9 @@
 package com.example.medimate.ui.home
 
+import android.os.Build
+import androidx.annotation.RequiresApi
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -17,13 +20,19 @@ import androidx.navigation.NavController
 import com.example.medimate.ui.common.TermsDialog
 import com.example.medimate.ui.common.PrivacyDialog
 import com.example.medimate.ui.common.InfoDialog
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
+import com.example.medimate.R
 
+@RequiresApi(Build.VERSION_CODES.O)
 @Composable
-fun SettingsScreen(navController: NavController) {
+fun SettingsScreen(navController: NavController, homeViewModel: HomeViewModel) {
     var showLanguageDialog by remember { mutableStateOf(false) }
     var showTermsDialog by remember { mutableStateOf(false) }
     var showPrivacyDialog by remember { mutableStateOf(false) }
     var showAppInfoDialog by remember { mutableStateOf(false) }
+    val selectedLanguage by homeViewModel.selectedLanguage.collectAsState()
+    val context = LocalContext.current
 
     Column(
         modifier = Modifier
@@ -32,20 +41,20 @@ fun SettingsScreen(navController: NavController) {
     ) {
         // Top Bar
         IconButton(onClick = { navController.popBackStack() }) {
-            Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
+            Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(id = R.string.home_back))
         }
 
         Text(
-            text = "Settings",
+            text = stringResource(id = R.string.home_settings),
             style = MaterialTheme.typography.headlineMedium,
             modifier = Modifier.padding(vertical = 16.dp),
         )
 
         // Settings Items
         val settingsItems = listOf(
-            Pair("Profile", Icons.Outlined.Person),
-            Pair("Reminders", Icons.Outlined.Notifications),
-            Pair("Language", Icons.Outlined.Language)
+            Pair(stringResource(id = R.string.home_profile), Icons.Outlined.Person),
+            Pair(stringResource(id = R.string.home_reminders), Icons.Outlined.Notifications),
+            Pair(stringResource(id = R.string.home_language), Icons.Outlined.Language)
         )
 
         Box(
@@ -73,9 +82,9 @@ fun SettingsScreen(navController: NavController) {
         )
 
         val infoItems = listOf(
-            Pair("About App", Icons.Outlined.Info),
-            Pair("Terms of Service", Icons.Outlined.Description),
-            Pair("Privacy Policy", Icons.Outlined.Shield)
+            Pair(stringResource(id = R.string.home_about_app), Icons.Outlined.Info),
+            Pair(stringResource(id = R.string.home_terms_of_service), Icons.Outlined.Description),
+            Pair(stringResource(id = R.string.home_privacy_policy), Icons.Outlined.Shield)
         )
 
         Box(
@@ -103,7 +112,7 @@ fun SettingsScreen(navController: NavController) {
                 .fillMaxWidth()
                 .background(MaterialTheme.colorScheme.errorContainer)
         ) {
-            Text(text = "Sign Out", color = MaterialTheme.colorScheme.error)
+            Text(text = stringResource(id = R.string.home_sign_out), color = MaterialTheme.colorScheme.error)
         }
 
         Spacer(modifier = Modifier.height(8.dp))
@@ -114,7 +123,7 @@ fun SettingsScreen(navController: NavController) {
                 .fillMaxWidth()
                 .background(MaterialTheme.colorScheme.errorContainer)
         ) {
-            Text(text = "Delete Account", color = MaterialTheme.colorScheme.error)
+            Text(text = stringResource(id = R.string.home_delete_account), color = MaterialTheme.colorScheme.error)
         }
     }
 
@@ -122,7 +131,7 @@ fun SettingsScreen(navController: NavController) {
         LanguageSelectionDialog(
             onDismissRequest = { showLanguageDialog = false },
             onLanguageSelected = { selectedLanguage ->
-                // Handle language selection
+                homeViewModel.setLanguage(selectedLanguage, context)
             }
         )
     }
@@ -157,14 +166,10 @@ fun SettingsItem(title: String, icon: ImageVector, onClick: () -> Unit = {}) {
 
 @Composable
 fun AppInfoDialog(onDismissRequest: () -> Unit) {
-    val appInfoContent = "MediMate is an AI powered mobile application designed to support individuals on short-term or long-term medication. " +
-            "It helps users stay on track with smart medication reminders, motivates adherence through gamified rewards, and simplifies health management with tracking. " +
-            "The AI-powered chatbot provides instant medical assistance, while the community feature fosters accountability and support.\n\n" +
-            "Version: 1.0.0\n" +
-            "Developed by: Kelyn Wong, Gabriel Wong, Soh Yao Hui, Clara Tan"
+    val appInfoContent = stringResource(id = R.string.home_app_info_content)
 
     InfoDialog(
-        title = "About App",
+        title = stringResource(id = R.string.home_about_app),
         content = appInfoContent,
         onDismissRequest = onDismissRequest,
         icon = Icons.Outlined.Info
@@ -181,7 +186,7 @@ fun LanguageSelectionDialog(
 
     AlertDialog(
         onDismissRequest = onDismissRequest,
-        title = { Text("Select Language") },
+        title = { Text(stringResource(id = R.string.home_select_language)) },
         text = {
             Column {
                 languages.forEach { language ->
@@ -190,8 +195,7 @@ fun LanguageSelectionDialog(
                             .fillMaxWidth()
                             .clickable {
                                 selectedLanguage.value = language
-                            }
-                            .padding(8.dp),
+                            },
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         RadioButton(
@@ -208,13 +212,18 @@ fun LanguageSelectionDialog(
                 onLanguageSelected(selectedLanguage.value)
                 onDismissRequest()
             }) {
-                Text("OK")
+                Text(stringResource(id = R.string.home_ok))
             }
         },
         dismissButton = {
             Button(onClick = onDismissRequest) {
-                Text("Cancel")
+                Text(stringResource(id = R.string.home_cancel))
             }
-        }
+        },
+        shape = RoundedCornerShape(8.dp),
+        containerColor = MaterialTheme.colorScheme.surface,
+        modifier = Modifier
+            .border(1.dp, MaterialTheme.colorScheme.primary, RoundedCornerShape(8.dp)),
+        tonalElevation = 8.dp
     )
 }

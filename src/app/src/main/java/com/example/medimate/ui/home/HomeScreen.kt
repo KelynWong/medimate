@@ -83,12 +83,14 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
+import com.example.medimate.R
 import com.example.medimate.model.CalendarView
 import com.example.medimate.model.CustomFrequency
 import com.example.medimate.model.Frequency
@@ -194,11 +196,11 @@ fun Header(onSettingsClick: () -> Unit) {
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(
-                text = "Hello, ",
+                text = stringResource(id = R.string.home_greeting) + " ",
                 style = MaterialTheme.typography.headlineMedium
             )
             Text(
-                text = "Kelyn Wong!",
+                text = stringResource(id = R.string.home_user_name),
                 style = MaterialTheme.typography.headlineMedium,
                 color = MaterialTheme.colorScheme.primary
             )
@@ -227,17 +229,17 @@ fun CalendarViewSelector(
         horizontalArrangement = Arrangement.SpaceBetween
     ) {
         CalendarViewOption(
-            text = "This week",
+            text = stringResource(id = R.string.home_this_week),
             isSelected = selectedView == CalendarView.WEEK,
             onClick = { onViewSelected(CalendarView.WEEK) }
         )
         CalendarViewOption(
-            text = "This month",
+            text = stringResource(id = R.string.home_this_month),
             isSelected = selectedView == CalendarView.MONTH,
             onClick = { onViewSelected(CalendarView.MONTH) }
         )
         CalendarViewOption(
-            text = "This year",
+            text = stringResource(id = R.string.home_this_year),
             isSelected = selectedView == CalendarView.YEAR,
             onClick = { onViewSelected(CalendarView.YEAR) }
         )
@@ -665,7 +667,7 @@ fun DateHeader(selectedDate: LocalDate, homeViewModel: HomeViewModel) {
                     containerColor = MaterialTheme.colorScheme.inversePrimary
                 )
             ) {
-                Text("Add via 📷")
+                Text(stringResource(id = R.string.home_add_via_camera))
             }
             Button(
                 onClick = { showTaskDialog.value = true },
@@ -673,7 +675,7 @@ fun DateHeader(selectedDate: LocalDate, homeViewModel: HomeViewModel) {
                     containerColor = MaterialTheme.colorScheme.inversePrimary
                 )
             ) {
-                Text("Add")
+                Text(stringResource(id = R.string.home_add))
             }
         }
     }
@@ -740,11 +742,11 @@ fun TaskDialog(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Text(
-                        text = if (existingTask == null) "Create New Task" else "Edit Task",
+                        text = if (existingTask == null) stringResource(id = R.string.home_create_new_task) else stringResource(id = R.string.home_edit_task),
                         style = MaterialTheme.typography.titleLarge
                     )
                     IconButton(onClick = onDismiss) {
-                        Icon(Icons.Default.Close, contentDescription = "Close")
+                        Icon(Icons.Default.Close, contentDescription = stringResource(id = R.string.home_close))
                     }
                 }
 
@@ -753,7 +755,7 @@ fun TaskDialog(
                 Spacer(modifier = Modifier.height(8.dp))
 
                 // Task name field
-                Text("Task name")
+                Text(stringResource(id = R.string.home_task_name))
                 OutlinedTextField(
                     value = taskName.value,
                     onValueChange = { taskName.value = it },
@@ -784,7 +786,7 @@ fun TaskDialog(
                         horizontalArrangement = Arrangement.SpaceBetween
                     ) {
                         Column(modifier = Modifier.weight(1f)) {
-                            Text("Start date")
+                            Text(stringResource(id = R.string.home_start_date))
                             OutlinedTextField(
                                 value = startDate.value?.toString() ?: "",
                                 onValueChange = {},
@@ -793,7 +795,7 @@ fun TaskDialog(
                                     IconButton(onClick = { showStartDatePicker.value = true }) {
                                         Icon(
                                             Icons.Default.DateRange,
-                                            contentDescription = "Select start date"
+                                            contentDescription = stringResource(id = R.string.home_select_start_date)
                                         )
                                     }
                                 },
@@ -804,7 +806,7 @@ fun TaskDialog(
                         Spacer(modifier = Modifier.width(8.dp))
 
                         Column(modifier = Modifier.weight(1f)) {
-                            Text("End date")
+                            Text(stringResource(id = R.string.home_end_date))
                             OutlinedTextField(
                                 value = endDate.value?.toString() ?: "",
                                 onValueChange = {},
@@ -813,7 +815,7 @@ fun TaskDialog(
                                     IconButton(onClick = { showEndDatePicker.value = true }) {
                                         Icon(
                                             Icons.Default.DateRange,
-                                            contentDescription = "Select end date"
+                                            contentDescription = stringResource(id = R.string.home_select_end_date)
                                         )
                                     }
                                 },
@@ -835,14 +837,14 @@ fun TaskDialog(
                     Spacer(modifier = Modifier.height(8.dp))
                 } else {
                     // Single Date Field
-                    Text("Date")
+                    Text(stringResource(id = R.string.home_date))
                     OutlinedTextField(
                         value = selectedDate.value?.toString() ?: "",
                         onValueChange = {},
                         readOnly = true,
                         trailingIcon = {
                             IconButton(onClick = { showDatePicker.value = true }) {
-                                Icon(Icons.Default.DateRange, contentDescription = "Select date")
+                                Icon(Icons.Default.DateRange, contentDescription = stringResource(id = R.string.home_select_date))
                             }
                         },
                         modifier = Modifier.fillMaxWidth()
@@ -852,7 +854,7 @@ fun TaskDialog(
                 }
 
                 // Time of Day Dropdown
-                Text("Time of Day")
+                Text(stringResource(id = R.string.home_time_of_day))
                 var expandedTimeOfDay by remember { mutableStateOf(false) }
                 ExposedDropdownMenuBox(
                     expanded = expandedTimeOfDay,
@@ -957,7 +959,7 @@ fun TaskDialog(
                     colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.inversePrimary),
                     modifier = Modifier.fillMaxWidth()
                 ) {
-                    Text(if (existingTask == null) "Create New" else "Update Task")
+                    Text(if (existingTask == null) stringResource(id = R.string.home_create_new) else stringResource(id = R.string.home_update_task))
                 }
             }
         }
@@ -977,12 +979,12 @@ fun TaskDialog(
                     }
                     showDatePicker.value = false
                 }) {
-                    Text("OK")
+                    Text(stringResource(id = R.string.home_ok))
                 }
             },
             dismissButton = {
                 TextButton(onClick = { showDatePicker.value = false }) {
-                    Text("Cancel")
+                    Text(stringResource(id = R.string.home_cancel))
                 }
             }
         ) {
@@ -1004,12 +1006,12 @@ fun TaskDialog(
                     }
                     showStartDatePicker.value = false
                 }) {
-                    Text("OK")
+                    Text(stringResource(id = R.string.home_ok))
                 }
             },
             dismissButton = {
                 TextButton(onClick = { showStartDatePicker.value = false }) {
-                    Text("Cancel")
+                    Text(stringResource(id = R.string.home_cancel))
                 }
             }
         ) {
@@ -1031,12 +1033,12 @@ fun TaskDialog(
                     }
                     showEndDatePicker.value = false
                 }) {
-                    Text("OK")
+                    Text(stringResource(id = R.string.home_ok))
                 }
             },
             dismissButton = {
                 TextButton(onClick = { showEndDatePicker.value = false }) {
-                    Text("Cancel")
+                    Text(stringResource(id = R.string.home_cancel))
                 }
             }
         ) {
@@ -1073,11 +1075,11 @@ fun RecommendTaskDialog(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Text(
-                        text = "Create New Task(s)",
+                        text = stringResource(id = R.string.home_create_new_tasks),
                         style = MaterialTheme.typography.titleLarge
                     )
                     IconButton(onClick = onDismiss) {
-                        Icon(Icons.Default.Close, contentDescription = "Close")
+                        Icon(Icons.Default.Close, contentDescription = stringResource(id = R.string.home_close))
                     }
                 }
 
@@ -1086,7 +1088,7 @@ fun RecommendTaskDialog(
                 Spacer(modifier = Modifier.height(8.dp))
 
                 // Summary Description
-                Text("Summary Description")
+                Text(stringResource(id = R.string.home_summary_description))
                 OutlinedTextField(
                     value = description.value,
                     onValueChange = { description.value = it },
@@ -1096,7 +1098,7 @@ fun RecommendTaskDialog(
                 Spacer(modifier = Modifier.height(8.dp))
 
                 Text(
-                    text = "Recommended Tasks",
+                    text = stringResource(id = R.string.home_recommended_tasks),
                     modifier = Modifier
                         .fillMaxWidth()
                         .wrapContentHeight(Alignment.CenterVertically)
@@ -1132,7 +1134,7 @@ fun RecommendTaskDialog(
                         },
                         modifier = Modifier.weight(1f)
                     ) {
-                        Text("Add Task")
+                        Text(stringResource(id = R.string.home_add_task))
                     }
 
                     Button(
@@ -1161,7 +1163,7 @@ fun RecommendTaskDialog(
                         },
                         modifier = Modifier.weight(1f)
                     ) {
-                        Text("Save All Tasks")
+                        Text(stringResource(id = R.string.home_save_all_tasks))
                     }
                 }
             }
@@ -1200,9 +1202,9 @@ fun DialogTaskItem(
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Text("Task name")
+            Text(stringResource(id = R.string.home_task_name))
             IconButton(onClick = onRemove) {
-                Icon(Icons.Default.Delete, contentDescription = "Delete Task")
+                Icon(Icons.Default.Delete, contentDescription = stringResource(id = R.string.home_delete_task))
             }
         }
         OutlinedTextField(
@@ -1222,7 +1224,7 @@ fun DialogTaskItem(
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Text("Repeat Task")
+            Text(stringResource(id = R.string.home_repeat_task))
             Switch(
                 checked = isRepeatEnabled.value,
                 onCheckedChange = {
@@ -1241,7 +1243,7 @@ fun DialogTaskItem(
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
                 Column(modifier = Modifier.weight(1f)) {
-                    Text("Start date")
+                    Text(stringResource(id = R.string.home_start_date))
                     OutlinedTextField(
                         value = startDate.value?.toString() ?: "",
                         onValueChange = {},
@@ -1250,7 +1252,7 @@ fun DialogTaskItem(
                             IconButton(onClick = { showStartDatePicker.value = true }) {
                                 Icon(
                                     Icons.Default.DateRange,
-                                    contentDescription = "Select start date"
+                                    contentDescription = stringResource(id = R.string.home_select_start_date)
                                 )
                             }
                         },
@@ -1261,7 +1263,7 @@ fun DialogTaskItem(
                 Spacer(modifier = Modifier.width(8.dp))
 
                 Column(modifier = Modifier.weight(1f)) {
-                    Text("End date")
+                    Text(stringResource(id = R.string.home_end_date))
                     OutlinedTextField(
                         value = endDate.value?.toString() ?: "",
                         onValueChange = {},
@@ -1270,7 +1272,7 @@ fun DialogTaskItem(
                             IconButton(onClick = { showEndDatePicker.value = true }) {
                                 Icon(
                                     Icons.Default.DateRange,
-                                    contentDescription = "Select end date"
+                                    contentDescription = stringResource(id = R.string.home_select_end_date)
                                 )
                             }
                         },
@@ -1298,14 +1300,14 @@ fun DialogTaskItem(
             Spacer(modifier = Modifier.height(8.dp))
         } else {
             // Single Date Field
-            Text("Date")
+            Text(stringResource(id = R.string.home_date))
             OutlinedTextField(
                 value = selectedDate.value.toString(),
                 onValueChange = {},
                 readOnly = true,
                 trailingIcon = {
                     IconButton(onClick = { showDatePicker.value = true }) {
-                        Icon(Icons.Default.DateRange, contentDescription = "Select date")
+                        Icon(Icons.Default.DateRange, contentDescription = stringResource(id = R.string.home_select_date))
                     }
                 },
                 modifier = Modifier.fillMaxWidth()
@@ -1315,7 +1317,7 @@ fun DialogTaskItem(
         }
 
         // Time of Day Dropdown
-        Text("Time of Day")
+        Text(stringResource(id = R.string.home_time_of_day))
         var expandedTimeOfDay by remember { mutableStateOf(false) }
         ExposedDropdownMenuBox(
             expanded = expandedTimeOfDay,
@@ -1372,12 +1374,12 @@ fun DialogTaskItem(
                     }
                     showDatePicker.value = false
                 }) {
-                    Text("OK")
+                    Text(stringResource(id = R.string.home_ok))
                 }
             },
             dismissButton = {
                 TextButton(onClick = { showDatePicker.value = false }) {
-                    Text("Cancel")
+                    Text(stringResource(id = R.string.home_cancel))
                 }
             }
         ) {
@@ -1400,12 +1402,12 @@ fun DialogTaskItem(
                     }
                     showStartDatePicker.value = false
                 }) {
-                    Text("OK")
+                    Text(stringResource(id = R.string.home_ok))
                 }
             },
             dismissButton = {
                 TextButton(onClick = { showStartDatePicker.value = false }) {
-                    Text("Cancel")
+                    Text(stringResource(id = R.string.home_cancel))
                 }
             }
         ) {
@@ -1428,12 +1430,12 @@ fun DialogTaskItem(
                     }
                     showEndDatePicker.value = false
                 }) {
-                    Text("OK")
+                    Text(stringResource(id = R.string.home_ok))
                 }
             },
             dismissButton = {
                 TextButton(onClick = { showEndDatePicker.value = false }) {
-                    Text("Cancel")
+                    Text(stringResource(id = R.string.home_cancel))
                 }
             }
         ) {
@@ -1455,7 +1457,7 @@ fun FrequencySelector(
 
     Column {
         // Frequency dropdown
-        Text("Frequency")
+        Text(stringResource(id = R.string.home_frequency))
         ExposedDropdownMenuBox(
             expanded = expanded,
             onExpandedChange = { expanded = it }
@@ -1498,7 +1500,7 @@ fun FrequencySelector(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
-                    text = "Every",
+                    text = stringResource(id = R.string.home_every),
                     modifier = Modifier.padding(end = 8.dp)
                 )
                 OutlinedTextField(
@@ -1512,7 +1514,7 @@ fun FrequencySelector(
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number)
                 )
                 Text(
-                    text = "days",
+                    text = stringResource(id = R.string.home_days),
                     modifier = Modifier.padding(start = 8.dp)
                 )
             }
@@ -1533,9 +1535,9 @@ fun TasksList(
     Column(
         modifier = Modifier.verticalScroll(scrollState)
     ) {
-        TaskSection("Morning", morningTasks, onTaskCompleted, homeViewModel)
-        TaskSection("Afternoon", afternoonTasks, onTaskCompleted, homeViewModel)
-        TaskSection("Night", nightTasks, onTaskCompleted, homeViewModel)
+        TaskSection(stringResource(id = R.string.home_morning), morningTasks, onTaskCompleted, homeViewModel)
+        TaskSection(stringResource(id = R.string.home_afternoon), afternoonTasks, onTaskCompleted, homeViewModel)
+        TaskSection(stringResource(id = R.string.home_night), nightTasks, onTaskCompleted, homeViewModel)
     }
 }
 
@@ -1561,7 +1563,7 @@ fun TaskSection(
             contentAlignment = Alignment.Center
         ) {
             Text(
-                text = "No task",
+                text = stringResource(id = R.string.home_no_task),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.inverseSurface
             )
@@ -1608,7 +1610,7 @@ fun TaskItem(
                 if (!task.description.isNullOrEmpty()) {
                     Icon(
                         imageVector = if (isExpanded) Icons.Default.ArrowDropDown else Icons.AutoMirrored.Filled.ArrowRight,
-                        contentDescription = "Expand",
+                        contentDescription = stringResource(id = R.string.home_expand),
                         modifier = Modifier.size(24.dp)
                     )
                 }
@@ -1623,10 +1625,10 @@ fun TaskItem(
                     enabled = !isTaskInFuture
                 )
                 IconButton(onClick = { showEditDialog = true }) {
-                    Icon(Icons.Default.Edit, contentDescription = "Edit Task")
+                    Icon(Icons.Default.Edit, contentDescription = stringResource(id = R.string.home_edit_task))
                 }
                 IconButton(onClick = { showDeleteDialog = true }) {
-                    Icon(Icons.Default.Delete, contentDescription = "Delete Task")
+                    Icon(Icons.Default.Delete, contentDescription = stringResource(id = R.string.home_delete_task))
                 }
             }
 
@@ -1655,17 +1657,17 @@ fun TaskItem(
     if (showDeleteDialog) {
         AlertDialog(
             onDismissRequest = { showDeleteDialog = false },
-            title = { Text("Delete Task") },
+            title = { Text(stringResource(id = R.string.home_delete_task)) },
             text = {
                 Column {
-                    Text("Are you sure you want to delete this task? This action cannot be undone.")
+                    Text(stringResource(id = R.string.home_delete_task_description))
                     if (task.isRepeating) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Checkbox(
                                 checked = deleteAllRepeating,
                                 onCheckedChange = { deleteAllRepeating = it }
                             )
-                            Text("Delete all repeating tasks")
+                            Text(stringResource(id = R.string.home_delete_all_repeating_tasks))
                         }
                     }
                 }
@@ -1681,12 +1683,12 @@ fun TaskItem(
                         showDeleteDialog = false
                     }
                 ) {
-                    Text("Delete")
+                    Text(stringResource(id = R.string.home_delete))
                 }
             },
             dismissButton = {
                 Button(onClick = { showDeleteDialog = false }) {
-                    Text("Cancel")
+                    Text(stringResource(id = R.string.home_cancel))
                 }
             }
         )

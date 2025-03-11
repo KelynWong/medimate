@@ -11,7 +11,9 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.example.medimate.R
 
 @Composable
 fun RemindersScreen(onBackClick: () -> Unit) {
@@ -22,11 +24,11 @@ fun RemindersScreen(onBackClick: () -> Unit) {
     ) {
         // Top Bar
         IconButton(onClick = onBackClick) {
-            Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
+            Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(id = R.string.home_back))
         }
 
         Text(
-            text = "Reminders",
+            text = stringResource(id = R.string.home_reminders),
             style = MaterialTheme.typography.headlineMedium,
             modifier = Modifier.padding(vertical = 16.dp),
         )
