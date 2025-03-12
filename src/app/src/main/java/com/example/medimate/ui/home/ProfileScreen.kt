@@ -57,7 +57,7 @@ fun ProfileScreen(onBackClick: () -> Unit) {
             Text(
                 text = stringResource(id = R.string.home_profile),
                 style = MaterialTheme.typography.headlineMedium,
-                modifier = Modifier.weight(1f)
+                modifier = Modifier.weight(1f).padding(vertical = 16.dp)
             )
 
             IconButton(onClick = { isEditing = !isEditing }) {
@@ -90,7 +90,7 @@ fun ProfileScreen(onBackClick: () -> Unit) {
                 // Demographics Section
                 Text(
                     text = "Demographics",
-                    style = MaterialTheme.typography.titleMedium,
+                    style = MaterialTheme.typography.titleLarge,
                     modifier = Modifier.padding(vertical = 8.dp)
                 )
 
@@ -168,7 +168,10 @@ fun ProfileField(
     var passwordVisible by remember { mutableStateOf(false) }
 
     Column(modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp)) {
-        Text(text = label, style = MaterialTheme.typography.bodySmall)
+        Text(text = label,
+            style = MaterialTheme.typography.titleLarge,
+            color = MaterialTheme.colorScheme.outline
+        )
 
         if (isEditing) {
             OutlinedTextField(

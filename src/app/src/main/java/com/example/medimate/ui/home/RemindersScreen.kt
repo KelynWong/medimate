@@ -48,10 +48,9 @@ fun RemindersScreen(
             Text(
                 text = stringResource(id = R.string.home_reminders),
                 style = MaterialTheme.typography.headlineMedium,
+                modifier = Modifier.padding(vertical = 16.dp),
             )
         }
-
-        Spacer(modifier = Modifier.height(16.dp))
 
         val scrollState = rememberScrollState()
         Column(
@@ -120,7 +119,7 @@ fun ReminderTimeSection(
         ) {
             Text(
                 text = title,
-                style = MaterialTheme.typography.titleMedium,
+                style = MaterialTheme.typography.titleLarge,
                 color = MaterialTheme.colorScheme.outline,
                 modifier = Modifier.weight(1f)
             )

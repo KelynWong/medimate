@@ -1,7 +1,5 @@
 package com.example.medimate.ui.home
 
-import android.os.Build
-import androidx.annotation.RequiresApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -24,7 +22,6 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import com.example.medimate.R
 
-@RequiresApi(Build.VERSION_CODES.O)
 @Composable
 fun SettingsScreen(navController: NavController, homeViewModel: HomeViewModel) {
     var showLanguageDialog by remember { mutableStateOf(false) }
@@ -74,11 +71,12 @@ fun SettingsScreen(navController: NavController, homeViewModel: HomeViewModel) {
             }
         }
 
-        Spacer(modifier = Modifier.height(16.dp))
+        Spacer(modifier = Modifier.height(8.dp))
 
         Text(text = "Information",
             style = MaterialTheme.typography.titleMedium,
-            color = MaterialTheme.colorScheme.outline
+            color = MaterialTheme.colorScheme.outline,
+            modifier = Modifier.padding(vertical = 8.dp)
         )
 
         val infoItems = listOf(
