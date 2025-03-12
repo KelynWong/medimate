@@ -3,12 +3,10 @@ package com.example.medimate.ui.home
 import LocalExtendedColorScheme
 import android.app.Activity
 import android.content.Intent
-import android.os.Build
 import android.provider.MediaStore
 import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.annotation.RequiresApi
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -107,7 +105,6 @@ import java.time.temporal.ChronoUnit
 import java.time.temporal.TemporalAdjusters
 import java.util.Locale
 
-@RequiresApi(Build.VERSION_CODES.O)
 @Composable
 fun HomeScreen(
     homeViewModel: HomeViewModel,
@@ -267,7 +264,6 @@ fun CalendarViewOption(
     }
 }
 
-@RequiresApi(Build.VERSION_CODES.O)
 @Composable
 fun WeekView(
     selectedDate: LocalDate,
@@ -314,7 +310,6 @@ fun WeekView(
     }
 }
 
-@RequiresApi(Build.VERSION_CODES.O)
 @Composable
 fun MonthView(
     selectedDate: LocalDate,
@@ -421,7 +416,6 @@ fun MonthView(
     }
 }
 
-@RequiresApi(Build.VERSION_CODES.O)
 @Composable
 fun YearView(
     selectedMonth: Int,
@@ -559,7 +553,6 @@ fun YearView(
     }
 }
 
-@RequiresApi(Build.VERSION_CODES.O)
 @Composable
 fun CalendarDay(
     date: LocalDate,
@@ -626,7 +619,6 @@ fun CalendarDay(
     }
 }
 
-@RequiresApi(Build.VERSION_CODES.O)
 @Composable
 fun DateHeader(selectedDate: LocalDate, homeViewModel: HomeViewModel) {
     val context = LocalContext.current
@@ -700,7 +692,6 @@ fun DateHeader(selectedDate: LocalDate, homeViewModel: HomeViewModel) {
     }
 }
 
-@RequiresApi(Build.VERSION_CODES.O)
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun TaskDialog(
@@ -1047,7 +1038,6 @@ fun TaskDialog(
     }
 }
 
-@RequiresApi(Build.VERSION_CODES.O)
 @Composable
 fun RecommendTaskDialog(
     onDismiss: () -> Unit,
@@ -1171,7 +1161,6 @@ fun RecommendTaskDialog(
     }
 }
 
-@RequiresApi(Build.VERSION_CODES.O)
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun DialogTaskItem(
@@ -1522,7 +1511,6 @@ fun FrequencySelector(
     }
 }
 
-@RequiresApi(Build.VERSION_CODES.O)
 @Composable
 fun TasksList(
     morningTasks: List<MedicationTask>,
@@ -1541,7 +1529,6 @@ fun TasksList(
     }
 }
 
-@RequiresApi(Build.VERSION_CODES.O)
 @Composable
 fun TaskSection(
     title: String,
@@ -1575,7 +1562,6 @@ fun TaskSection(
     }
 }
 
-@RequiresApi(Build.VERSION_CODES.O)
 @Composable
 fun TaskItem(
     task: MedicationTask,
@@ -1696,7 +1682,6 @@ fun TaskItem(
 }
 
 
-//@RequiresApi(Build.VERSION_CODES.O)
 //@Preview
 //@Composable
 //fun PreviewHomeScreen() {
