@@ -1,7 +1,5 @@
 package com.example.medimate.ui.home
 
-import android.os.Build
-import androidx.annotation.RequiresApi
 import androidx.compose.runtime.State
 import androidx.compose.runtime.mutableStateOf
 import androidx.lifecycle.LiveData
@@ -14,8 +12,13 @@ import com.example.medimate.model.MedicationTask
 import com.example.medimate.model.TimeOfDay
 import java.time.LocalDate
 import com.example.medimate.model.CustomFrequency
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import java.util.Locale
+import android.app.Activity
+import android.content.Context
+import androidx.compose.runtime.mutableStateMapOf
 
-@RequiresApi(Build.VERSION_CODES.O)
 class HomeViewModel(private val repository: HomeDataRepository) : ViewModel() {
 
     private val _selectedDate = mutableStateOf(LocalDate.now())
@@ -36,9 +39,77 @@ class HomeViewModel(private val repository: HomeDataRepository) : ViewModel() {
     private val _streakData = MutableLiveData<Map<LocalDate, Int>>()
     val streakData: LiveData<Map<LocalDate, Int>> = _streakData
 
+    private val _selectedLanguage = MutableStateFlow("English")
+    val selectedLanguage: StateFlow<String> = _selectedLanguage
+
+    private val _morningReminders = mutableStateMapOf(
+        "Monday" to false,
+        "Tuesday" to false,
+        "Wednesday" to false,
+        "Thursday" to false,
+        "Friday" to false,
+        "Saturday" to false,
+        "Sunday" to false
+    )
+    val morningReminders: Map<String, Boolean> = _morningReminders
+
+    private val _afternoonReminders = mutableStateMapOf(
+        "Monday" to true,
+        "Tuesday" to false,
+        "Wednesday" to false,
+        "Thursday" to false,
+        "Friday" to false,
+        "Saturday" to false,
+        "Sunday" to false
+    )
+    val afternoonReminders: Map<String, Boolean> = _afternoonReminders
+
+    private val _nightReminders = mutableStateMapOf(
+        "Monday" to false,
+        "Tuesday" to false,
+        "Wednesday" to false,
+        "Thursday" to false,
+        "Friday" to false,
+        "Saturday" to false,
+        "Sunday" to false
+    )
+    val nightReminders: Map<String, Boolean> = _nightReminders
+
     init {
         loadTasksForSelectedDate()
         loadStreakData()
+    }
+
+    fun toggleReminder(timeOfDay: String, day: String, enabled: Boolean) {
+        when (timeOfDay) {
+            "morning" -> _morningReminders[day] = enabled
+            "afternoon" -> _afternoonReminders[day] = enabled
+            "night" -> _nightReminders[day] = enabled
+        }
+    }
+
+    fun editTime(timeOfDay: String) {
+        // Logic to handle time editing
+    }
+
+    fun setLanguage(language: String, context: Context) {
+        _selectedLanguage.value = language
+        val locale = when (language) {
+            "Chinese" -> Locale.SIMPLIFIED_CHINESE
+            "Spanish" -> Locale("es")
+            else -> Locale.ENGLISH
+        }
+        Locale.setDefault(locale)
+        val config = context.resources.configuration
+        config.setLocale(locale)
+        context.createConfigurationContext(config)
+        restartActivity(context)
+    }
+
+    private fun restartActivity(context: Context) {
+        val intent = (context as Activity).intent
+        context.finish()
+        context.startActivity(intent)
     }
 
     fun updateTaskCompletion(taskId: String, isCompleted: Boolean) {
@@ -73,7 +144,6 @@ class HomeViewModel(private val repository: HomeDataRepository) : ViewModel() {
         _nightTasks.value = tasks[TimeOfDay.Night] ?: emptyList()
     }
 
-    @RequiresApi(Build.VERSION_CODES.O)
     fun getTasksForDate(date: LocalDate): List<MedicationTask> {
         return repository.getTasksForDate(date).values.flatten()
     }
@@ -91,7 +161,6 @@ class HomeViewModel(private val repository: HomeDataRepository) : ViewModel() {
         _nightTasks.value = tasks[TimeOfDay.Night] ?: emptyList()
     }
 
-    @RequiresApi(Build.VERSION_CODES.O)
     fun addRepeatedTasks(
         title: String,
         description: String,
