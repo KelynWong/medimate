@@ -27,13 +27,13 @@ import java.time.format.DateTimeFormatter
 fun ProfileScreen(onBackClick: () -> Unit) {
     var isEditing by remember { mutableStateOf(false) }
 
-    var name by remember { mutableStateOf("Susy") }
-    var email by remember { mutableStateOf("examplemail@mail.com") }
-    var password by remember { mutableStateOf("********") }
-    var confirmPassword by remember { mutableStateOf("********") }
-    var birthday by remember { mutableStateOf("01 Jan 2000 (24)") }
-    var weight by remember { mutableStateOf("60 kg") }
-    var height by remember { mutableStateOf("170 cm") }
+    var name by remember { mutableStateOf("Kelyn Wong") }
+    var email by remember { mutableStateOf("anEmail@gmail.com") }
+    var password by remember { mutableStateOf("password") }
+    var confirmPassword by remember { mutableStateOf("password") }
+    var birthday by remember { mutableStateOf("28 Mar 2004") }
+    var weight by remember { mutableStateOf("60") }
+    var height by remember { mutableStateOf("170") }
     var gender by remember { mutableStateOf("Female") }
 
     var showDatePicker by remember { mutableStateOf(false) }
@@ -61,7 +61,7 @@ fun ProfileScreen(onBackClick: () -> Unit) {
             )
 
             IconButton(onClick = { isEditing = !isEditing }) {
-                Icon(Icons.Filled.Edit, contentDescription = "Edit Profile")
+                Icon(Icons.Filled.Edit, contentDescription = stringResource(id = R.string.home_edit_profile))
             }
         }
 
@@ -73,12 +73,12 @@ fun ProfileScreen(onBackClick: () -> Unit) {
                     .fillMaxWidth()
                     .verticalScroll(scrollState)
             ) {
-                ProfileField("Name", name, isEditing, { name = it }, leadingIcon = Icons.Filled.Person)
-                ProfileField("Email", email, isEditing, { email = it }, leadingIcon = Icons.Filled.Email)
-                ProfileField("Password", password, isEditing, { password = it }, isPassword = true)
+                ProfileField(stringResource(id = R.string.home_username), name, isEditing, { name = it }, leadingIcon = Icons.Filled.Person)
+                ProfileField(stringResource(id = R.string.home_email), email, isEditing, { email = it }, leadingIcon = Icons.Filled.Email)
+                ProfileField(stringResource(id = R.string.home_password), password, isEditing, { password = it }, isPassword = true)
                 if (isEditing) {
                     ProfileField(
-                        "Password Confirmation",
+                        stringResource(id = R.string.home_password_confirmation),
                         confirmPassword,
                         isEditing,
                         { confirmPassword = it },
@@ -89,14 +89,14 @@ fun ProfileScreen(onBackClick: () -> Unit) {
 
                 // Demographics Section
                 Text(
-                    text = "Demographics",
+                    text = stringResource(id = R.string.home_demographics),
                     style = MaterialTheme.typography.titleLarge,
                     modifier = Modifier.padding(vertical = 8.dp)
                 )
 
                 // Birthday Field with Date Picker
                 ProfileField(
-                    label = "Birthday (Age)",
+                    label = stringResource(id = R.string.home_birthday),
                     value = birthday,
                     isEditing = isEditing,
                     onValueChange = { birthday = it },
@@ -105,9 +105,17 @@ fun ProfileScreen(onBackClick: () -> Unit) {
                     onTrailingIconClick = { showDatePicker = true }
                 )
 
-                ProfileField("Weight (kg)", weight, isEditing, { weight = it }, leadingIcon = Icons.Filled.FitnessCenter, keyboardType = KeyboardType.Number)
-                ProfileField("Height (cm)", height, isEditing, { height = it }, leadingIcon = Icons.Filled.Height, keyboardType = KeyboardType.Number)
-                ProfileField("Gender", gender, isEditing, { gender = it }, leadingIcon = Icons.Filled.Wc)
+                ProfileField(stringResource(id = R.string.home_weight), weight, isEditing, { weight = it }, leadingIcon = Icons.Filled.FitnessCenter, keyboardType = KeyboardType.Number)
+                ProfileField(stringResource(id = R.string.home_height), height, isEditing, { height = it }, leadingIcon = Icons.Filled.Height, keyboardType = KeyboardType.Number)
+                ProfileField(
+                    label = stringResource(id = R.string.home_gender),
+                    value = gender,
+                    isEditing = isEditing,
+                    onValueChange = { gender = it },
+                    leadingIcon = Icons.Filled.Wc,
+                    isDropdown = true,
+                    dropdownOptions = listOf(stringResource(id = R.string.home_female), stringResource(id = R.string.home_male))
+                )
 
                 Spacer(modifier = Modifier.height(8.dp))
             }
@@ -119,7 +127,7 @@ fun ProfileScreen(onBackClick: () -> Unit) {
                 onClick = { isEditing = false }, // Save changes
                 modifier = Modifier.fillMaxWidth()
             ) {
-                Text("Update")
+                Text(stringResource(id = R.string.home_update))
             }
         }
     }
@@ -135,7 +143,7 @@ fun ProfileScreen(onBackClick: () -> Unit) {
                         selectedDate = Instant.ofEpochMilli(it)
                             .atZone(ZoneId.systemDefault())
                             .toLocalDate()
-                        birthday = selectedDate.format(DateTimeFormatter.ofPattern("dd MMM yyyy (yy)"))
+                        birthday = selectedDate.format(DateTimeFormatter.ofPattern("dd MMM yyyy"))
                     }
                     showDatePicker = false
                 }) {
@@ -163,47 +171,84 @@ fun ProfileField(
     keyboardType: KeyboardType = KeyboardType.Text,
     leadingIcon: ImageVector? = null,
     trailingIcon: ImageVector? = null,
-    onTrailingIconClick: (() -> Unit)? = null
+    onTrailingIconClick: (() -> Unit)? = null,
+    isDropdown: Boolean = false,
+    dropdownOptions: List<String> = emptyList()
 ) {
     var passwordVisible by remember { mutableStateOf(false) }
+    var expanded by remember { mutableStateOf(false) }
 
     Column(modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp)) {
-        Text(text = label,
+        Text(
+            text = label,
             style = MaterialTheme.typography.titleLarge,
             color = MaterialTheme.colorScheme.outline
         )
 
         if (isEditing) {
-            OutlinedTextField(
-                value = value,
-                onValueChange = onValueChange,
-                keyboardOptions = KeyboardOptions.Default.copy(keyboardType = keyboardType),
-                modifier = Modifier.fillMaxWidth(),
-                leadingIcon = if (leadingIcon != null) {
-                    { Icon(imageVector = leadingIcon, contentDescription = null) }
-                } else null,
-                trailingIcon = when {
-                    isPassword -> {
-                        {
-                            IconButton(onClick = { passwordVisible = !passwordVisible }) {
-                                Icon(
-                                    imageVector = if (passwordVisible) Icons.Filled.Visibility else Icons.Filled.VisibilityOff,
-                                    contentDescription = "Toggle Password Visibility"
-                                )
+            if (isDropdown) {
+                Box {
+                    OutlinedTextField(
+                        value = value,
+                        onValueChange = onValueChange,
+                        modifier = Modifier.fillMaxWidth(),
+                        leadingIcon = if (leadingIcon != null) {
+                            { Icon(imageVector = leadingIcon, contentDescription = null) }
+                        } else null,
+                        trailingIcon = {
+                            IconButton(onClick = { expanded = true }) {
+                                Icon(imageVector = Icons.Filled.ArrowDropDown, contentDescription = null)
                             }
+                        },
+                        readOnly = true
+                    )
+                    DropdownMenu(
+                        expanded = expanded,
+                        onDismissRequest = { expanded = false }
+                    ) {
+                        dropdownOptions.forEach { option ->
+                            DropdownMenuItem(
+                                onClick = {
+                                    onValueChange(option)
+                                    expanded = false
+                                },
+                                text = { Text(option) }
+                            )
                         }
                     }
-                    trailingIcon != null && onTrailingIconClick != null -> {
-                        {
-                            IconButton(onClick = onTrailingIconClick) {
-                                Icon(imageVector = trailingIcon, contentDescription = null)
+                }
+            } else {
+                OutlinedTextField(
+                    value = value,
+                    onValueChange = onValueChange,
+                    keyboardOptions = KeyboardOptions.Default.copy(keyboardType = keyboardType),
+                    modifier = Modifier.fillMaxWidth(),
+                    leadingIcon = if (leadingIcon != null) {
+                        { Icon(imageVector = leadingIcon, contentDescription = null) }
+                    } else null,
+                    trailingIcon = when {
+                        isPassword -> {
+                            {
+                                IconButton(onClick = { passwordVisible = !passwordVisible }) {
+                                    Icon(
+                                        imageVector = if (passwordVisible) Icons.Filled.Visibility else Icons.Filled.VisibilityOff,
+                                        contentDescription = stringResource(id = R.string.home_toggle_password_visibility)
+                                    )
+                                }
                             }
                         }
-                    }
-                    else -> null
-                },
-                visualTransformation = if (isPassword && !passwordVisible) PasswordVisualTransformation() else VisualTransformation.None
-            )
+                        trailingIcon != null && onTrailingIconClick != null -> {
+                            {
+                                IconButton(onClick = onTrailingIconClick) {
+                                    Icon(imageVector = trailingIcon, contentDescription = null)
+                                }
+                            }
+                        }
+                        else -> null
+                    },
+                    visualTransformation = if (isPassword && !passwordVisible) PasswordVisualTransformation() else VisualTransformation.None
+                )
+            }
         } else {
             Row(
                 modifier = Modifier
@@ -212,7 +257,7 @@ fun ProfileField(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
-                    text = if (isPassword) "********" else value,
+                    text = if (isPassword) stringResource(id = R.string.home_hide_password) else value,
                     style = MaterialTheme.typography.bodyLarge
                 )
             }
