@@ -1,5 +1,8 @@
 package com.example.medimate.ui.home
 
+import android.app.TimePickerDialog
+import android.content.Context
+import android.widget.TimePicker
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -12,6 +15,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Edit
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
@@ -19,18 +23,47 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.example.medimate.R
+import java.util.Calendar
 
 @Composable
 fun RemindersScreen(
     onBackClick: () -> Unit,
     homeViewModel: HomeViewModel
 ) {
+    val context = LocalContext.current
+
+    var morningTime by remember { mutableStateOf("8:00 AM") }
+    var afternoonTime by remember { mutableStateOf("1:00 PM") }
+    var nightTime by remember { mutableStateOf("8:00 PM") }
+
+    var showErrorDialog by remember { mutableStateOf(false) }
+    var errorMessage by remember { mutableStateOf("") }
+
+    if (showErrorDialog) {
+        AlertDialog(
+            onDismissRequest = { showErrorDialog = false },
+            title = { Text("Invalid Time") },
+            text = { Text(errorMessage) },
+            confirmButton = {
+                TextButton(onClick = { showErrorDialog = false }) {
+                    Text("OK")
+                }
+            }
+        )
+    }
+
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -58,7 +91,7 @@ fun RemindersScreen(
         ) {
             // Morning Reminders Section
             ReminderTimeSection(
-                title = stringResource(id = R.string.home_morning) + " - 8am",
+                title = stringResource(id = R.string.home_morning) + " - $morningTime",
                 reminders = homeViewModel.morningReminders,
                 onReminderToggled = { day, enabled ->
                     homeViewModel.toggleReminder(
@@ -67,14 +100,29 @@ fun RemindersScreen(
                         enabled
                     )
                 },
-                onEditTime = { homeViewModel.editTime("morning") }
+                onEditTime = {
+                    showTimePickerDialog(
+                        context,
+                        8, 0,
+                        "Select Morning Time",
+                        4, 0,
+                        12, 0,
+                        { time -> morningTime = time },
+                        { error ->
+                            if (error.isNotEmpty()) {
+                                errorMessage = error
+                                showErrorDialog = true
+                            }
+                        }
+                    )
+                }
             )
 
             Spacer(modifier = Modifier.height(16.dp))
 
             // Afternoon Reminders Section
             ReminderTimeSection(
-                title = stringResource(id = R.string.home_afternoon) + " - 1pm",
+                title = stringResource(id = R.string.home_afternoon) + " - $afternoonTime",
                 reminders = homeViewModel.afternoonReminders,
                 onReminderToggled = { day, enabled ->
                     homeViewModel.toggleReminder(
@@ -83,14 +131,29 @@ fun RemindersScreen(
                         enabled
                     )
                 },
-                onEditTime = { homeViewModel.editTime("afternoon") }
+                onEditTime = {
+                    showTimePickerDialog(
+                        context,
+                        13, 0,
+                        "Select Afternoon Time",
+                        12, 0,
+                        18, 0,
+                        { time -> afternoonTime = time },
+                        { error ->
+                            if (error.isNotEmpty()) {
+                                errorMessage = error
+                                showErrorDialog = true
+                            }
+                        }
+                    )
+                }
             )
 
             Spacer(modifier = Modifier.height(16.dp))
 
             // Night Reminders Section
             ReminderTimeSection(
-                title = stringResource(id = R.string.home_night) + " - 8pm",
+                title = stringResource(id = R.string.home_night) + " - $nightTime",
                 reminders = homeViewModel.nightReminders,
                 onReminderToggled = { day, enabled ->
                     homeViewModel.toggleReminder(
@@ -99,7 +162,22 @@ fun RemindersScreen(
                         enabled
                     )
                 },
-                onEditTime = { homeViewModel.editTime("night") }
+                onEditTime = {
+                    showTimePickerDialog(
+                        context,
+                        20, 0,
+                        "Select Night Time",
+                        18, 0,
+                        4, 0,
+                        { time -> nightTime = time },
+                        { error ->
+                            if (error.isNotEmpty()) {
+                                errorMessage = error
+                                showErrorDialog = true
+                            }
+                        }
+                    )
+                }
             )
         }
     }
@@ -179,5 +257,57 @@ fun ReminderDayItem(
                 onCheckedChange = onToggle
             )
         }
+    }
+}
+
+fun showTimePickerDialog(
+    context: Context,
+    initialHour: Int,
+    initialMinute: Int,
+    title: String,
+    startHour: Int,
+    startMinute: Int,
+    endHour: Int,
+    endMinute: Int,
+    onTimeSelected: (String) -> Unit,
+    onError: (String) -> Unit
+) {
+    TimePickerDialog(
+        context,
+        { _: TimePicker, hour: Int, minute: Int ->
+            if (isTimeInRange(hour, minute, startHour, startMinute, endHour, endMinute)) {
+                val calendar = Calendar.getInstance().apply {
+                    set(Calendar.HOUR_OF_DAY, hour)
+                    set(Calendar.MINUTE, minute)
+                }
+                onTimeSelected(android.text.format.DateFormat.format("h:mm a", calendar).toString())
+            } else {
+                onError("Please select a time between ${formatTime(startHour, startMinute)} and ${formatTime(endHour, endMinute)}.")
+            }
+        },
+        initialHour, initialMinute, false
+    ).apply {
+        setTitle(title)
+        setOnCancelListener { onError("") }
+        show()
+    }
+}
+
+fun formatTime(hour: Int, minute: Int): String {
+    val calendar = Calendar.getInstance().apply {
+        set(Calendar.HOUR_OF_DAY, hour)
+        set(Calendar.MINUTE, minute)
+    }
+    return android.text.format.DateFormat.format("h:mm a", calendar).toString()
+}
+
+fun isTimeInRange(hour: Int, minute: Int, startHour: Int, startMinute: Int, endHour: Int, endMinute: Int): Boolean {
+    val selectedTime = hour * 60 + minute
+    val startTime = startHour * 60 + startMinute
+    val endTime = endHour * 60 + endMinute
+    return if (startTime < endTime) {
+        selectedTime in startTime until endTime
+    } else {
+        selectedTime in startTime..<24 * 60 || selectedTime in 0 until endTime
     }
 }
