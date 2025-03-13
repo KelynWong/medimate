@@ -19,6 +19,34 @@ class HomeDataRepository {
         gender = "Female"
     )
 
+    private val morningReminders = Reminder("8:00 AM", mapOf(
+        DayOfWeek.Monday to true,
+        DayOfWeek.Tuesday to false,
+        DayOfWeek.Wednesday to true,
+        DayOfWeek.Thursday to false,
+        DayOfWeek.Friday to true,
+        DayOfWeek.Saturday to false,
+        DayOfWeek.Sunday to true
+    ))
+    private val afternoonReminders = Reminder("1:00 PM", mapOf(
+        DayOfWeek.Monday to true,
+        DayOfWeek.Tuesday to true,
+        DayOfWeek.Wednesday to false,
+        DayOfWeek.Thursday to true,
+        DayOfWeek.Friday to false,
+        DayOfWeek.Saturday to true,
+        DayOfWeek.Sunday to false
+    ))
+    private val nightReminders = Reminder("8:00 PM", mapOf(
+        DayOfWeek.Monday to false,
+        DayOfWeek.Tuesday to true,
+        DayOfWeek.Wednesday to true,
+        DayOfWeek.Thursday to false,
+        DayOfWeek.Friday to true,
+        DayOfWeek.Saturday to true,
+        DayOfWeek.Sunday to true
+    ))
+
     init {
         populateFakeData()
     }
@@ -191,4 +219,8 @@ class HomeDataRepository {
     fun updateUserProfile(profile: UserProfile) {
         userProfile = profile
     }
+
+    fun getMorningReminders(): Reminder = morningReminders
+    fun getAfternoonReminders(): Reminder = afternoonReminders
+    fun getNightReminders(): Reminder = nightReminders
 }

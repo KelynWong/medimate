@@ -27,6 +27,11 @@ data class UserProfile(
     val gender: String
 )
 
+data class Reminder(
+    val time: String,
+    val days: Map<DayOfWeek, Boolean>
+)
+
 enum class TimeOfDay {
     Morning,
     Afternoon,
@@ -55,4 +60,8 @@ enum class CalendarView {
     WEEK,
     MONTH,
     YEAR
+}
+
+enum class DayOfWeek {
+    Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday
 }
