@@ -1,27 +1,28 @@
 package com.example.medimate.data
 
-import android.os.Build
-import androidx.annotation.RequiresApi
-import com.example.medimate.model.CustomFrequency
-import com.example.medimate.model.Frequency
-import com.example.medimate.model.MedicationTask
-import com.example.medimate.model.TimeOfDay
+import com.example.medimate.model.*
 import java.time.LocalDate
 
-@RequiresApi(Build.VERSION_CODES.O)
 class HomeDataRepository {
-
-    @RequiresApi(Build.VERSION_CODES.O)
     private val currentDate = LocalDate.now()
 
     private val taskCompletionStatus = mutableMapOf<String, Boolean>()
     private val tasks = mutableListOf<MedicationTask>()
 
+    private var userProfile = UserProfile(
+        name = "Kelyn Wong",
+        email = "anEmail@gmail.com",
+        password = "password",
+        birthday = "28 Mar 2004",
+        weight = "60",
+        height = "170",
+        gender = "Female"
+    )
+
     init {
         populateFakeData()
     }
 
-    @RequiresApi(Build.VERSION_CODES.O)
     private fun populateFakeData() {
         val startDate = currentDate.minusDays(7) // Fake data for the past 7 days
         val endDate = currentDate.plusDays(7) // Fake data for the next 7 days
@@ -64,7 +65,6 @@ class HomeDataRepository {
         }
     }
 
-    @RequiresApi(Build.VERSION_CODES.O)
     fun getTasksForDate(date: LocalDate): Map<TimeOfDay, List<MedicationTask>> {
         return mapOf(
             TimeOfDay.Morning to getMorningTasksForDate(date),
@@ -73,17 +73,14 @@ class HomeDataRepository {
         )
     }
 
-    @RequiresApi(Build.VERSION_CODES.O)
     private fun getMorningTasksForDate(date: LocalDate): List<MedicationTask> {
         return tasks.filter { it.date == date && it.timeOfDay == TimeOfDay.Morning }
     }
 
-    @RequiresApi(Build.VERSION_CODES.O)
     private fun getAfternoonTasksForDate(date: LocalDate): List<MedicationTask> {
         return tasks.filter { it.date == date && it.timeOfDay == TimeOfDay.Afternoon }
     }
 
-    @RequiresApi(Build.VERSION_CODES.O)
     private fun getNightTasksForDate(date: LocalDate): List<MedicationTask> {
         return tasks.filter { it.date == date && it.timeOfDay == TimeOfDay.Night }
     }
@@ -97,7 +94,6 @@ class HomeDataRepository {
         }
     }
 
-    @RequiresApi(Build.VERSION_CODES.O)
     fun addRepeatedTasks(
         title: String,
         description: String,
@@ -186,5 +182,13 @@ class HomeDataRepository {
         tasks.removeAll {
             it.isRepeating && it.title == task.title && it.startDate == task.startDate && it.endDate == task.endDate && it.timeOfDay == task.timeOfDay && it.frequency == task.frequency && it.customFrequency == task.customFrequency
         }
+    }
+
+    fun getUserProfile(): UserProfile {
+        return userProfile
+    }
+
+    fun updateUserProfile(profile: UserProfile) {
+        userProfile = profile
     }
 }

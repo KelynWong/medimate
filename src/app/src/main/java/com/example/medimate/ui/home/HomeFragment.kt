@@ -54,7 +54,8 @@ class HomeFragment : Fragment() {
                             }
                             composable("profile") {
                                 ProfileScreen(
-                                    onBackClick = { navController.navigateUp() }
+                                    onBackClick = { navController.navigateUp() },
+                                    homeViewModel = homeViewModel
                                 )
                             }
                             composable("reminders") {

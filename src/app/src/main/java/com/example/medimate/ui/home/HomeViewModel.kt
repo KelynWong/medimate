@@ -1,23 +1,24 @@
 package com.example.medimate.ui.home
 
+import android.app.Activity
+import android.content.Context
 import androidx.compose.runtime.State
+import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
-import com.example.medimate.model.CalendarView
 import com.example.medimate.data.HomeDataRepository
+import com.example.medimate.model.CalendarView
+import com.example.medimate.model.CustomFrequency
 import com.example.medimate.model.Frequency
 import com.example.medimate.model.MedicationTask
 import com.example.medimate.model.TimeOfDay
-import java.time.LocalDate
-import com.example.medimate.model.CustomFrequency
+import com.example.medimate.model.UserProfile
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import java.time.LocalDate
 import java.util.Locale
-import android.app.Activity
-import android.content.Context
-import androidx.compose.runtime.mutableStateMapOf
 
 class HomeViewModel(private val repository: HomeDataRepository) : ViewModel() {
 
@@ -41,6 +42,14 @@ class HomeViewModel(private val repository: HomeDataRepository) : ViewModel() {
 
     private val _selectedLanguage = MutableStateFlow("English")
     val selectedLanguage: StateFlow<String> = _selectedLanguage
+
+    private val _userProfile = MutableStateFlow(repository.getUserProfile())
+    val userProfile: StateFlow<UserProfile> = _userProfile
+
+    fun updateUserProfile(profile: UserProfile) {
+        repository.updateUserProfile(profile)
+        _userProfile.value = profile
+    }
 
     private val _morningReminders = mutableStateMapOf(
         "Monday" to false,

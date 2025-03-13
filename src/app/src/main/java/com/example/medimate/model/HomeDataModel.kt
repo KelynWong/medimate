@@ -17,6 +17,16 @@ data class MedicationTask(
     val endDate: LocalDate? = null
 )
 
+data class UserProfile(
+    val name: String,
+    val email: String,
+    val password: String,
+    val birthday: String,
+    val weight: String,
+    val height: String,
+    val gender: String
+)
+
 enum class TimeOfDay {
     Morning,
     Afternoon,

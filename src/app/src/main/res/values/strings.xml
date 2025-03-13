@@ -63,7 +63,7 @@
     <string name="home_app_info_content">MediMate is an AI powered mobile application designed to support individuals on short-term or long-term medication. It helps users stay on track with smart medication reminders, motivates adherence through gamified rewards, and simplifies health management with tracking. The AI-powered chatbot provides instant medical assistance, while the community feature fosters accountability and support.\n\nVersion: 1.0.0\nDeveloped by: Kelyn Wong, Gabriel Wong, Soh Yao Hui, Clara Tan</string>
 
     <string name="home_edit_profile">Edit Profile</string>
-    <string name="home_username">Username</string>
+    <string name="home_name">Name</string>
     <string name="home_email">Email</string>
     <string name="home_password">Password</string>
     <string name="home_password_confirmation">Password Confirmation</string>

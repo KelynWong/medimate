@@ -21,20 +21,23 @@ import com.example.medimate.R
 import java.time.Instant
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
+import com.example.medimate.model.UserProfile
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun ProfileScreen(onBackClick: () -> Unit) {
+fun ProfileScreen(onBackClick: () -> Unit, homeViewModel: HomeViewModel) {
+    val userProfile by homeViewModel.userProfile.collectAsState()
+
     var isEditing by remember { mutableStateOf(false) }
 
-    var name by remember { mutableStateOf("Kelyn Wong") }
-    var email by remember { mutableStateOf("anEmail@gmail.com") }
-    var password by remember { mutableStateOf("password") }
-    var confirmPassword by remember { mutableStateOf("password") }
-    var birthday by remember { mutableStateOf("28 Mar 2004") }
-    var weight by remember { mutableStateOf("60") }
-    var height by remember { mutableStateOf("170") }
-    var gender by remember { mutableStateOf("Female") }
+    var name by remember { mutableStateOf(userProfile.name) }
+    var email by remember { mutableStateOf(userProfile.email) }
+    var password by remember { mutableStateOf(userProfile.password) }
+    var confirmPassword by remember { mutableStateOf(userProfile.password) }
+    var birthday by remember { mutableStateOf(userProfile.birthday) }
+    var weight by remember { mutableStateOf(userProfile.weight) }
+    var height by remember { mutableStateOf(userProfile.height) }
+    var gender by remember { mutableStateOf(userProfile.gender) }
 
     var showDatePicker by remember { mutableStateOf(false) }
     var selectedDate by remember { mutableStateOf(Instant.now().atZone(ZoneId.systemDefault()).toLocalDate()) }
@@ -73,7 +76,7 @@ fun ProfileScreen(onBackClick: () -> Unit) {
                     .fillMaxWidth()
                     .verticalScroll(scrollState)
             ) {
-                ProfileField(stringResource(id = R.string.home_username), name, isEditing, { name = it }, leadingIcon = Icons.Filled.Person)
+                ProfileField(stringResource(id = R.string.home_name), name, isEditing, { name = it }, leadingIcon = Icons.Filled.Person)
                 ProfileField(stringResource(id = R.string.home_email), email, isEditing, { email = it }, leadingIcon = Icons.Filled.Email)
                 ProfileField(stringResource(id = R.string.home_password), password, isEditing, { password = it }, isPassword = true)
                 if (isEditing) {
@@ -124,7 +127,12 @@ fun ProfileScreen(onBackClick: () -> Unit) {
         // The "Update" button remains fixed at the bottom
         if (isEditing) {
             Button(
-                onClick = { isEditing = false }, // Save changes
+                onClick = {
+                    isEditing = false
+                    homeViewModel.updateUserProfile(
+                        UserProfile(name, email, password, birthday, weight, height, gender)
+                    )
+                },
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Text(stringResource(id = R.string.home_update))
