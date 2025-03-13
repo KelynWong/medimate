@@ -1,6 +1,6 @@
 <resources>
     <!-- Dark Theme Colors -->
-    <style name="Theme.MediMate" parent="Theme.Material3.Dark">
+    <style name="Theme.MediMate.NoActionBar" parent="Theme.MaterialComponents.DayNight.NoActionBar">
         <item name="colorPrimary">@color/primary_dark</item>
         <item name="colorOnPrimary">@color/on_primary_dark</item>
         <item name="colorPrimaryContainer">@color/primary_container_dark</item>
@@ -11,7 +11,6 @@
         <item name="colorOnSecondaryContainer">@color/on_secondary_container_dark</item>
         <item name="colorTertiary">@color/tertiary_dark</item>
         <item name="colorOnTertiary">@color/on_tertiary_dark</item>
-        <!--        <item name="colorBackground">@color/background_dark</item>-->
         <item name="colorOnBackground">@color/on_background_dark</item>
         <item name="colorSurface">@color/surface_dark</item>
         <item name="colorOnSurface">@color/on_surface_dark</item>
