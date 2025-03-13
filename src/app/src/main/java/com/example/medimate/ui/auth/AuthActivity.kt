@@ -18,9 +18,9 @@ class AuthActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         setContent {
             MediMateTheme {
-                Surface (
+                Surface(
                     modifier = Modifier
-                    .fillMaxSize()
+                        .fillMaxSize()
                 ) {
                     val navController = rememberNavController()
 

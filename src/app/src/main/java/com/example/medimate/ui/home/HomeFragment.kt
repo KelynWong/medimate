@@ -1,28 +1,26 @@
 package com.example.medimate.ui.home
 
-import android.os.Build
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import androidx.annotation.RequiresApi
-import androidx.fragment.app.Fragment
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Surface
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.ComposeView
-import androidx.compose.foundation.layout.*
-import androidx.compose.material3.*
 import androidx.compose.ui.unit.dp
-import com.example.medimate.data.HomeDataRepository
-import com.example.medimate.ui.theme.MediMateTheme
+import androidx.fragment.app.Fragment
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import com.example.medimate.data.HomeDataRepository
+import com.example.medimate.ui.theme.MediMateTheme
 
 class HomeFragment : Fragment() {
 
     private lateinit var homeViewModel: HomeViewModel
 
-    @RequiresApi(Build.VERSION_CODES.O)
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
@@ -50,7 +48,20 @@ class HomeFragment : Fragment() {
                             }
                             composable("settings") {
                                 SettingsScreen(
-                                    onBackClick = { navController.navigateUp() }
+                                    navController = navController,
+                                    homeViewModel = homeViewModel
+                                )
+                            }
+                            composable("profile") {
+                                ProfileScreen(
+                                    onBackClick = { navController.navigateUp() },
+                                    homeViewModel = homeViewModel
+                                )
+                            }
+                            composable("reminders") {
+                                RemindersScreen(
+                                    onBackClick = { navController.navigateUp() },
+                                    homeViewModel = homeViewModel
                                 )
                             }
                         }

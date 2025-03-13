@@ -1,6 +1,7 @@
 package com.example.medimate.ui.home
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -21,94 +22,232 @@ import androidx.compose.material.icons.outlined.Language
 import androidx.compose.material.icons.outlined.Notifications
 import androidx.compose.material.icons.outlined.Person
 import androidx.compose.material.icons.outlined.Shield
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
-import androidx.compose.foundation.layout.Box
+import androidx.navigation.NavController
+import com.example.medimate.R
+import com.example.medimate.ui.common.InfoDialog
+import com.example.medimate.ui.common.PrivacyDialog
+import com.example.medimate.ui.common.TermsDialog
 
 @Composable
-fun SettingsScreen(onBackClick: () -> Unit) {
+fun SettingsScreen(navController: NavController, homeViewModel: HomeViewModel) {
+    var showLanguageDialog by remember { mutableStateOf(false) }
+    var showTermsDialog by remember { mutableStateOf(false) }
+    var showPrivacyDialog by remember { mutableStateOf(false) }
+    var showAppInfoDialog by remember { mutableStateOf(false) }
+    val selectedLanguage by homeViewModel.selectedLanguage.collectAsState()
+    val context = LocalContext.current
+
     Column(
         modifier = Modifier
             .fillMaxSize()
             .padding(16.dp)
     ) {
         // Top Bar
-        IconButton(onClick = onBackClick) {
-            Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
+        IconButton(onClick = { navController.popBackStack() }) {
+            Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(id = R.string.home_back))
         }
 
         Text(
-            text = "Settings",
-            fontSize = 24.sp,
-            fontWeight = FontWeight.Bold,
-            modifier = Modifier.padding(vertical = 32.dp),
+            text = stringResource(id = R.string.home_settings),
+            style = MaterialTheme.typography.headlineMedium,
+            modifier = Modifier.padding(vertical = 16.dp),
         )
-        Spacer(modifier = Modifier.height(32.dp))
 
         // Settings Items
         val settingsItems = listOf(
-            Pair("Profile", Icons.Outlined.Person),
-            Pair("Reminders", Icons.Outlined.Notifications),
-            Pair("Language", Icons.Outlined.Language)
+            Pair(stringResource(id = R.string.home_profile), Icons.Outlined.Person),
+            Pair(stringResource(id = R.string.home_reminders), Icons.Outlined.Notifications),
+            Pair(stringResource(id = R.string.home_language), Icons.Outlined.Language)
         )
 
-        settingsItems.forEach { (title, icon) ->
-            SettingsItem(title, icon)
+        Box(
+            modifier = Modifier
+                .background(MaterialTheme.colorScheme.surfaceVariant, shape = RoundedCornerShape(8.dp))
+        ) {
+            Column {
+                settingsItems.forEach { (title, icon) ->
+                    SettingsItem(title, icon) {
+                        when (title) {
+                            "Profile" -> navController.navigate("profile")
+                            "Reminders" -> navController.navigate("reminders")
+                            "Language" -> showLanguageDialog = true
+                        }
+                    }
+                }
+            }
         }
 
-        Spacer(modifier = Modifier.height(16.dp))
+        Spacer(modifier = Modifier.height(8.dp))
 
-        Text(text = "Information", fontSize = 14.sp, fontWeight = FontWeight.Medium, color = Color.Gray)
-
-        val infoItems = listOf(
-            Pair("About App", Icons.Outlined.Info),
-            Pair("Terms of Service", Icons.Outlined.Description),
-            Pair("Privacy Policy", Icons.Outlined.Shield)
+        Text(text = "Information",
+            style = MaterialTheme.typography.titleMedium,
+            color = MaterialTheme.colorScheme.outline,
+            modifier = Modifier.padding(vertical = 8.dp)
         )
 
-        infoItems.forEach { (title, icon) ->
-            SettingsItem(title, icon)
+        val infoItems = listOf(
+            Pair(stringResource(id = R.string.home_about_app), Icons.Outlined.Info),
+            Pair(stringResource(id = R.string.home_terms_of_service), Icons.Outlined.Description),
+            Pair(stringResource(id = R.string.home_privacy_policy), Icons.Outlined.Shield)
+        )
+
+        Box(
+            modifier = Modifier
+                .background(MaterialTheme.colorScheme.surfaceVariant, shape = RoundedCornerShape(8.dp))
+        ) {
+            Column {
+                infoItems.forEach { (title, icon) ->
+                    SettingsItem(title, icon) {
+                        when (title) {
+                            "About App" -> showAppInfoDialog = true
+                            "Terms of Service" -> showTermsDialog = true
+                            "Privacy Policy" -> showPrivacyDialog = true
+                        }
+                    }
+                }
+            }
         }
 
         Spacer(modifier = Modifier.weight(1f))
 
-        TextButton(onClick = { /* Handle Sign Out */ }, modifier = Modifier.align(Alignment.CenterHorizontally)) {
-            Text(text = "Sign Out", color = Color.Blue)
+        TextButton(
+            onClick = { /* Handle Sign Out */ },
+            modifier = Modifier
+                .fillMaxWidth()
+                .background(MaterialTheme.colorScheme.errorContainer)
+        ) {
+            Text(text = stringResource(id = R.string.home_sign_out), color = MaterialTheme.colorScheme.error)
         }
+
+        Spacer(modifier = Modifier.height(8.dp))
+
+        TextButton(
+            onClick = { /* Handle Delete Account */ },
+            modifier = Modifier
+                .fillMaxWidth()
+                .background(MaterialTheme.colorScheme.errorContainer)
+        ) {
+            Text(text = stringResource(id = R.string.home_delete_account), color = MaterialTheme.colorScheme.error)
+        }
+    }
+
+    if (showLanguageDialog) {
+        LanguageSelectionDialog(
+            onDismissRequest = { showLanguageDialog = false },
+            onLanguageSelected = { selectedLanguage ->
+                homeViewModel.setLanguage(selectedLanguage, context)
+            }
+        )
+    }
+
+    if (showTermsDialog) {
+        TermsDialog(onDismissRequest = { showTermsDialog = false })
+    }
+
+    if (showPrivacyDialog) {
+        PrivacyDialog(onDismissRequest = { showPrivacyDialog = false })
+    }
+
+    if (showAppInfoDialog) {
+        AppInfoDialog(onDismissRequest = { showAppInfoDialog = false })
     }
 }
 
 @Composable
-fun SettingsItem(title: String, icon: ImageVector) {
-    Box(
+fun SettingsItem(title: String, icon: ImageVector, onClick: () -> Unit = {}) {
+    Row(
         modifier = Modifier
-            .background(MaterialTheme.colorScheme.surfaceVariant,
-                    shape = RoundedCornerShape(8.dp)
-            )
-            .padding(8.dp)
+            .fillMaxWidth()
+            .clickable(onClick = onClick)
+            .padding(16.dp),
+        verticalAlignment = Alignment.CenterVertically
     ) {
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .clickable { /* Handle click */ }
-                .padding(vertical = 12.dp),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Icon(icon, contentDescription = title, modifier = Modifier.size(24.dp))
-            Spacer(modifier = Modifier.width(16.dp))
-            Text(text = title, style = MaterialTheme.typography.bodyLarge)
-        }
+        Icon(icon, contentDescription = title, modifier = Modifier.size(24.dp))
+        Spacer(modifier = Modifier.width(16.dp))
+        Text(text = title, style = MaterialTheme.typography.bodyLarge)
     }
+}
+
+@Composable
+fun AppInfoDialog(onDismissRequest: () -> Unit) {
+    val appInfoContent = stringResource(id = R.string.home_app_info_content)
+
+    InfoDialog(
+        title = stringResource(id = R.string.home_about_app),
+        content = appInfoContent,
+        onDismissRequest = onDismissRequest,
+        icon = Icons.Outlined.Info
+    )
+}
+
+@Composable
+fun LanguageSelectionDialog(
+    onDismissRequest: () -> Unit,
+    onLanguageSelected: (String) -> Unit
+) {
+    val languages = listOf("English", "Chinese", "Spanish")
+    val selectedLanguage = remember { mutableStateOf(languages[0]) }
+
+    AlertDialog(
+        onDismissRequest = onDismissRequest,
+        title = { Text(stringResource(id = R.string.home_select_language)) },
+        text = {
+            Column {
+                languages.forEach { language ->
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clickable {
+                                selectedLanguage.value = language
+                            },
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        RadioButton(
+                            selected = selectedLanguage.value == language,
+                            onClick = { selectedLanguage.value = language }
+                        )
+                        Text(text = language)
+                    }
+                }
+            }
+        },
+        confirmButton = {
+            Button(onClick = {
+                onLanguageSelected(selectedLanguage.value)
+                onDismissRequest()
+            }) {
+                Text(stringResource(id = R.string.home_ok))
+            }
+        },
+        dismissButton = {
+            Button(onClick = onDismissRequest) {
+                Text(stringResource(id = R.string.home_cancel))
+            }
+        },
+        shape = RoundedCornerShape(8.dp),
+        containerColor = MaterialTheme.colorScheme.surface,
+        modifier = Modifier
+            .border(1.dp, MaterialTheme.colorScheme.primary, RoundedCornerShape(8.dp)),
+        tonalElevation = 8.dp
+    )
 }

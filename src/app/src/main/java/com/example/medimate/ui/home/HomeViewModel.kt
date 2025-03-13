@@ -1,21 +1,26 @@
 package com.example.medimate.ui.home
 
-import android.os.Build
-import androidx.annotation.RequiresApi
+import android.app.Activity
+import android.content.Context
 import androidx.compose.runtime.State
 import androidx.compose.runtime.mutableStateOf
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
-import com.example.medimate.model.CalendarView
 import com.example.medimate.data.HomeDataRepository
+import com.example.medimate.model.CalendarView
+import com.example.medimate.model.CustomFrequency
+import com.example.medimate.model.DayOfWeek
 import com.example.medimate.model.Frequency
 import com.example.medimate.model.MedicationTask
+import com.example.medimate.model.Reminder
 import com.example.medimate.model.TimeOfDay
+import com.example.medimate.model.UserProfile
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
 import java.time.LocalDate
-import com.example.medimate.model.CustomFrequency
+import java.util.Locale
 
-@RequiresApi(Build.VERSION_CODES.O)
 class HomeViewModel(private val repository: HomeDataRepository) : ViewModel() {
 
     private val _selectedDate = mutableStateOf(LocalDate.now())
@@ -36,9 +41,91 @@ class HomeViewModel(private val repository: HomeDataRepository) : ViewModel() {
     private val _streakData = MutableLiveData<Map<LocalDate, Int>>()
     val streakData: LiveData<Map<LocalDate, Int>> = _streakData
 
+    private val _selectedLanguage = MutableStateFlow("English")
+    val selectedLanguage: StateFlow<String> = _selectedLanguage
+
+    private val _userProfile = MutableStateFlow(repository.getUserProfile())
+    val userProfile: StateFlow<UserProfile> = _userProfile
+
+    private val _morningReminders = MutableLiveData<Reminder>()
+    val morningReminders: LiveData<Reminder> get() = _morningReminders
+
+    private val _afternoonReminders = MutableLiveData<Reminder>()
+    val afternoonReminders: LiveData<Reminder> get() = _afternoonReminders
+
+    private val _nightReminders = MutableLiveData<Reminder>()
+    val nightReminders: LiveData<Reminder> get() = _nightReminders
+
+    fun updateUserProfile(profile: UserProfile) {
+        repository.updateUserProfile(profile)
+        _userProfile.value = profile
+    }
+
     init {
         loadTasksForSelectedDate()
         loadStreakData()
+        loadReminders()
+    }
+
+    private fun loadReminders() {
+        _morningReminders.value = repository.getMorningReminders()
+        _afternoonReminders.value = repository.getAfternoonReminders()
+        _nightReminders.value = repository.getNightReminders()
+    }
+
+    fun toggleReminder(timeOfDay: String, day: DayOfWeek, enabled: Boolean) {
+        when (timeOfDay) {
+            "morning" -> {
+                val currentReminders = _morningReminders.value ?: return
+                val updatedDays = currentReminders.days.toMutableMap().apply { this[day] = enabled }
+                _morningReminders.value = currentReminders.copy(days = updatedDays)
+            }
+            "afternoon" -> {
+                val currentReminders = _afternoonReminders.value ?: return
+                val updatedDays = currentReminders.days.toMutableMap().apply { this[day] = enabled }
+                _afternoonReminders.value = currentReminders.copy(days = updatedDays)
+            }
+            "night" -> {
+                val currentReminders = _nightReminders.value ?: return
+                val updatedDays = currentReminders.days.toMutableMap().apply { this[day] = enabled }
+                _nightReminders.value = currentReminders.copy(days = updatedDays)
+            }
+        }
+    }
+
+    fun updateMorningTime(time: String) {
+        val currentReminders = _morningReminders.value ?: return
+        _morningReminders.value = currentReminders.copy(time = time)
+    }
+
+    fun updateAfternoonTime(time: String) {
+        val currentReminders = _afternoonReminders.value ?: return
+        _afternoonReminders.value = currentReminders.copy(time = time)
+    }
+
+    fun updateNightTime(time: String) {
+        val currentReminders = _nightReminders.value ?: return
+        _nightReminders.value = currentReminders.copy(time = time)
+    }
+
+    fun setLanguage(language: String, context: Context) {
+        _selectedLanguage.value = language
+        val locale = when (language) {
+            "Chinese" -> Locale.SIMPLIFIED_CHINESE
+            "Spanish" -> Locale("es")
+            else -> Locale.ENGLISH
+        }
+        Locale.setDefault(locale)
+        val config = context.resources.configuration
+        config.setLocale(locale)
+        context.createConfigurationContext(config)
+        restartActivity(context)
+    }
+
+    private fun restartActivity(context: Context) {
+        val intent = (context as Activity).intent
+        context.finish()
+        context.startActivity(intent)
     }
 
     fun updateTaskCompletion(taskId: String, isCompleted: Boolean) {
@@ -73,7 +160,6 @@ class HomeViewModel(private val repository: HomeDataRepository) : ViewModel() {
         _nightTasks.value = tasks[TimeOfDay.Night] ?: emptyList()
     }
 
-    @RequiresApi(Build.VERSION_CODES.O)
     fun getTasksForDate(date: LocalDate): List<MedicationTask> {
         return repository.getTasksForDate(date).values.flatten()
     }
@@ -91,7 +177,6 @@ class HomeViewModel(private val repository: HomeDataRepository) : ViewModel() {
         _nightTasks.value = tasks[TimeOfDay.Night] ?: emptyList()
     }
 
-    @RequiresApi(Build.VERSION_CODES.O)
     fun addRepeatedTasks(
         title: String,
         description: String,

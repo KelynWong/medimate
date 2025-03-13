@@ -12,17 +12,10 @@
         <item name="colorOnSecondaryContainer">@color/on_secondary_container_light</item>
         <item name="colorTertiary">@color/tertiary_light</item>
         <item name="colorOnTertiary">@color/on_tertiary_light</item>
-<!--        <item name="colorBackground">@color/background_light</item>-->
         <item name="colorOnBackground">@color/on_background_light</item>
         <item name="colorSurface">@color/surface_light</item>
         <item name="colorOnSurface">@color/on_surface_light</item>
+        <item name="android:statusBarColor">@color/primary_light</item>
+        <item name="materialTimePickerTheme">@style/ThemeOverlay.MaterialComponents.TimePicker</item>
     </style>
-
-<!--    &lt;!&ndash; Typography &ndash;&gt;-->
-<!--    <style name="TextAppearance.MediMate.Body" parent="TextAppearance.Material3.Body1" />-->
-<!--    <style name="TextAppearance.MediMate.Headline" parent="TextAppearance.Material3.Headline1" />-->
-<!--    <style name="TextAppearance.MediMate.Title" parent="TextAppearance.Material3.Title1" />-->
-
-    <!-- Apply Default Theme -->
-<!--    <style name="Theme.MediMate" parent="Theme.MediMate.Light" />-->
 </resources>
