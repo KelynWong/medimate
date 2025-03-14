@@ -2,6 +2,7 @@ package com.example.medimate.ui.auth
 
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
@@ -16,8 +17,10 @@ import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.material.icons.filled.VisibilityOff
 import androidx.compose.material3.Button
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
@@ -31,14 +34,13 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.example.medimate.R
 
 @Composable
@@ -58,14 +60,13 @@ fun LoginScreen(
     ) {
         // Top Bar
         IconButton(onClick = onBackClick) {
-            Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
+            Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(id = R.string.auth_back))
         }
 
         Text(
-            text = "Login",
-            fontSize = 24.sp,
-            fontWeight = FontWeight.Bold,
-            modifier = Modifier.padding(vertical = 32.dp),
+            text = stringResource(id = R.string.auth_login),
+            style = MaterialTheme.typography.headlineMedium,
+            modifier = Modifier.padding(vertical = 16.dp),
         )
 
         // Email Field
@@ -75,7 +76,7 @@ fun LoginScreen(
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(bottom = 16.dp),
-            placeholder = { Text("Enter your email") },
+            placeholder = { Text(stringResource(id = R.string.auth_email_placeholder)) },
             leadingIcon = { Icon(Icons.Default.Email, contentDescription = null) },
             singleLine = true,
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email)
@@ -86,13 +87,13 @@ fun LoginScreen(
             value = password,
             onValueChange = { password = it },
             modifier = Modifier.fillMaxWidth(),
-            placeholder = { Text("Enter your password") },
+            placeholder = { Text(stringResource(id = R.string.auth_password_placeholder)) },
             leadingIcon = { Icon(Icons.Default.Lock, contentDescription = null) },
             trailingIcon = {
                 IconButton(onClick = { passwordVisible = !passwordVisible }) {
                     Icon(
                         if (passwordVisible) Icons.Default.VisibilityOff else Icons.Default.Visibility,
-                        contentDescription = if (passwordVisible) "Hide password" else "Show password"
+                        contentDescription = if (passwordVisible) stringResource(id = R.string.auth_hide_password) else stringResource(id = R.string.auth_show_password)
                     )
                 }
             },
@@ -104,7 +105,7 @@ fun LoginScreen(
             onClick = { /* Handle forgot password */ },
             modifier = Modifier.align(Alignment.End)
         ) {
-            Text("Forgot Password?")
+            Text(stringResource(id = R.string.auth_forgot_password))
         }
 
         Button(
@@ -113,7 +114,7 @@ fun LoginScreen(
                 .fillMaxWidth()
                 .height(56.dp)
         ) {
-            Text("Login", fontSize = 18.sp)
+            Text(stringResource(id = R.string.auth_login), style = MaterialTheme.typography.bodyLarge)
         }
 
         Row(
@@ -123,19 +124,31 @@ fun LoginScreen(
             horizontalArrangement = Arrangement.Center,
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Text("Don't have an account? ")
+            Text(stringResource(id = R.string.auth_no_account))
             TextButton(onClick = onSignUpClick) {
-                Text("Sign Up")
+                Text(stringResource(id = R.string.auth_sign_up))
             }
         }
 
-        Text(
-            text = "OR",
+        Row(
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(vertical = 16.dp),
-            textAlign = TextAlign.Center
-        )
+            horizontalArrangement = Arrangement.Center,
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Box(modifier = Modifier.weight(1f)) {
+                HorizontalDivider()
+            }
+            Text(
+                text = stringResource(id = R.string.auth_or),
+                modifier = Modifier.padding(horizontal = 8.dp),
+                textAlign = TextAlign.Center
+            )
+            Box(modifier = Modifier.weight(1f)) {
+                HorizontalDivider()
+            }
+        }
 
         // Social Sign-in Buttons
         OutlinedButton(
@@ -150,7 +163,7 @@ fun LoginScreen(
                 horizontalArrangement = Arrangement.Start
             ) {
                 Icon(painterResource(R.drawable.google), contentDescription = null, tint = Color.Unspecified)
-                Text("Sign in with Google",
+                Text(stringResource(id = R.string.auth_google_sign_in),
                     modifier = Modifier.weight(1f),
                     textAlign = TextAlign.Center)
             }
@@ -169,7 +182,7 @@ fun LoginScreen(
             ) {
                 val tintColor = if (isSystemInDarkTheme()) Color.White else Color.Unspecified
                 Icon(painterResource(R.drawable.apple), contentDescription = null, tint = tintColor)
-                Text("Sign in with Apple",
+                Text(stringResource(id = R.string.auth_apple_sign_in),
                     modifier = Modifier.weight(1f),
                     textAlign = TextAlign.Center)
             }
@@ -187,7 +200,7 @@ fun LoginScreen(
                 horizontalArrangement = Arrangement.Start
             ) {
                 Icon(painterResource(R.drawable.facebook), contentDescription = null, tint = Color.Unspecified)
-                Text("Sign in with Facebook",
+                Text(stringResource(id = R.string.auth_facebook_sign_in),
                     modifier = Modifier.weight(1f),
                     textAlign = TextAlign.Center)
             }

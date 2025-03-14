@@ -30,16 +30,16 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
-import com.example.medimate.ui.common.TermsDialog
+import com.example.medimate.R
 import com.example.medimate.ui.common.PrivacyDialog
+import com.example.medimate.ui.common.TermsDialog
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -65,10 +65,9 @@ fun SignUpScreen(
         }
 
         Text(
-            text = "Sign Up",
-            fontSize = 24.sp,
-            fontWeight = FontWeight.Bold,
-            modifier = Modifier.padding(vertical = 32.dp)
+            text = stringResource(id = R.string.auth_sign_up),
+            style = MaterialTheme.typography.headlineMedium,
+            modifier = Modifier.padding(vertical = 16.dp)
         )
 
         OutlinedTextField(
@@ -77,7 +76,7 @@ fun SignUpScreen(
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(bottom = 16.dp),
-            placeholder = { Text("Enter your name") },
+            placeholder = { Text(stringResource(id = R.string.auth_name_placeholder)) },
             leadingIcon = { Icon(Icons.Default.Person, contentDescription = null) },
             singleLine = true
         )
@@ -88,7 +87,7 @@ fun SignUpScreen(
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(bottom = 16.dp),
-            placeholder = { Text("Enter your email") },
+            placeholder = { Text(stringResource(id = R.string.auth_email_placeholder)) },
             leadingIcon = { Icon(Icons.Default.Email, contentDescription = null) },
             singleLine = true,
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email)
@@ -100,13 +99,13 @@ fun SignUpScreen(
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(bottom = 16.dp),
-            placeholder = { Text("Enter your password") },
+            placeholder = { Text(stringResource(id = R.string.auth_password_placeholder)) },
             leadingIcon = { Icon(Icons.Default.Lock, contentDescription = null) },
             trailingIcon = {
                 IconButton(onClick = { passwordVisible = !passwordVisible }) {
                     Icon(
                         if (passwordVisible) Icons.Default.VisibilityOff else Icons.Default.Visibility,
-                        contentDescription = if (passwordVisible) "Hide password" else "Show password"
+                        contentDescription = if (passwordVisible) stringResource(id = R.string.auth_hide_password) else stringResource(id = R.string.auth_show_password)
                     )
                 }
             },
@@ -124,21 +123,23 @@ fun SignUpScreen(
             FlowRow(
                 modifier = Modifier,
             ) {
-                Text("I agree to the ", modifier = Modifier.padding(start = 8.dp))
+                Text(stringResource(id = R.string.auth_terms_agreement), modifier = Modifier.padding(start = 8.dp))
                 Text(
-                    text = "Terms of Service",
+                    text = stringResource(id = R.string.auth_terms_of_service),
                     color = MaterialTheme.colorScheme.tertiary,
                     textDecoration = TextDecoration.Underline,
-                    modifier = Modifier.clickable {
+                    modifier = Modifier.padding(horizontal = 8.dp)
+                        .clickable {
                         setShowTermsDialog(true)
                     }
                 )
-                Text(" and ")
+                Text(stringResource(id = R.string.auth_and))
                 Text(
-                    text = "Privacy Policy",
+                    text = stringResource(id = R.string.auth_privacy_policy),
                     color = MaterialTheme.colorScheme.tertiary,
                     textDecoration = TextDecoration.Underline,
-                    modifier = Modifier.clickable {
+                    modifier = Modifier.padding(horizontal = 8.dp)
+                        .clickable {
                         setShowPrivacyDialog(true)
                     }
                 )
@@ -160,7 +161,7 @@ fun SignUpScreen(
                 .height(56.dp),
             enabled = termsAccepted
         ) {
-            Text("Sign Up", fontSize = 18.sp)
+            Text(stringResource(id = R.string.auth_sign_up), style = MaterialTheme.typography.bodyLarge)
         }
     }
 }

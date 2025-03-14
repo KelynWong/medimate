@@ -1,15 +1,24 @@
 package com.example.medimate.ui.auth
 
-import androidx.compose.foundation.layout.*
-import androidx.compose.material3.*
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
+import com.example.medimate.R
 
 @Composable
 fun WelcomeScreen(
@@ -24,24 +33,27 @@ fun WelcomeScreen(
         verticalArrangement = Arrangement.Center
     ) {
         Text(
-            text = "MediMate",
-            fontSize = 36.sp,
-            fontWeight = FontWeight.Bold,
-            modifier = Modifier.padding(bottom = 32.dp)
+            text = stringResource(id = R.string.app_name),
+            style = MaterialTheme.typography.headlineLarge,
+            modifier = Modifier.padding(bottom = 16.dp)
         )
 
         Text(
-            text = "Your medical mate is a few\nclicks away!",
-            fontSize = 20.sp,
+            text = stringResource(id = R.string.auth_intro_text),
+            style = MaterialTheme.typography.titleLarge,
             textAlign = TextAlign.Center,
-            modifier = Modifier.padding(bottom = 8.dp)
+            modifier = Modifier.fillMaxWidth(0.8f)
+                .align(Alignment.CenterHorizontally)
+                .padding(bottom = 8.dp)
         )
 
         Text(
-            text = "Login or sign up for an account to get\nstarted and stay healthy!",
-            fontSize = 16.sp,
+            text = stringResource(id = R.string.auth_intro_instructions),
+            style = MaterialTheme.typography.titleMedium,
             textAlign = TextAlign.Center,
-            modifier = Modifier.padding(bottom = 48.dp)
+            modifier = Modifier.fillMaxWidth(0.8f)
+                .align(Alignment.CenterHorizontally)
+                .padding(bottom = 40.dp)
         )
 
         Button(
@@ -53,7 +65,7 @@ fun WelcomeScreen(
                 containerColor = MaterialTheme.colorScheme.primary
             )
         ) {
-            Text("Login", fontSize = 18.sp)
+            Text(stringResource(id = R.string.auth_login), style = MaterialTheme.typography.bodyLarge)
         }
 
         OutlinedButton(
@@ -63,7 +75,7 @@ fun WelcomeScreen(
                 .height(56.dp)
                 .padding(top = 16.dp),
         ) {
-            Text("Sign Up", fontSize = 18.sp)
+            Text(stringResource(id = R.string.auth_sign_up), style = MaterialTheme.typography.bodyLarge)
         }
     }
 }
