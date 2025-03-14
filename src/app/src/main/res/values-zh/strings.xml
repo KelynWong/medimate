@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">MediMate</string>
+    <string name="title_chat">聊天机器人</string>
+    <string name="title_notifications">通知</string>
+    <string name="title_home">首页</string>
+    <string name="title_achievements">成就</string>
+    <string name="title_social">社交</string>
+
+    <string name="home_greeting">你好，</string>
+    <string name="home_user_name">Kelyn Wong！</string>
+    <string name="home_settings">设置</string>
+    <string name="home_this_week">本周</string>
+    <string name="home_this_month">本月</string>
+    <string name="home_this_year">本年</string>
+    <string name="home_cannot_open_camera">无法打开相机</string>
+    <string name="home_add_via_camera">通过📷添加</string>
+    <string name="home_add">添加</string>
+    <string name="home_create_new_task">创建新任务</string>
+    <string name="home_create_new_tasks">创建新任务</string>
+    <string name="home_edit_task">编辑任务</string>
+    <string name="home_close">关闭</string>
+    <string name="home_task_name">任务名称</string>
+    <string name="home_repeat_task">重复任务</string>
+    <string name="home_start_date">开始日期</string>
+    <string name="home_select_start_date">选择开始日期</string>
+    <string name="home_end_date">结束日期</string>
+    <string name="home_select_end_date">选择结束日期</string>
+    <string name="home_date">日期</string>
+    <string name="home_select_date">选择日期</string>
+    <string name="home_time_of_day">一天中的时间</string>
+    <string name="home_create_new">创建新的</string>
+    <string name="home_update_task">更新任务</string>
+    <string name="home_ok">确定</string>
+    <string name="home_cancel">取消</string>
+    <string name="home_summary_description">摘要描述</string>
+    <string name="home_recommended_tasks">推荐任务</string>
+    <string name="home_add_task">添加任务</string>
+    <string name="home_save_all_tasks">保存所有任务</string>
+    <string name="home_delete_task">删除任务</string>
+    <string name="home_frequency">频率</string>
+    <string name="home_every">每</string>
+    <string name="home_days">天</string>
+    <string name="home_morning">早上</string>
+    <string name="home_afternoon">下午</string>
+    <string name="home_night">晚上</string>
+    <string name="home_no_task">无任务</string>
+    <string name="home_expand">展开</string>
+    <string name="home_delete">删除</string>
+    <string name="home_delete_task_description">你确定要删除此任务吗？此操作无法撤销。</string>
+    <string name="home_delete_all_repeating_tasks">删除所有重复任务</string>
+
+    <string name="home_back">返回</string>
+    <string name="home_profile">个人资料</string>
+    <string name="home_reminders">提醒</string>
+    <string name="home_language">语言</string>
+    <string name="home_information">信息</string>
+    <string name="home_about_app">关于应用</string>
+    <string name="home_terms_of_service">服务条款</string>
+    <string name="home_privacy_policy">隐私政策</string>
+    <string name="home_sign_out">退出登录</string>
+    <string name="home_delete_account">删除账户</string>
+    <string name="home_select_language">选择语言</string>
+    <string name="home_app_info_content">MediMate 是一款由人工智能驱动的移动应用，旨在帮助短期或长期服药的用户。它通过智能提醒帮助用户按时服药，通过游戏化奖励激励坚持服药，并通过健康管理功能简化用户的健康管理。AI 聊天机器人可提供即时医疗辅助，而社区功能则鼓励用户互相支持。\n\n版本：1.0.0\n开发者：Kelyn Wong, Gabriel Wong, Soh Yao Hui, Clara Tan</string>
+
+    <string name="home_edit_profile">编辑个人资料</string>
+    <string name="home_name">姓名</string>
+    <string name="home_email">电子邮件</string>
+    <string name="home_password">密码</string>
+    <string name="home_password_confirmation">确认密码</string>
+    <string name="home_demographics">人口统计信息</string>
+    <string name="home_birthday">生日</string>
+    <string name="home_weight">体重 (kg)</string>
+    <string name="home_height">身高 (cm)</string>
+    <string name="home_gender">性别</string>
+    <string name="home_female">女性</string>
+    <string name="home_male">男性</string>
+    <string name="home_update">更新</string>
+    <string name="home_toggle_password_visibility">切换密码可见性</string>
+    <string name="home_hide_password">***********</string>
+
+    <string name="auth_back">返回</string>
+    <string name="auth_login">登录</string>
+    <string name="auth_name_placeholder">请输入姓名</string>
+    <string name="auth_email_placeholder">请输入电子邮件</string>
+    <string name="auth_password_placeholder">请输入密码</string>
+    <string name="auth_forgot_password">忘记密码？</string>
+    <string name="auth_no_account">没有账户？</string>
+    <string name="auth_sign_up">注册</string>
+    <string name="auth_or">或者</string>
+    <string name="auth_google_sign_in">使用 Google 登录</string>
+    <string name="auth_apple_sign_in">使用 Apple 登录</string>
+    <string name="auth_facebook_sign_in">使用 Facebook 登录</string>
+    <string name="auth_show_password">显示密码</string>
+    <string name="auth_hide_password">隐藏密码</string>
+
+    <string name="auth_intro_text">您的医疗伙伴只需几步之遥！</string>
+    <string name="auth_intro_instructions">登录或注册账户，即刻开始健康管理！</string>
+
+    <string name="auth_terms_agreement">我同意</string>
+    <string name="auth_terms_of_service">服务条款</string>
+    <string name="auth_privacy_policy">隐私政策</string>
+    <string name="auth_and">和</string>
+</resources>
+

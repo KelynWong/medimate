@@ -11,6 +11,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.ComposeView
 import androidx.compose.ui.unit.dp
 import androidx.fragment.app.Fragment
+import androidx.lifecycle.ViewModelProvider
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
@@ -27,7 +28,8 @@ class HomeFragment : Fragment() {
         savedInstanceState: Bundle?
     ): View {
         val homeDataRepository = HomeDataRepository()
-        homeViewModel = HomeViewModel(homeDataRepository)
+        val factory = HomeViewModelFactory(homeDataRepository, requireContext())
+        homeViewModel = ViewModelProvider(this, factory).get(HomeViewModel::class.java)
 
         val composeView = ComposeView(requireContext()).apply {
             setContent {

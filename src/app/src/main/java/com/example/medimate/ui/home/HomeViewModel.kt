@@ -1,7 +1,7 @@
 package com.example.medimate.ui.home
 
-import android.app.Activity
 import android.content.Context
+import android.content.SharedPreferences
 import androidx.compose.runtime.State
 import androidx.compose.runtime.mutableStateOf
 import androidx.lifecycle.LiveData
@@ -19,9 +19,8 @@ import com.example.medimate.model.UserProfile
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import java.time.LocalDate
-import java.util.Locale
 
-class HomeViewModel(private val repository: HomeDataRepository) : ViewModel() {
+class HomeViewModel(private val repository: HomeDataRepository, context: Context) : ViewModel() {
 
     private val _selectedDate = mutableStateOf(LocalDate.now())
     val selectedDate: State<LocalDate> = _selectedDate
@@ -41,9 +40,6 @@ class HomeViewModel(private val repository: HomeDataRepository) : ViewModel() {
     private val _streakData = MutableLiveData<Map<LocalDate, Int>>()
     val streakData: LiveData<Map<LocalDate, Int>> = _streakData
 
-    private val _selectedLanguage = MutableStateFlow("English")
-    val selectedLanguage: StateFlow<String> = _selectedLanguage
-
     private val _userProfile = MutableStateFlow(repository.getUserProfile())
     val userProfile: StateFlow<UserProfile> = _userProfile
 
@@ -55,6 +51,25 @@ class HomeViewModel(private val repository: HomeDataRepository) : ViewModel() {
 
     private val _nightReminders = MutableLiveData<Reminder>()
     val nightReminders: LiveData<Reminder> get() = _nightReminders
+
+    private val sharedPreferences: SharedPreferences =
+        context.getSharedPreferences("settings", Context.MODE_PRIVATE)
+
+    private val _selectedLanguage = MutableStateFlow(getStoredLanguage())
+    val selectedLanguage: StateFlow<String> = _selectedLanguage
+
+    fun setLanguage(language: String) {
+        _selectedLanguage.value = language
+        sharedPreferences.edit().putString("selected_language", language).apply()
+    }
+
+    private fun getStoredLanguage(): String {
+        return sharedPreferences.getString("selected_language", "English") ?: "English"
+    }
+
+    fun getSelectedLanguage(): String {
+        return _selectedLanguage.value
+    }
 
     fun updateUserProfile(profile: UserProfile) {
         repository.updateUserProfile(profile)
@@ -106,26 +121,6 @@ class HomeViewModel(private val repository: HomeDataRepository) : ViewModel() {
     fun updateNightTime(time: String) {
         val currentReminders = _nightReminders.value ?: return
         _nightReminders.value = currentReminders.copy(time = time)
-    }
-
-    fun setLanguage(language: String, context: Context) {
-        _selectedLanguage.value = language
-        val locale = when (language) {
-            "Chinese" -> Locale.SIMPLIFIED_CHINESE
-            "Spanish" -> Locale("es")
-            else -> Locale.ENGLISH
-        }
-        Locale.setDefault(locale)
-        val config = context.resources.configuration
-        config.setLocale(locale)
-        context.createConfigurationContext(config)
-        restartActivity(context)
-    }
-
-    private fun restartActivity(context: Context) {
-        val intent = (context as Activity).intent
-        context.finish()
-        context.startActivity(intent)
     }
 
     fun updateTaskCompletion(taskId: String, isCompleted: Boolean) {

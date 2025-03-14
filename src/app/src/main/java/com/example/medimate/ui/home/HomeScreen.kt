@@ -761,7 +761,7 @@ fun TaskDialog(
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Text("Repeat Task")
+                    Text(stringResource(id = R.string.home_repeat_task))
                     Switch(
                         checked = isRepeatEnabled.value,
                         onCheckedChange = { isRepeatEnabled.value = it }

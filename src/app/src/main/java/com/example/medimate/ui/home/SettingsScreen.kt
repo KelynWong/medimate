@@ -43,6 +43,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
+import com.example.medimate.BaseActivity
 import com.example.medimate.R
 import com.example.medimate.ui.common.InfoDialog
 import com.example.medimate.ui.common.PrivacyDialog
@@ -85,12 +86,16 @@ fun SettingsScreen(navController: NavController, homeViewModel: HomeViewModel) {
                 .background(MaterialTheme.colorScheme.surfaceVariant, shape = RoundedCornerShape(8.dp))
         ) {
             Column {
+                val profileTitle = stringResource(id = R.string.home_profile)
+                val remindersTitle = stringResource(id = R.string.home_reminders)
+                val languageTitle = stringResource(id = R.string.home_language)
+
                 settingsItems.forEach { (title, icon) ->
                     SettingsItem(title, icon) {
                         when (title) {
-                            "Profile" -> navController.navigate("profile")
-                            "Reminders" -> navController.navigate("reminders")
-                            "Language" -> showLanguageDialog = true
+                            profileTitle -> navController.navigate("profile")
+                            remindersTitle -> navController.navigate("reminders")
+                            languageTitle -> showLanguageDialog = true
                         }
                     }
                 }
@@ -99,7 +104,7 @@ fun SettingsScreen(navController: NavController, homeViewModel: HomeViewModel) {
 
         Spacer(modifier = Modifier.height(8.dp))
 
-        Text(text = "Information",
+        Text(text = stringResource(id = R.string.home_information),
             style = MaterialTheme.typography.titleMedium,
             color = MaterialTheme.colorScheme.outline,
             modifier = Modifier.padding(vertical = 8.dp)
@@ -116,12 +121,16 @@ fun SettingsScreen(navController: NavController, homeViewModel: HomeViewModel) {
                 .background(MaterialTheme.colorScheme.surfaceVariant, shape = RoundedCornerShape(8.dp))
         ) {
             Column {
+                val aboutAppTitle = stringResource(id = R.string.home_about_app)
+                val termsAndServiceTitle = stringResource(id = R.string.home_terms_of_service)
+                val privacyPolicyTitle = stringResource(id = R.string.home_privacy_policy)
+
                 infoItems.forEach { (title, icon) ->
                     SettingsItem(title, icon) {
                         when (title) {
-                            "About App" -> showAppInfoDialog = true
-                            "Terms of Service" -> showTermsDialog = true
-                            "Privacy Policy" -> showPrivacyDialog = true
+                            aboutAppTitle -> showAppInfoDialog = true
+                            termsAndServiceTitle -> showTermsDialog = true
+                            privacyPolicyTitle -> showPrivacyDialog = true
                         }
                     }
                 }
@@ -153,9 +162,11 @@ fun SettingsScreen(navController: NavController, homeViewModel: HomeViewModel) {
 
     if (showLanguageDialog) {
         LanguageSelectionDialog(
+            currentLanguage = selectedLanguage,
             onDismissRequest = { showLanguageDialog = false },
-            onLanguageSelected = { selectedLanguage ->
-                homeViewModel.setLanguage(selectedLanguage, context)
+            onLanguageSelected = { newLanguage ->
+                homeViewModel.setLanguage(newLanguage)
+                (context as? BaseActivity)?.recreateActivity()
             }
         )
     }
@@ -202,11 +213,12 @@ fun AppInfoDialog(onDismissRequest: () -> Unit) {
 
 @Composable
 fun LanguageSelectionDialog(
+    currentLanguage: String,
     onDismissRequest: () -> Unit,
     onLanguageSelected: (String) -> Unit
 ) {
     val languages = listOf("English", "Chinese", "Spanish")
-    val selectedLanguage = remember { mutableStateOf(languages[0]) }
+    val selectedLanguage = remember { mutableStateOf(currentLanguage) }
 
     AlertDialog(
         onDismissRequest = onDismissRequest,

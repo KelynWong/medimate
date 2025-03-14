@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">MediMate</string>
+    <string name="title_chat">ChatBot</string>
+    <string name="title_notifications">Notificaciones</string>
+    <string name="title_home">Inicio</string>
+    <string name="title_achievements">Logros</string>
+    <string name="title_social">Social</string>
+
+    <string name="home_greeting">Hola,</string>
+    <string name="home_user_name">Kelyn Wong!</string>
+    <string name="home_settings">Configuración</string>
+    <string name="home_this_week">Esta semana</string>
+    <string name="home_this_month">Este mes</string>
+    <string name="home_this_year">Este año</string>
+    <string name="home_cannot_open_camera">No se puede abrir la cámara</string>
+    <string name="home_add_via_camera">Añadir vía 📷</string>
+    <string name="home_add">Añadir</string>
+    <string name="home_create_new_task">Crear nueva tarea</string>
+    <string name="home_create_new_tasks">Crear nueva(s) tarea(s)</string>
+    <string name="home_edit_task">Editar tarea</string>
+    <string name="home_close">Cerrar</string>
+    <string name="home_task_name">Nombre de la tarea</string>
+    <string name="home_repeat_task">Repetir tarea</string>
+    <string name="home_start_date">Fecha de inicio</string>
+    <string name="home_select_start_date">Seleccionar fecha de inicio</string>
+    <string name="home_end_date">Fecha de finalización</string>
+    <string name="home_select_end_date">Seleccionar fecha de finalización</string>
+    <string name="home_date">Fecha</string>
+    <string name="home_select_date">Seleccionar fecha</string>
+    <string name="home_time_of_day">Hora del día</string>
+    <string name="home_create_new">Crear nuevo</string>
+    <string name="home_update_task">Actualizar tarea</string>
+    <string name="home_ok">Aceptar</string>
+    <string name="home_cancel">Cancelar</string>
+    <string name="home_summary_description">Descripción resumida</string>
+    <string name="home_recommended_tasks">Tareas recomendadas</string>
+    <string name="home_add_task">Añadir tarea</string>
+    <string name="home_save_all_tasks">Guardar todas las tareas</string>
+    <string name="home_delete_task">Eliminar tarea</string>
+    <string name="home_frequency">Frecuencia</string>
+    <string name="home_every">Cada</string>
+    <string name="home_days">Días</string>
+    <string name="home_morning">Mañana</string>
+    <string name="home_afternoon">Tarde</string>
+    <string name="home_night">Noche</string>
+    <string name="home_no_task">Sin tareas</string>
+    <string name="home_expand">Expandir</string>
+    <string name="home_delete">Eliminar</string>
+    <string name="home_delete_task_description">¿Está seguro de que desea eliminar esta tarea? Esta acción no se puede deshacer.</string>
+    <string name="home_delete_all_repeating_tasks">Eliminar todas las tareas repetidas</string>
+
+    <string name="home_back">Atrás</string>
+    <string name="home_profile">Perfil</string>
+    <string name="home_reminders">Recordatorios</string>
+    <string name="home_language">Idioma</string>
+    <string name="home_information">Información</string>
+    <string name="home_about_app">Acerca de la aplicación</string>
+    <string name="home_terms_of_service">Términos de servicio</string>
+    <string name="home_privacy_policy">Política de privacidad</string>
+    <string name="home_sign_out">Cerrar sesión</string>
+    <string name="home_delete_account">Eliminar cuenta</string>
+    <string name="home_select_language">Seleccionar idioma</string>
+    <string name="home_app_info_content">MediMate es una aplicación móvil con inteligencia artificial diseñada para ayudar a personas que toman medicación a corto o largo plazo. Ayuda a los usuarios a mantenerse en el camino con recordatorios inteligentes, motiva la adherencia a través de recompensas gamificadas y simplifica la gestión de la salud con seguimiento. El chatbot con IA proporciona asistencia médica instantánea, mientras que la función de comunidad fomenta la responsabilidad y el apoyo.\n\nVersión: 1.0.0\nDesarrollado por: Kelyn Wong, Gabriel Wong, Soh Yao Hui, Clara Tan</string>
+
+    <string name="home_edit_profile">Editar perfil</string>
+    <string name="home_name">Nombre</string>
+    <string name="home_email">Correo electrónico</string>
+    <string name="home_password">Contraseña</string>
+    <string name="home_password_confirmation">Confirmación de contraseña</string>
+    <string name="home_demographics">Datos demográficos</string>
+    <string name="home_birthday">Fecha de nacimiento</string>
+    <string name="home_weight">Peso (kg)</string>
+    <string name="home_height">Altura (cm)</string>
+    <string name="home_gender">Género</string>
+    <string name="home_female">Femenino</string>
+    <string name="home_male">Masculino</string>
+    <string name="home_update">Actualizar</string>
+    <string name="home_toggle_password_visibility">Alternar visibilidad de la contraseña</string>
+    <string name="home_hide_password">***********</string>
+
+    <string name="auth_back">Atrás</string>
+    <string name="auth_login">Iniciar sesión</string>
+    <string name="auth_name_placeholder">Introduce tu nombre</string>
+    <string name="auth_email_placeholder">Introduce tu correo electrónico</string>
+    <string name="auth_password_placeholder">Introduce tu contraseña</string>
+    <string name="auth_forgot_password">¿Olvidaste tu contraseña?</string>
+    <string name="auth_no_account">¿No tienes una cuenta?</string>
+    <string name="auth_sign_up">Regístrate</string>
+    <string name="auth_or">O</string>
+    <string name="auth_google_sign_in">Iniciar sesión con Google</string>
+    <string name="auth_apple_sign_in">Iniciar sesión con Apple</string>
+    <string name="auth_facebook_sign_in">Iniciar sesión con Facebook</string>
+    <string name="auth_show_password">Mostrar contraseña</string>
+    <string name="auth_hide_password">Ocultar contraseña</string>
+
+    <string name="auth_intro_text">¡Tu compañero médico está a unos clics de distancia!</string>
+    <string name="auth_intro_instructions">Inicia sesión o regístrate para comenzar y mantenerte saludable.</string>
+
+    <string name="auth_terms_agreement">Estoy de acuerdo con los</string>
+    <string name="auth_terms_of_service">Términos de servicio</string>
+    <string name="auth_privacy_policy">Política de privacidad</string>
+    <string name="auth_and">y</string>
+</resources>
