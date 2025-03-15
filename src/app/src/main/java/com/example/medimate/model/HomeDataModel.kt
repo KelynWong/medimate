@@ -1,5 +1,8 @@
 package com.example.medimate.model
 
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.res.stringResource
+import com.example.medimate.R
 import java.time.LocalDate
 
 data class MedicationTask(
@@ -35,7 +38,16 @@ data class Reminder(
 enum class TimeOfDay {
     Morning,
     Afternoon,
-    Night
+    Night;
+
+    companion object {
+        @Composable
+        fun getDisplayName(timeOfDay: TimeOfDay): String = when (timeOfDay) {
+            Morning -> stringResource(id = R.string.home_morning)
+            Afternoon -> stringResource(id = R.string.home_afternoon)
+            Night -> stringResource(id = R.string.home_night)
+        }
+    }
 }
 
 data class CustomFrequency(
@@ -48,10 +60,11 @@ enum class Frequency {
     Custom;
 
     companion object {
+        @Composable
         fun getDisplayName(frequency: Frequency): String = when (frequency) {
-            Daily -> "Every day"
-            Weekly -> "Every week"
-            Custom -> "Custom interval"
+            Daily -> stringResource(id = R.string.home_frequency_daily)
+            Weekly -> stringResource(id = R.string.home_frequency_weekly)
+            Custom -> stringResource(id = R.string.home_frequency_custom)
         }
     }
 }
@@ -63,5 +76,18 @@ enum class CalendarView {
 }
 
 enum class DayOfWeek {
-    Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday
+    Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday;
+
+    companion object {
+        @Composable
+        fun getDisplayName(dayOfWeek: DayOfWeek): String = when (dayOfWeek) {
+            Monday -> stringResource(id = R.string.home_day_of_week_monday)
+            Tuesday -> stringResource(id = R.string.home_day_of_week_tuesday)
+            Wednesday -> stringResource(id = R.string.home_day_of_week_wednesday)
+            Thursday -> stringResource(id = R.string.home_day_of_week_thursday)
+            Friday -> stringResource(id = R.string.home_day_of_week_friday)
+            Saturday -> stringResource(id = R.string.home_day_of_week_saturday)
+            Sunday -> stringResource(id = R.string.home_day_of_week_sunday)
+        }
+    }
 }

@@ -79,6 +79,17 @@
     <string name="home_toggle_password_visibility">Alternar visibilidad de la contraseña</string>
     <string name="home_hide_password">***********</string>
 
+    <string name="home_frequency_daily">Diario</string>
+    <string name="home_frequency_weekly">Semanal</string>
+    <string name="home_frequency_custom">Personalizado</string>
+    <string name="home_day_of_week_monday">Lunes</string>
+    <string name="home_day_of_week_tuesday">Martes</string>
+    <string name="home_day_of_week_wednesday">Miércoles</string>
+    <string name="home_day_of_week_thursday">Jueves</string>
+    <string name="home_day_of_week_friday">Viernes</string>
+    <string name="home_day_of_week_saturday">Sábado</string>
+    <string name="home_day_of_week_sunday">Domingo</string>
+
     <string name="auth_back">Atrás</string>
     <string name="auth_login">Iniciar sesión</string>
     <string name="auth_name_placeholder">Introduce tu nombre</string>
@@ -101,4 +112,30 @@
     <string name="auth_terms_of_service">Términos de servicio</string>
     <string name="auth_privacy_policy">Política de privacidad</string>
     <string name="auth_and">y</string>
+
+    <string name="terms_content">
+        1. Aceptación de los Términos
+        Al acceder o utilizar nuestro servicio, acepta estar sujeto a estos Términos.\n\n
+        2. Uso del Servicio
+        Usted acepta utilizar el servicio solo para fines legales y de acuerdo con estos Términos.\n\n
+        3. Cuentas de Usuario
+        Usted es responsable de mantener la confidencialidad de la información de su cuenta.\n\n
+        4. Propiedad Intelectual
+        Todo el contenido y los materiales disponibles a través de nuestro servicio están protegidos por derechos de propiedad intelectual.\n\n
+        5. Limitación de Responsabilidad
+        No seremos responsables de ningún daño indirecto, incidental, especial o consecuente.
+    </string>
+
+    <string name="privacy_content">
+        1. Recopilación de Información
+        Recopilamos información personal que usted nos proporciona, como su nombre, dirección de correo electrónico y datos de uso.\n\n
+        2. Uso de la Información
+        Utilizamos la información recopilada para proporcionar y mejorar nuestros servicios, comunicarnos con usted y garantizar la seguridad.\n\n
+        3. Compartición de Información
+        No vendemos ni alquilamos su información personal a terceros sin su consentimiento.\n\n
+        4. Seguridad de Datos
+        Implementamos medidas de seguridad apropiadas para proteger su información personal.\n\n
+        5. Sus Derechos
+        Usted tiene derecho a acceder, corregir o eliminar su información personal.
+    </string>
 </resources>

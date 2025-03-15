@@ -1,4 +1,5 @@
 <resources>
+    <!-- general & navbar -->
     <string name="app_name">MediMate</string>
     <string name="title_chat">ChatBot</string>
     <string name="title_notifications">Notifications</string>
@@ -6,6 +7,7 @@
     <string name="title_achievements">Achievements</string>
     <string name="title_social">Socials</string>
 
+    <!-- home task screen -->
     <string name="home_greeting">Hello,</string>
     <string name="home_user_name">Kelyn Wong!</string>
     <string name="home_settings">Settings</string>
@@ -49,6 +51,7 @@
     <string name="home_delete_task_description">Are you sure you want to delete this task? This action cannot be undone.</string>
     <string name="home_delete_all_repeating_tasks">Delete all repeating tasks</string>
 
+    <!-- home reminders screen -->
     <string name="home_back">Back</string>
     <string name="home_profile">Profile</string>
     <string name="home_reminders">Reminders</string>
@@ -62,6 +65,7 @@
     <string name="home_select_language">Select Language</string>
     <string name="home_app_info_content">MediMate is an AI powered mobile application designed to support individuals on short-term or long-term medication. It helps users stay on track with smart medication reminders, motivates adherence through gamified rewards, and simplifies health management with tracking. The AI-powered chatbot provides instant medical assistance, while the community feature fosters accountability and support.\n\nVersion: 1.0.0\nDeveloped by: Kelyn Wong, Gabriel Wong, Soh Yao Hui, Clara Tan</string>
 
+    <!-- home profile screen -->
     <string name="home_edit_profile">Edit Profile</string>
     <string name="home_name">Name</string>
     <string name="home_email">Email</string>
@@ -78,6 +82,19 @@
     <string name="home_toggle_password_visibility">Toggle Password Visibility</string>
     <string name="home_hide_password">***********</string>
 
+    <!-- enums -->
+    <string name="home_frequency_daily">Daily</string>
+    <string name="home_frequency_weekly">Weekly</string>
+    <string name="home_frequency_custom">Custom</string>
+    <string name="home_day_of_week_monday">Monday</string>
+    <string name="home_day_of_week_tuesday">Tuesday</string>
+    <string name="home_day_of_week_wednesday">Wednesday</string>
+    <string name="home_day_of_week_thursday">Thursday</string>
+    <string name="home_day_of_week_friday">Friday</string>
+    <string name="home_day_of_week_saturday">Saturday</string>
+    <string name="home_day_of_week_sunday">Sunday</string>
+
+    <!-- login screen -->
     <string name="auth_back">Back</string>
     <string name="auth_login">Login</string>
     <string name="auth_name_placeholder">Enter your name</string>
@@ -93,11 +110,40 @@
     <string name="auth_show_password">Show password</string>
     <string name="auth_hide_password">Hide password</string>
 
+    <!-- welcome screen -->
     <string name="auth_intro_text">Your medical mate is a few clicks away!</string>
     <string name="auth_intro_instructions">Login or sign up for an account to get started and stay healthy!</string>
 
+    <!-- sign in screen -->
     <string name="auth_terms_agreement">I agree to the</string>
     <string name="auth_terms_of_service">Terms of Service</string>
     <string name="auth_privacy_policy">Privacy Policy</string>
     <string name="auth_and">and</string>
+
+    <!-- common -->
+    <string name="terms_content">
+        1. Acceptance of Terms
+        By accessing or using our service, you agree to be bound by these Terms.\n\n
+        2. Use of Service
+        You agree to use the service only for lawful purposes and in accordance with these Terms.\n\n
+        3. User Accounts
+        You are responsible for maintaining the confidentiality of your account information.\n\n
+        4. Intellectual Property
+        All content and materials available through our service are protected by intellectual property rights.\n\n
+        5. Limitation of Liability
+        We shall not be liable for any indirect, incidental, special, or consequential damages.
+    </string>
+
+    <string name="privacy_content">
+        1. Information Collection
+        We collect personal information that you provide to us, such as name, email address, and usage data.\n\n
+        2. Use of Information
+        We use collected information to provide and improve our services, communicate with you, and ensure security.\n\n
+        3. Information Sharing
+        We do not sell or rent your personal information to third parties without your consent.\n\n
+        4. Data Security
+        We implement appropriate security measures to protect your personal information.\n\n
+        5. Your Rights
+        You have the right to access, correct, or delete your personal information.
+    </string>
 </resources>

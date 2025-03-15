@@ -852,7 +852,7 @@ fun TaskDialog(
                     onExpandedChange = { expandedTimeOfDay = !expandedTimeOfDay }
                 ) {
                     OutlinedTextField(
-                        value = selectedTimeOfDay.value.name,
+                        value = TimeOfDay.getDisplayName(selectedTimeOfDay.value),
                         onValueChange = {},
                         readOnly = true,
                         trailingIcon = {
@@ -870,7 +870,7 @@ fun TaskDialog(
                     ) {
                         TimeOfDay.entries.forEach { timeOfDay ->
                             DropdownMenuItem(
-                                text = { Text(timeOfDay.name) },
+                                text = { Text(TimeOfDay.getDisplayName(timeOfDay)) },
                                 onClick = {
                                     selectedTimeOfDay.value = timeOfDay
                                     expandedTimeOfDay = false
@@ -1313,7 +1313,7 @@ fun DialogTaskItem(
             onExpandedChange = { expandedTimeOfDay = !expandedTimeOfDay }
         ) {
             OutlinedTextField(
-                value = selectedTimeOfDay.value.name,
+                value = TimeOfDay.getDisplayName(selectedTimeOfDay.value),
                 onValueChange = {},
                 readOnly = true,
                 trailingIcon = {
@@ -1331,7 +1331,7 @@ fun DialogTaskItem(
             ) {
                 TimeOfDay.entries.forEach { timeOfDay ->
                     DropdownMenuItem(
-                        text = { Text(timeOfDay.name) },
+                        text = { Text(TimeOfDay.getDisplayName(timeOfDay)) },
                         onClick = {
                             selectedTimeOfDay.value = timeOfDay
                             onUpdate(task.copy(timeOfDay = timeOfDay))

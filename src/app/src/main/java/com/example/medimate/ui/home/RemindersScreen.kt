@@ -242,7 +242,7 @@ fun ReminderDayItem(
             verticalAlignment = Alignment.CenterVertically
         ) {
             Text(
-                text = day.name,
+                text = DayOfWeek.getDisplayName(day),
                 style = MaterialTheme.typography.bodyLarge,
                 modifier = Modifier.weight(1f)
             )
