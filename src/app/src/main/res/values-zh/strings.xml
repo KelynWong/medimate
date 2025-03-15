@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- general & navbar -->
     <string name="app_name">MediMate</string>
     <string name="title_chat">聊天机器人</string>
     <string name="title_notifications">通知</string>
@@ -7,6 +8,7 @@
     <string name="title_achievements">成就</string>
     <string name="title_social">社交</string>
 
+    <!-- home task screen -->
     <string name="home_greeting">你好，</string>
     <string name="home_user_name">Kelyn Wong！</string>
     <string name="home_settings">设置</string>
@@ -50,6 +52,7 @@
     <string name="home_delete_task_description">你确定要删除此任务吗？此操作无法撤销。</string>
     <string name="home_delete_all_repeating_tasks">删除所有重复任务</string>
 
+    <!-- home settings screen -->
     <string name="home_back">返回</string>
     <string name="home_profile">个人资料</string>
     <string name="home_reminders">提醒</string>
@@ -63,6 +66,15 @@
     <string name="home_select_language">选择语言</string>
     <string name="home_app_info_content">MediMate 是一款由人工智能驱动的移动应用，旨在帮助短期或长期服药的用户。它通过智能提醒帮助用户按时服药，通过游戏化奖励激励坚持服药，并通过健康管理功能简化用户的健康管理。AI 聊天机器人可提供即时医疗辅助，而社区功能则鼓励用户互相支持。\n\n版本：1.0.0\n开发者：Kelyn Wong, Gabriel Wong, Soh Yao Hui, Clara Tan</string>
 
+    <!-- home reminders screen -->
+    <string name="home_edit_time">编辑时间</string>
+    <string name="home_invalid_time">无效时间</string>
+    <string name="home_select_morning_time">选择早晨时间</string>
+    <string name="home_select_afternoon_time">选择下午时间</string>
+    <string name="home_select_night_time">选择晚上时间</string>
+    <string name="home_time_range_error">请选择 %1$s 到 %2$s 之间的时间。</string>
+
+    <!-- home profile screen -->
     <string name="home_edit_profile">编辑个人资料</string>
     <string name="home_name">姓名</string>
     <string name="home_email">电子邮件</string>
@@ -79,6 +91,7 @@
     <string name="home_toggle_password_visibility">切换密码可见性</string>
     <string name="home_hide_password">***********</string>
 
+    <!-- enums -->
     <string name="home_frequency_daily">每日</string>
     <string name="home_frequency_weekly">每周</string>
     <string name="home_frequency_custom">自定义</string>
@@ -90,6 +103,7 @@
     <string name="home_day_of_week_saturday">星期六</string>
     <string name="home_day_of_week_sunday">星期日</string>
 
+    <!-- login screen -->
     <string name="auth_back">返回</string>
     <string name="auth_login">登录</string>
     <string name="auth_name_placeholder">请输入姓名</string>
@@ -105,14 +119,17 @@
     <string name="auth_show_password">显示密码</string>
     <string name="auth_hide_password">隐藏密码</string>
 
+    <!-- welcome screen -->
     <string name="auth_intro_text">您的医疗伙伴只需几步之遥！</string>
     <string name="auth_intro_instructions">登录或注册账户，即刻开始健康管理！</string>
 
+    <!-- sign in screen -->
     <string name="auth_terms_agreement">我同意</string>
     <string name="auth_terms_of_service">服务条款</string>
     <string name="auth_privacy_policy">隐私政策</string>
     <string name="auth_and">和</string>
 
+    <!-- common -->
     <string name="terms_content">
         1. 接受条款
         访问或使用我们的服务即表示您同意受这些条款的约束。\n\n

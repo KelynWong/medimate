@@ -80,7 +80,7 @@ fun ProfileScreen(onBackClick: () -> Unit, homeViewModel: HomeViewModel) {
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .padding(16.dp)
+            .padding(start = 16.dp, end = 16.dp, top = 8.dp)
     ) {
         // Top Bar
         IconButton(onClick = onBackClick) {

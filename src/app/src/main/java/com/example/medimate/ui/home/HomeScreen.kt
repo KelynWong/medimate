@@ -115,7 +115,7 @@ fun HomeScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .padding(16.dp)
+            .padding(start = 16.dp, end = 16.dp, top = 8.dp)
     ) {
         Header(onSettingsClick)
         Spacer(modifier = Modifier.height(8.dp))
@@ -123,7 +123,7 @@ fun HomeScreen(
             selectedView = homeViewModel.selectedView.value,
             onViewSelected = homeViewModel::setCalendarView
         )
-        Spacer(modifier = Modifier.height(16.dp))
+        Spacer(modifier = Modifier.height(8.dp))
         when (homeViewModel.selectedView.value) {
             CalendarView.WEEK -> {
                 val selectedDate = homeViewModel.selectedDate.value
@@ -170,7 +170,7 @@ fun HomeScreen(
             )
         }
 
-        Spacer(modifier = Modifier.height(16.dp))
+        Spacer(modifier = Modifier.height(8.dp))
         DateHeader(homeViewModel.selectedDate.value, homeViewModel) // Pass the ViewModel here
         TasksList(
             morningTasks = homeViewModel.morningTasks.value,
@@ -205,7 +205,7 @@ fun Header(onSettingsClick: () -> Unit) {
         IconButton(onClick = onSettingsClick) {
             Icon(
                 imageVector = Icons.Default.Settings,
-                contentDescription = "Settings",
+                contentDescription = stringResource(id = R.string.home_settings),
                 modifier = Modifier.size(40.dp)
             )
         }
@@ -356,10 +356,7 @@ fun MonthView(
         // Calendar grid
         LazyVerticalGrid(
             columns = GridCells.Fixed(7),
-            modifier = Modifier
-                .fillMaxWidth()
-                .height((numberOfWeeks * 55).dp)
-                .padding(4.dp)
+            modifier = Modifier.fillMaxWidth()
         ) {
             // Calculate all days to display
             val allDays = mutableListOf<Pair<LocalDate, Boolean>>()
@@ -488,10 +485,7 @@ fun YearView(
             // Calendar grid with proper alignment
             LazyVerticalGrid(
                 columns = GridCells.Fixed(7),
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height((numberOfWeeks * 55).dp)
-                    .padding(4.dp)
+                modifier = Modifier.fillMaxWidth()
             ) {
                 // Calculate all days to display
                 val allDays = mutableListOf<Pair<LocalDate, Boolean>>()
@@ -635,6 +629,35 @@ fun DateHeader(selectedDate: LocalDate, homeViewModel: HomeViewModel) {
         }
     }
 
+    Row(modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.End,
+    ) {
+        Button(
+            onClick = {
+                val cameraIntent = Intent(MediaStore.ACTION_IMAGE_CAPTURE)
+                if (cameraIntent.resolveActivity(context.packageManager) != null) {
+                    cameraLauncher.launch(cameraIntent)
+                } else {
+                    Toast.makeText(context, "Cannot open camera", Toast.LENGTH_SHORT).show()
+                }
+            },
+            colors = ButtonDefaults.buttonColors(
+                containerColor = MaterialTheme.colorScheme.inversePrimary
+            )
+        ) {
+            Text(stringResource(id = R.string.home_add_via_camera))
+        }
+        Spacer(modifier = Modifier.width(8.dp))
+        Button(
+            onClick = { showTaskDialog.value = true },
+            colors = ButtonDefaults.buttonColors(
+                containerColor = MaterialTheme.colorScheme.inversePrimary
+            )
+        ) {
+            Text(stringResource(id = R.string.home_add))
+        }
+    }
+
     Row(
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.SpaceBetween,
@@ -645,31 +668,6 @@ fun DateHeader(selectedDate: LocalDate, homeViewModel: HomeViewModel) {
             style = MaterialTheme.typography.titleLarge,
             color = MaterialTheme.colorScheme.primary
         )
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            Button(
-                onClick = {
-                    val cameraIntent = Intent(MediaStore.ACTION_IMAGE_CAPTURE)
-                    if (cameraIntent.resolveActivity(context.packageManager) != null) {
-                        cameraLauncher.launch(cameraIntent)
-                    } else {
-                        Toast.makeText(context, "Cannot open camera", Toast.LENGTH_SHORT).show()
-                    }
-                },
-                colors = ButtonDefaults.buttonColors(
-                    containerColor = MaterialTheme.colorScheme.inversePrimary
-                )
-            ) {
-                Text(stringResource(id = R.string.home_add_via_camera))
-            }
-            Button(
-                onClick = { showTaskDialog.value = true },
-                colors = ButtonDefaults.buttonColors(
-                    containerColor = MaterialTheme.colorScheme.inversePrimary
-                )
-            ) {
-                Text(stringResource(id = R.string.home_add))
-            }
-        }
     }
 
     if (showTaskDialog.value) {

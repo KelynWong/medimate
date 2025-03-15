@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- general & navbar -->
     <string name="app_name">MediMate</string>
     <string name="title_chat">ChatBot</string>
     <string name="title_notifications">Notificaciones</string>
@@ -7,6 +8,7 @@
     <string name="title_achievements">Logros</string>
     <string name="title_social">Social</string>
 
+    <!-- home task screen -->
     <string name="home_greeting">Hola,</string>
     <string name="home_user_name">Kelyn Wong!</string>
     <string name="home_settings">Configuración</string>
@@ -50,6 +52,7 @@
     <string name="home_delete_task_description">¿Está seguro de que desea eliminar esta tarea? Esta acción no se puede deshacer.</string>
     <string name="home_delete_all_repeating_tasks">Eliminar todas las tareas repetidas</string>
 
+    <!-- home reminders screen -->
     <string name="home_back">Atrás</string>
     <string name="home_profile">Perfil</string>
     <string name="home_reminders">Recordatorios</string>
@@ -63,6 +66,15 @@
     <string name="home_select_language">Seleccionar idioma</string>
     <string name="home_app_info_content">MediMate es una aplicación móvil con inteligencia artificial diseñada para ayudar a personas que toman medicación a corto o largo plazo. Ayuda a los usuarios a mantenerse en el camino con recordatorios inteligentes, motiva la adherencia a través de recompensas gamificadas y simplifica la gestión de la salud con seguimiento. El chatbot con IA proporciona asistencia médica instantánea, mientras que la función de comunidad fomenta la responsabilidad y el apoyo.\n\nVersión: 1.0.0\nDesarrollado por: Kelyn Wong, Gabriel Wong, Soh Yao Hui, Clara Tan</string>
 
+    <!-- home reminders screen -->
+    <string name="home_edit_time">Editar hora</string>
+    <string name="home_invalid_time">Hora no válida</string>
+    <string name="home_select_morning_time">Seleccionar hora de la mañana</string>
+    <string name="home_select_afternoon_time">Seleccionar hora de la tarde</string>
+    <string name="home_select_night_time">Seleccionar hora de la noche</string>
+    <string name="home_time_range_error">Por favor, seleccione una hora entre %1$s y %2$s.</string>
+
+    <!-- home profile screen -->
     <string name="home_edit_profile">Editar perfil</string>
     <string name="home_name">Nombre</string>
     <string name="home_email">Correo electrónico</string>
@@ -79,6 +91,7 @@
     <string name="home_toggle_password_visibility">Alternar visibilidad de la contraseña</string>
     <string name="home_hide_password">***********</string>
 
+    <!-- enums -->
     <string name="home_frequency_daily">Diario</string>
     <string name="home_frequency_weekly">Semanal</string>
     <string name="home_frequency_custom">Personalizado</string>
@@ -90,6 +103,7 @@
     <string name="home_day_of_week_saturday">Sábado</string>
     <string name="home_day_of_week_sunday">Domingo</string>
 
+    <!-- login screen -->
     <string name="auth_back">Atrás</string>
     <string name="auth_login">Iniciar sesión</string>
     <string name="auth_name_placeholder">Introduce tu nombre</string>
@@ -105,14 +119,17 @@
     <string name="auth_show_password">Mostrar contraseña</string>
     <string name="auth_hide_password">Ocultar contraseña</string>
 
+    <!-- welcome screen -->
     <string name="auth_intro_text">¡Tu compañero médico está a unos clics de distancia!</string>
     <string name="auth_intro_instructions">Inicia sesión o regístrate para comenzar y mantenerte saludable.</string>
 
+    <!-- sign in screen -->
     <string name="auth_terms_agreement">Estoy de acuerdo con los</string>
     <string name="auth_terms_of_service">Términos de servicio</string>
     <string name="auth_privacy_policy">Política de privacidad</string>
     <string name="auth_and">y</string>
 
+    <!-- common -->
     <string name="terms_content">
         1. Aceptación de los Términos
         Al acceder o utilizar nuestro servicio, acepta estar sujeto a estos Términos.\n\n

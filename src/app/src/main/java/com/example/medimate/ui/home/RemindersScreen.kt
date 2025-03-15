@@ -56,11 +56,11 @@ fun RemindersScreen(
     if (showErrorDialog) {
         AlertDialog(
             onDismissRequest = { showErrorDialog = false },
-            title = { Text("Invalid Time") },
+            title = { stringResource(id = R.string.home_invalid_time) },
             text = { Text(errorMessage) },
             confirmButton = {
                 TextButton(onClick = { showErrorDialog = false }) {
-                    Text("OK")
+                    Text(stringResource(id = R.string.home_ok))
                 }
             }
         )
@@ -69,7 +69,7 @@ fun RemindersScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .padding(16.dp)
+            .padding(start = 16.dp, end = 16.dp, top = 8.dp)
     ) {
         // Top Bar
         IconButton(onClick = onBackClick) {
@@ -91,6 +91,10 @@ fun RemindersScreen(
         Column(
             modifier = Modifier.verticalScroll(scrollState)
         ) {
+            val selectMorningTime = stringResource(id = R.string.home_select_morning_time)
+            val selectAfternoonTime = stringResource(id = R.string.home_select_afternoon_time)
+            val selectNightTime = stringResource(id = R.string.home_select_night_time)
+
             // Morning Reminders Section
             morningReminders?.let {
                 ReminderTimeSection(
@@ -103,7 +107,7 @@ fun RemindersScreen(
                         showTimePickerDialog(
                             context,
                             8, 0,
-                            "Select Morning Time",
+                            selectMorningTime,
                             4, 0,
                             12, 0,
                             { time -> homeViewModel.updateMorningTime(time) },
@@ -132,7 +136,7 @@ fun RemindersScreen(
                         showTimePickerDialog(
                             context,
                             13, 0,
-                            "Select Afternoon Time",
+                            selectAfternoonTime,
                             12, 0,
                             18, 0,
                             { time -> homeViewModel.updateAfternoonTime(time) },
@@ -161,7 +165,7 @@ fun RemindersScreen(
                         showTimePickerDialog(
                             context,
                             20, 0,
-                            "Select Night Time",
+                            selectNightTime,
                             18, 0,
                             4, 0,
                             { time -> homeViewModel.updateNightTime(time) },
@@ -201,7 +205,7 @@ fun ReminderTimeSection(
             IconButton(onClick = onEditTime) {
                 Icon(
                     imageVector = Icons.Default.Edit,
-                    contentDescription = "Edit time"
+                    contentDescription = stringResource(id = R.string.home_edit_time)
                 )
             }
         }
@@ -277,7 +281,9 @@ fun showTimePickerDialog(
                 }
                 onTimeSelected(android.text.format.DateFormat.format("h:mm a", calendar).toString())
             } else {
-                onError("Please select a time between ${formatTime(startHour, startMinute)} and ${formatTime(endHour, endMinute)}.")
+                onError(
+                    context.getString(R.string.home_time_range_error, formatTime(startHour, startMinute), formatTime(endHour, endMinute))
+                )
             }
         },
         initialHour, initialMinute, false
