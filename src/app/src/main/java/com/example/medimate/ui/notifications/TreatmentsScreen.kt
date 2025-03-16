@@ -78,9 +78,13 @@ fun NotificationButton() {
 
 @Composable
 fun TreatmentSection() {
-    Text("Treatments", fontSize = 36.sp)
+    Text("Health", fontSize = 36.sp, color = Color(0xFF3B82F6))
 
     Spacer(modifier = Modifier.height(60.dp))
+
+    Text("Medication", color = Color(0xFF5169F1), fontSize = 21.sp)
+
+    Spacer(modifier = Modifier.height(32.dp))
 
     TreatmentItem(
         "Migraine",

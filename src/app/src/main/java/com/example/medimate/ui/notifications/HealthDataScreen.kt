@@ -2,6 +2,7 @@ package com.example.medimate.ui.notifications
 
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -15,6 +16,8 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -23,6 +26,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
@@ -35,22 +39,46 @@ import androidx.compose.ui.unit.sp
 import com.example.medimate.R
 
 @Composable
-fun HealthDataScreen(onBackClick: () -> Unit) {
+fun HealthDataScreen(onBackClick: () -> Unit, onHistoryClick: () -> Unit) {
     Column(
         modifier = Modifier
             .fillMaxSize()
             .padding(16.dp)
     ) {
+        Spacer(modifier = Modifier.height(16.dp))
+
         IconButton(onClick = onBackClick) {
             Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
         }
 
         Text(
-            "Health data",
-            fontSize = 22.sp,
+            "Health Data",
+            fontSize = 32.sp,
             fontWeight = FontWeight.Bold,
             color = Color(0xFF3B82F6)
         )
+
+        Spacer(modifier = Modifier.height(16.dp))
+
+        // Time Period Tabs
+        Row(
+            modifier = Modifier.padding(vertical = 16.dp),
+            horizontalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            listOf("This week", "This month", "This year").forEach { period ->
+                Text(
+                    text = period,
+                    modifier = Modifier
+                        .clip(RoundedCornerShape(20.dp))
+                        .background(
+                            if (period == "This week") Color(0xFFA8E1F0)
+                            else Color.Transparent
+                        )
+                        .padding(horizontal = 16.dp, vertical = 8.dp),
+                    color = if (period == "This week") Color.Black else Color.Gray
+                )
+            }
+        }
 
         Spacer(modifier = Modifier.height(16.dp))
 
@@ -75,6 +103,10 @@ fun HealthDataScreen(onBackClick: () -> Unit) {
             dataPoints = listOf(4, 7, 6, 9, 8, 10, 11),
             infoBoxText = "60 bpm"
         )
+
+        Spacer(modifier = Modifier.height(16.dp))
+
+        HistoryButton(onHistoryClick)
     }
 }
 
@@ -188,5 +220,27 @@ fun InfoBox(text: String) {
         contentAlignment = Alignment.Center
     ) {
         Text(text, fontSize = 12.sp, fontWeight = FontWeight.Medium, color = Color.Gray)
+    }
+}
+
+@Composable
+fun HistoryButton(onHistoryClick: () -> Unit) {
+
+    Button(
+        modifier = Modifier
+            .fillMaxWidth()
+            .background(
+                brush = Brush.horizontalGradient(
+                    colors = listOf(
+                        Color.White,
+                        Color(0xFF8DAFEC),
+                    )
+                ), shape = ButtonDefaults.shape
+            )
+            .height(ButtonDefaults.MinHeight),
+        onClick = onHistoryClick,
+        colors = ButtonDefaults.buttonColors(containerColor = Color.Transparent)
+    ) {
+        Text("View Health History", fontSize = 16.sp, color = Color(0xFF5169F1))
     }
 }

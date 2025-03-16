@@ -57,6 +57,12 @@ class NotificationsFragment : Fragment() {
                             }
                             composable("health_data") {
                                 HealthDataScreen(
+                                    onBackClick = { navController.navigateUp() },
+                                    onHistoryClick = { navController.navigate("history") }
+                                )
+                            }
+                            composable("history") {
+                                HistoryScreen(
                                     onBackClick = { navController.navigateUp() }
                                 )
                             }
