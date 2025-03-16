@@ -1,0 +1,44 @@
+package com.example.medimate.ui.games
+
+import android.os.Build
+import android.os.Bundle
+import android.view.LayoutInflater
+import android.view.View
+import android.view.ViewGroup
+import androidx.annotation.RequiresApi
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Surface
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.ComposeView
+import androidx.compose.ui.unit.dp
+import androidx.fragment.app.Fragment
+import com.example.medimate.ui.theme.MediMateTheme
+
+class GameFragment : Fragment() {
+//    private lateinit var homeViewModel: HomeViewModel
+
+    @RequiresApi(Build.VERSION_CODES.O)
+    override fun onCreateView(
+        inflater: LayoutInflater,
+        container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View {
+//        val homeDataRepository = HomeDataRepository()
+//        homeViewModel = HomeViewModel(homeDataRepository)
+        val composeView = ComposeView(requireContext()).apply {
+            setContent {
+                MediMateTheme {
+                    Surface(
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .padding(bottom = 56.dp)
+                    ) {
+                        GashaponScreen()
+                    }
+                }
+            }
+        }
+        return composeView
+    }
+}

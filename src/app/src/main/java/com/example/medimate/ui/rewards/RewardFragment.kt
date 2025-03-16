@@ -1,0 +1,61 @@
+package com.example.medimate.ui.rewards
+
+import android.os.Build
+import android.os.Bundle
+import android.view.LayoutInflater
+import android.view.View
+import android.view.ViewGroup
+import androidx.annotation.RequiresApi
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Surface
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.ComposeView
+import androidx.compose.ui.unit.dp
+import androidx.fragment.app.Fragment
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.rememberNavController
+import com.example.medimate.ui.theme.MediMateTheme
+
+
+class RewardFragment : Fragment() {
+
+//    private lateinit var homeViewModel: HomeViewModel
+
+    @RequiresApi(Build.VERSION_CODES.O)
+    override fun onCreateView(
+        inflater: LayoutInflater,
+        container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View {
+//        val homeDataRepository = HomeDataRepository()
+//        homeViewModel = HomeViewModel(homeDataRepository)
+
+        val composeView = ComposeView(requireContext()).apply {
+            setContent {
+                MediMateTheme {
+                    Surface(
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .padding(bottom = 56.dp)
+                    ) {
+                        val navController = rememberNavController()
+                        NavHost(navController, startDestination = "achievements") {
+                            composable("achievements") {
+                                RewardsScreen(
+                                    onRewardHistoryClick = { navController.navigate("rewardhistory") }
+                                )
+                            }
+                            composable("rewardhistory") {
+                                RewardHistory()
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        return composeView
+    }
+}

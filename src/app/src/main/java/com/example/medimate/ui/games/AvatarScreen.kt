@@ -30,6 +30,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -37,39 +38,32 @@ import com.example.medimate.R
 import kotlin.math.min
 
 @Composable
-fun PetGrowthScreen() {
-    val exp = 1000
-    val maxExp = 2500
-    val progress = min(exp.toFloat() / maxExp.toFloat(), 1.0f)
-
+fun AvatarScreen() {
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(Color(0xFFD1F1E0)),
+            .background(Color(0xFFD1F1E0))
+            .padding(16.dp),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
+        HeaderSection()
         Spacer(modifier = Modifier.height(20.dp))
-        Text("EXP $exp", fontSize = 20.sp, fontWeight = FontWeight.Bold)
         Spacer(modifier = Modifier.height(5.dp))
         Box(
             modifier = Modifier
                 .fillMaxWidth()
                 .fillMaxHeight()
-                .padding(bottom = 100.dp)
+
         ) {
             Card(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(16.dp, 200.dp, 16.dp, 16.dp)
+                    .padding(top = 200.dp)
                     .align(Alignment.BottomCenter),
                 elevation = CardDefaults.cardElevation(8.dp)
             ) {
                 PetStatus()
             }
-            SemiCircularProgressBar(
-                progress = progress,
-                color = Color(0xFF4CAF50)
-            )
             Image(
                 painter = painterResource(id = R.drawable.avatar1_1), // Replace with your image
                 contentDescription = "Pet Image",
@@ -83,26 +77,61 @@ fun PetGrowthScreen() {
 }
 
 @Composable
+fun HeaderSection() {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Text(text = "My Avatar", fontSize = 24.sp, fontWeight = FontWeight.Bold)
+    }
+}
+
+@Composable
 fun PetStatus() {
     Column(
         modifier = Modifier.fillMaxWidth().fillMaxHeight(),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         Text("Dino", fontSize = 24.sp, fontWeight = FontWeight.Bold)
+        val exp = 100
+        val maxExp = 10000
+        val progress = min(exp.toFloat() / maxExp.toFloat(), 1.0f)
+        PetExperience(progress)
         PetWeightHeightState()
         Spacer(modifier = Modifier.height(10.dp))
         HorizontalDivider(thickness = 1.dp, color = Color.Gray)
-        PetLevel()
-        Spacer(modifier = Modifier.height(20.dp))
-        HorizontalDivider(thickness = 1.dp, color = Color.Gray)
+//        PetLevel()
+//        Spacer(modifier = Modifier.height(20.dp))
+//        HorizontalDivider(thickness = 1.dp, color = Color.Gray)
         PetWord()
+        Image(
+            painter = painterResource(id = R.drawable.dino_change), // Replace with your image
+            contentDescription = "Evolve Image",
+            modifier = Modifier
+                .size(500.dp)
+        )
+    }
+}
+
+@Composable
+fun PetExperience(progress: Float) {
+    Column (modifier = Modifier.fillMaxWidth().padding(top=80.dp).padding(bottom = 10.dp)) {
+        Text("Dino", fontSize = 30.sp, fontWeight = FontWeight.Bold,textAlign = TextAlign.Center,modifier = Modifier.fillMaxWidth().padding(bottom = 8.dp))
+        Box(modifier = Modifier.fillMaxWidth().height(10.dp).padding(bottom = 5.dp), contentAlignment = Alignment.Center) {
+            LinearProgressIndicator(
+                progress = { 0.6f },
+                modifier = Modifier.width(200.dp).height(8.dp),
+            )
+        }
+        Text("EXP 400/10000", fontSize = 12.sp,textAlign = TextAlign.Center,modifier = Modifier.fillMaxWidth())
     }
 }
 
 @Composable
 fun PetWeightHeightState() {
     Row(
-        modifier = Modifier.fillMaxWidth().padding(top=100.dp),
+        modifier = Modifier.fillMaxWidth().padding(top=8.dp),
         horizontalArrangement = Arrangement.SpaceEvenly
     ) {
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
@@ -154,7 +183,7 @@ fun PetLevel() {
 @Composable
 fun PetWord() {
     Text(
-        "Please eat your medication on time and I will grow up strong and healthy!!",
+        "Please eat your medication on time and I will evolve!!",
         fontSize = 14.sp,
         fontWeight = FontWeight.Bold,
         modifier = Modifier.padding(16.dp)
@@ -164,5 +193,5 @@ fun PetWord() {
 @Preview(showBackground = true)
 @Composable
 fun PreviewAvatar() {
-    PetGrowthScreen()
+    AvatarScreen()
 }

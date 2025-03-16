@@ -2,6 +2,7 @@ package com.example.medimate.ui.rewards
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -32,8 +33,9 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.medimate.R
 
+
 @Composable
-fun RewardsScreen() {
+fun RewardsScreen(onRewardHistoryClick: () -> Unit) {
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -44,7 +46,7 @@ fun RewardsScreen() {
             text = "Rewards",
             fontSize = 24.sp,
             fontWeight = FontWeight.Bold,
-            modifier = Modifier.padding(16.dp)
+            modifier = Modifier.padding(16.dp, 16.dp, 16.dp, 8.dp)
         )
 
         // Points Section
@@ -54,16 +56,22 @@ fun RewardsScreen() {
                 .padding(8.dp),
             horizontalArrangement = Arrangement.SpaceEvenly
         ) {
-            PointsCard("2150", "My Healthpoints", Color(0xFFA8DADC), Modifier.weight(1f))
-            PointsCard("5", "My Rewards", Color(0xFF457B9D), Modifier.weight(1f))
+            PointsCard("2150", "My Healthpoints", Color(0xFFA8DADC), Modifier.weight(1f), {})
+            PointsCard(
+                "5",
+                "My Rewards",
+                Color(0xFF457B9D),
+                Modifier.weight(1f),
+                onRewardHistoryClick
+            )
         }
 
         // Catalogue
         Text(
             text = "Catalogue",
-            fontSize = 18.sp,
+            fontSize = 20.sp,
             fontWeight = FontWeight.Bold,
-            modifier = Modifier.padding(16.dp)
+            modifier = Modifier.padding(16.dp, 16.dp, 16.dp, 8.dp)
         )
 
         // Rewards List
@@ -86,13 +94,20 @@ fun RewardsScreen() {
 }
 
 @Composable
-fun PointsCard(points: String, label: String, color: Color, modifier: Modifier) {
+fun PointsCard(
+    points: String,
+    label: String,
+    color: Color,
+    modifier: Modifier,
+    onClick: () -> Unit
+) {
     Card(
         colors = CardDefaults.cardColors(containerColor = color),
         modifier = modifier
-            .height(80.dp)
+            .height(95.dp)
             .fillMaxWidth()
-            .padding(3.dp),
+            .padding(3.dp)
+            .clickable(onClick = onClick),
         elevation = CardDefaults.cardElevation(defaultElevation = 4.dp),
     ) {
         Column(
@@ -100,7 +115,18 @@ fun PointsCard(points: String, label: String, color: Color, modifier: Modifier) 
             verticalArrangement = Arrangement.Center,
             modifier = Modifier.fillMaxSize()
         ) {
-            Text(text = points, fontSize = 20.sp, fontWeight = FontWeight.Bold)
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.Center
+            ) {
+                Text(text = points, fontSize = 20.sp, fontWeight = FontWeight.Bold)
+                Spacer(modifier = Modifier.width(8.dp))
+                Icon(
+                    painter = painterResource(id = R.drawable.ic_trophy_black_24), // Replace with your icon resource
+                    contentDescription = "Points Icon",
+                    modifier = Modifier.size(24.dp)
+                )
+            }
             Text(text = label, fontSize = 14.sp)
         }
     }
@@ -115,15 +141,18 @@ fun RewardItem(voucher: String, points: Int) {
             .padding(8.dp),
         elevation = CardDefaults.cardElevation(defaultElevation = 4.dp)
     ) {
-        Row(modifier = Modifier.padding(16.dp)) {
+        Row(modifier = Modifier
+            .padding(16.dp)
+            .height(55.dp)) {
             Image(
                 painter = painterResource(id = R.drawable.ic_trophy_black_24), // Replace with actual image resource
                 contentDescription = "FairPrice Logo",
                 modifier = Modifier.size(50.dp)
             )
             Spacer(modifier = Modifier.width(16.dp))
-            Column {
+            Column(modifier = Modifier.fillMaxSize()) {
                 Text(text = voucher, fontSize = 16.sp, fontWeight = FontWeight.Bold)
+                Spacer(modifier = Modifier.height(5.dp))
                 Text(text = "$points Healthpoints", fontSize = 14.sp)
             }
         }
@@ -184,5 +213,5 @@ fun StreakSection() {
 @Preview(showBackground = true)
 @Composable
 fun PreviewRewardScreen() {
-    RewardsScreen()
+    RewardsScreen(onRewardHistoryClick = { })
 }

@@ -2,6 +2,7 @@ package com.example.medimate.ui.rewards
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -17,7 +18,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
@@ -41,27 +41,27 @@ fun RewardHistory() {
         modifier = Modifier
             .fillMaxSize()
             .background(Color.White)
+            .padding(16.dp)
     ) {
         // Header
         Text(
             text = "Rewards",
             fontSize = 24.sp,
             fontWeight = FontWeight.Bold,
-            modifier = Modifier.padding(16.dp)
         )
+
+        Spacer(Modifier.height(16.dp))
 
         Text(
             text = "Latest Record",
             fontSize = 18.sp,
             fontWeight = FontWeight.Bold,
-            modifier = Modifier.padding(16.dp, 16.dp, 16.dp, 0.dp)
         )
 
         // Points Section
         Row(
             modifier = Modifier
-                .fillMaxWidth()
-                .padding(4.dp),
+                .fillMaxWidth(),
             horizontalArrangement = Arrangement.SpaceEvenly
         ) {
             val pointClaimHistory = listOf(
@@ -70,8 +70,8 @@ fun RewardHistory() {
                 "Claim FairPrice eVoucher on 18 Dec 2025",
                 "Claim FairPrice eVoucher on 18 Dec 2025"
             )
-            RecordHistory(pointClaimHistory, Color(0xFFA8DADC), Modifier.weight(3f))
-            RewardHistoryButton(Color(0xFFA8DADC), Modifier.weight(1f))
+            RecordHistory(pointClaimHistory, Color(0xFFA8DADC), Modifier.weight(0.79f))
+            RewardHistoryButton(Color(0xFFA8DADC), Modifier.weight(0.21f))
         }
 
         // Catalogue
@@ -79,7 +79,6 @@ fun RewardHistory() {
             text = "Expiring Soon",
             fontSize = 18.sp,
             fontWeight = FontWeight.Bold,
-            modifier = Modifier.padding(16.dp, 16.dp, 16.dp, 0.dp)
         )
 
         // Rewards List
@@ -101,7 +100,6 @@ fun RewardHistory() {
             text = "Active",
             fontSize = 18.sp,
             fontWeight = FontWeight.Bold,
-            modifier = Modifier.padding(16.dp, 16.dp, 16.dp, 0.dp)
         )
         // Rewards List
         val rewardActive = mapOf(
@@ -125,10 +123,10 @@ fun RewardHistory() {
 fun RecordHistory(pointClaimHistory: List<String>, color: Color, modifier: Modifier) {
     Box(
         modifier = modifier
-            .height(80.dp)
+            .height(110.dp)
             .fillMaxWidth()
-            .padding(3.dp)
-            .clip(RoundedCornerShape(2.dp))
+            .padding(0.dp, 3.dp, 3.dp, 8.dp)
+            .clip(RoundedCornerShape(4.dp))
             .background(color),
     ) {
         Column(
@@ -145,9 +143,9 @@ fun RecordHistory(pointClaimHistory: List<String>, color: Color, modifier: Modif
                     Text(
                         text = "\u2022",
                         fontSize = 14.sp,
-                        modifier = Modifier.padding(end = 8.dp)
+                        modifier = Modifier.padding(start = 1.dp, end = 5.dp)
                     ) // Bullet point
-                    Text(text = claim, fontSize = 14.sp)
+                    Text(text = claim, fontSize = 13.sp)
                 }
             }
         }
@@ -158,47 +156,37 @@ fun RecordHistory(pointClaimHistory: List<String>, color: Color, modifier: Modif
 fun RewardHistoryButton(color: Color, modifier: Modifier) {
     Box(
         modifier = modifier
-            .height(80.dp)
+            .height(110.dp)
             .fillMaxWidth()
-            .padding(3.dp)
-            .clip(RoundedCornerShape(2.dp))
-            .background(color),
+            .padding(3.dp, 3.dp, 3.dp, 8.dp)
+            .clip(RoundedCornerShape(4.dp))
+            .background(color)
+            .clickable { },
     ) {
         Column(
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.Center,
-            modifier = Modifier.fillMaxSize()
+            modifier = Modifier.fillMaxWidth().padding(top=8.dp),
+            horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            Button(
-                onClick = { /* View history */ },
-                shape = RoundedCornerShape(2.dp),
+            Icon(
+                painter = painterResource(id = R.drawable.ic_trophy_black_24),
+                contentDescription = "View history",
                 modifier = Modifier
-                    .weight(1f)
-                    .fillMaxWidth()
-            ) {
-                Column(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalAlignment = Alignment.CenterHorizontally
-                ) {
-                    Icon(
-                        painter = painterResource(id = R.drawable.ic_trophy_black_24),
-                        contentDescription = "View history",
-                        modifier = Modifier.fillMaxWidth()
-                    )
-                    Text(
-                        text = "View History",
-                        fontSize = 13.sp,
-                        lineHeight = 13.sp,
-                        color = Color.Black,
-                        textAlign = TextAlign.Center,
-                        modifier = Modifier.fillMaxWidth()
-                    )
-                }
-            }
-
+                    .width(50.dp)
+                    .height(50.dp),
+            )
+            Text(
+                text = "View History",
+                fontSize = 13.sp,
+                lineHeight = 14.sp,
+                color = Color.Black,
+                textAlign = TextAlign.Center,
+                modifier = Modifier
+                    .weight(1f),
+            )
         }
     }
 }
+
 
 @Composable
 fun RewardItemHistory(voucher: String, points: Int) {
@@ -206,7 +194,7 @@ fun RewardItemHistory(voucher: String, points: Int) {
         colors = CardDefaults.cardColors(containerColor = Color(0xFFA8DADC)),
         modifier = Modifier
             .fillMaxWidth()
-            .padding(8.dp),
+            .padding(0.dp, 8.dp, 8.dp, 8.dp),
         elevation = CardDefaults.cardElevation(defaultElevation = 4.dp)
     ) {
         Row(modifier = Modifier.padding(16.dp)) {
@@ -218,6 +206,7 @@ fun RewardItemHistory(voucher: String, points: Int) {
             Spacer(modifier = Modifier.width(16.dp))
             Column {
                 Text(text = voucher, fontSize = 16.sp, fontWeight = FontWeight.Bold)
+                Spacer(modifier = Modifier.height(4.dp))
                 Text(text = "$points Healthpoints", fontSize = 14.sp)
             }
         }
