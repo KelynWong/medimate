@@ -86,7 +86,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import com.example.medimate.R
 import com.example.medimate.model.CalendarView
@@ -97,13 +96,14 @@ import com.example.medimate.model.TimeOfDay
 import java.time.DayOfWeek
 import java.time.Instant
 import java.time.LocalDate
-import java.time.YearMonth
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.time.format.TextStyle
 import java.time.temporal.ChronoUnit
 import java.time.temporal.TemporalAdjusters
 import java.util.Locale
+import kotlin.math.min
+import com.example.medimate.model.DayOfWeek as MyDayOfWeek
 
 @Composable
 fun HomeScreen(
@@ -124,54 +124,14 @@ fun HomeScreen(
             onViewSelected = homeViewModel::setCalendarView
         )
         Spacer(modifier = Modifier.height(8.dp))
-        when (homeViewModel.selectedView.value) {
-            CalendarView.WEEK -> {
-                val selectedDate = homeViewModel.selectedDate.value
-                val startOfWeek = selectedDate.with(DayOfWeek.MONDAY)
-                val weekDays = (0..6).map { startOfWeek.plusDays(it.toLong()) }
-
-                WeekView(
-                    selectedDate = selectedDate,
-                    onDateSelected = homeViewModel::setSelectedDate,
-                    streakData = streakData,
-                    weekDays = weekDays,
-                    homeViewModel = homeViewModel
-                )
-            }
-
-            CalendarView.MONTH -> MonthView(
-                selectedDate = homeViewModel.selectedDate.value,
-                onDateSelected = homeViewModel::setSelectedDate,
-                streakData = streakData,
-                homeViewModel = homeViewModel
-            )
-
-            CalendarView.YEAR -> YearView(
-                selectedMonth = homeViewModel.selectedDate.value.monthValue,
-                onMonthSelected = { month ->
-                    if (homeViewModel.selectedDate.value.monthValue != month) {
-                        val currentDay = homeViewModel.selectedDate.value.dayOfMonth
-                        val daysInNewMonth =
-                            YearMonth.of(LocalDate.now().year, month).lengthOfMonth()
-                        val validDay = currentDay.coerceAtMost(daysInNewMonth)
-                        homeViewModel.setSelectedDate(
-                            LocalDate.of(
-                                LocalDate.now().year,
-                                month,
-                                validDay
-                            )
-                        )
-                    }
-                },
-                selectedDate = homeViewModel.selectedDate.value,
-                onDateSelected = homeViewModel::setSelectedDate,
-                streakData = streakData,
-                homeViewModel = homeViewModel
-            )
-        }
-
+        CalendarViewComponent(
+            selectedDate = homeViewModel.selectedDate.value,
+            onDateSelected = homeViewModel::setSelectedDate,
+            streakData = streakData,
+            homeViewModel = homeViewModel
+        )
         Spacer(modifier = Modifier.height(8.dp))
-        DateHeader(homeViewModel.selectedDate.value, homeViewModel) // Pass the ViewModel here
+        DateHeader(homeViewModel.selectedDate.value, homeViewModel)
         TasksList(
             morningTasks = homeViewModel.morningTasks.value,
             afternoonTasks = homeViewModel.afternoonTasks.value,
@@ -209,6 +169,20 @@ fun Header(onSettingsClick: () -> Unit) {
                 modifier = Modifier.size(40.dp)
             )
         }
+    }
+}
+
+@Composable
+fun CalendarViewComponent(
+    selectedDate: LocalDate,
+    onDateSelected: (LocalDate) -> Unit,
+    streakData: Map<LocalDate, Int>,
+    homeViewModel: HomeViewModel
+) {
+    when (homeViewModel.selectedView.value) {
+        CalendarView.WEEK -> WeekView(selectedDate, onDateSelected, streakData, homeViewModel)
+        CalendarView.MONTH -> MonthView(selectedDate, onDateSelected, streakData, homeViewModel)
+        CalendarView.YEAR -> YearView(selectedDate, onDateSelected, streakData, homeViewModel)
     }
 }
 
@@ -265,28 +239,116 @@ fun CalendarViewOption(
 }
 
 @Composable
+fun CalendarHeader() {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.SpaceEvenly
+    ) {
+        MyDayOfWeek.entries.forEach { day ->
+            Text(
+                text = MyDayOfWeek.getDisplayName(day).take(3),
+                modifier = Modifier.weight(1f),
+                textAlign = TextAlign.Center,
+                style = MaterialTheme.typography.bodyMedium,
+            )
+        }
+    }
+}
+
+// Function to generate calendar days for month or year views
+fun generateCalendarDays(firstDayOfMonth: LocalDate, lastDayOfMonth: LocalDate): List<Pair<LocalDate, Boolean>> {
+    // Find the Monday before or on the first day of month
+    val startOfFirstWeek = firstDayOfMonth.with(TemporalAdjusters.previousOrSame(DayOfWeek.MONDAY))
+
+    // Find the Sunday after or on the last day of month
+    val endOfLastWeek = lastDayOfMonth.with(TemporalAdjusters.nextOrSame(DayOfWeek.SUNDAY))
+
+    // Calculate number of days to display
+    val numberOfDays = ChronoUnit.DAYS.between(startOfFirstWeek, endOfLastWeek) + 1
+    val numberOfWeeks = (numberOfDays / 7).toInt()
+
+    val allDays = mutableListOf<Pair<LocalDate, Boolean>>()
+
+    // Add days from previous month (but mark them as not in current month)
+    var currentDate = startOfFirstWeek
+    while (currentDate.isBefore(firstDayOfMonth)) {
+        allDays.add(Pair(currentDate, false))
+        currentDate = currentDate.plusDays(1)
+    }
+
+    // Add days from current month
+    val month = firstDayOfMonth.month
+    while (currentDate.month == month) {
+        allDays.add(Pair(currentDate, true))
+        currentDate = currentDate.plusDays(1)
+    }
+
+    // Add days from next month to fill the grid
+    while (allDays.size < numberOfWeeks * 7) {
+        allDays.add(Pair(currentDate, false))
+        currentDate = currentDate.plusDays(1)
+    }
+
+    return allDays
+}
+
+@Composable
+fun CalendarGrid(
+    days: List<Pair<LocalDate, Boolean>>,
+    selectedDate: LocalDate,
+    onDateSelected: (LocalDate) -> Unit,
+    streakData: Map<LocalDate, Int>,
+    homeViewModel: HomeViewModel,
+    columns: Int = 7
+) {
+    LazyVerticalGrid(
+        columns = GridCells.Fixed(columns),
+        modifier = Modifier.fillMaxWidth()
+    ) {
+        items(days.size) { index ->
+            val (date, isCurrentMonth) = days[index]
+            Box(
+                modifier = Modifier.aspectRatio(1f)
+            ) {
+                if (isCurrentMonth) {
+                    val tasksForDate = homeViewModel.getTasksForDate(date)
+                    CalendarDay(
+                        date = date,
+                        isSelected = date == selectedDate,
+                        streakCount = streakData[date],
+                        tasks = tasksForDate,
+                        onClick = { onDateSelected(date) }
+                    )
+                } else {
+                    // Faded text for days outside current month
+                    Text(
+                        text = date.dayOfMonth.toString(),
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .alpha(0.3f),
+                        textAlign = TextAlign.Center,
+                        color = MaterialTheme.colorScheme.outlineVariant,
+                        style = MaterialTheme.typography.bodyMedium
+                    )
+                }
+            }
+        }
+    }
+}
+
+@Composable
 fun WeekView(
     selectedDate: LocalDate,
     onDateSelected: (LocalDate) -> Unit,
     streakData: Map<LocalDate, Int>,
-    weekDays: List<LocalDate>,
     homeViewModel: HomeViewModel
 ) {
-    Column(modifier = Modifier.fillMaxWidth()) {  // Add Column wrapper
-        // Column headers for days of week
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceEvenly
-        ) {
-            DayOfWeek.entries.forEach { day ->
-                Text(
-                    text = day.name.take(3),
-                    modifier = Modifier.weight(1f),
-                    textAlign = TextAlign.Center,
-                    fontSize = 12.sp
-                )
-            }
-        }
+    // Calculate week days
+    val startOfWeek = selectedDate.with(TemporalAdjusters.previousOrSame(DayOfWeek.MONDAY))
+    val weekDays = (0..6).map { startOfWeek.plusDays(it.toLong()) }
+
+    Column(modifier = Modifier.fillMaxWidth()) {
+        CalendarHeader()
 
         LazyVerticalGrid(
             columns = GridCells.Fixed(7),
@@ -320,108 +382,34 @@ fun MonthView(
     val month = selectedDate.month
     val year = selectedDate.year
 
-    // Get the first day of the month and determine the start of the first week
+    // Get the first and last day of the month
     val firstDayOfMonth = LocalDate.of(year, month, 1)
     val lastDayOfMonth = LocalDate.of(year, month, firstDayOfMonth.lengthOfMonth())
 
-    // Find the Monday before or on the first day of month
-    val startOfFirstWeek = firstDayOfMonth.with(TemporalAdjusters.previousOrSame(DayOfWeek.MONDAY))
+    // Generate all days to display
+    val allDays = generateCalendarDays(firstDayOfMonth, lastDayOfMonth)
 
-    // Calculate the last Monday we need to display (the one containing or before the last day)
-    val endOfLastWeek = lastDayOfMonth.with(TemporalAdjusters.nextOrSame(DayOfWeek.SUNDAY))
-
-    // Calculate number of weeks to display
-    val numberOfDays = ChronoUnit.DAYS.between(startOfFirstWeek, endOfLastWeek) + 1
-    val numberOfWeeks = (numberOfDays / 7).toInt()
-
-    Column(
-        modifier = Modifier
-            .fillMaxWidth()
-    ) {
-        // Column headers for days of week
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceEvenly
-        ) {
-            DayOfWeek.entries.forEach { day ->
-                Text(
-                    text = day.name.take(3),
-                    modifier = Modifier.weight(1f),
-                    textAlign = TextAlign.Center,
-                    fontSize = 12.sp
-                )
-            }
-        }
-
-        // Calendar grid
-        LazyVerticalGrid(
-            columns = GridCells.Fixed(7),
-            modifier = Modifier.fillMaxWidth()
-        ) {
-            // Calculate all days to display
-            val allDays = mutableListOf<Pair<LocalDate, Boolean>>()
-
-            // Add days from previous month (but mark them as not in current month)
-            var currentDate = startOfFirstWeek
-            while (currentDate.isBefore(firstDayOfMonth)) {
-                allDays.add(Pair(currentDate, false))
-                currentDate = currentDate.plusDays(1)
-            }
-
-            // Add days from current month
-            while (currentDate.month == month) {
-                allDays.add(Pair(currentDate, true))
-                currentDate = currentDate.plusDays(1)
-            }
-
-            // Add days from next month to fill the grid
-            while (allDays.size < numberOfWeeks * 7) {
-                allDays.add(Pair(currentDate, false))
-                currentDate = currentDate.plusDays(1)
-            }
-
-            items(allDays.size) { index ->
-                val (date, isCurrentMonth) = allDays[index]
-                Box(
-                    modifier = Modifier
-                        .aspectRatio(1f)
-                ) {
-                    if (isCurrentMonth) {
-                        val tasksForDate = homeViewModel.getTasksForDate(date)
-                        CalendarDay(
-                            date = date,
-                            isSelected = date == selectedDate,
-                            streakCount = streakData[date],
-                            tasks = tasksForDate,
-                            onClick = { onDateSelected(date) }
-                        )
-                    } else {
-                        // Empty space or faded text for days outside current month
-                        Text(
-                            text = date.dayOfMonth.toString(),
-                            modifier = Modifier
-                                .fillMaxSize()
-                                .alpha(0.3f),
-                            textAlign = TextAlign.Center,
-                            color = MaterialTheme.colorScheme.outlineVariant,
-                            fontSize = 18.sp
-                        )
-                    }
-                }
-            }
-        }
+    Column(modifier = Modifier.fillMaxWidth()) {
+        CalendarHeader()
+        CalendarGrid(
+            days = allDays,
+            selectedDate = selectedDate,
+            onDateSelected = onDateSelected,
+            streakData = streakData,
+            homeViewModel = homeViewModel
+        )
     }
 }
 
 @Composable
 fun YearView(
-    selectedMonth: Int,
-    onMonthSelected: (Int) -> Unit,
     selectedDate: LocalDate,
     onDateSelected: (LocalDate) -> Unit,
     streakData: Map<LocalDate, Int>,
     homeViewModel: HomeViewModel
 ) {
+    // Extract just the month for pager state
+    val selectedMonth = selectedDate.monthValue
     val currentYear = LocalDate.now().year
     val months = (1..12).map { month -> LocalDate.of(currentYear, month, 1) }
 
@@ -429,6 +417,14 @@ fun YearView(
         initialPage = selectedMonth - 1,
         pageCount = { months.size }
     )
+
+    // Function to handle month selection
+    val onMonthSelected: (Int) -> Unit = { month ->
+        // Create a new date with the selected month but keep the day from selectedDate if possible
+        val daysInNewMonth = LocalDate.of(currentYear, month, 1).lengthOfMonth()
+        val newDay = min(selectedDate.dayOfMonth, daysInNewMonth)
+        onDateSelected(LocalDate.of(currentYear, month, newDay))
+    }
 
     Column(modifier = Modifier.fillMaxWidth()) {
         // Month header
@@ -442,23 +438,10 @@ fun YearView(
                 .padding(bottom = 8.dp),
             textAlign = TextAlign.Center,
             fontWeight = FontWeight.Bold,
-            fontSize = 18.sp
+            style = MaterialTheme.typography.titleMedium
         )
 
-        // Column headers for days of week
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceEvenly
-        ) {
-            DayOfWeek.entries.forEach { day ->
-                Text(
-                    text = day.name.take(3),
-                    modifier = Modifier.weight(1f),
-                    textAlign = TextAlign.Center,
-                    fontSize = 12.sp
-                )
-            }
-        }
+        CalendarHeader()
 
         HorizontalPager(
             state = pagerState,
@@ -467,78 +450,21 @@ fun YearView(
             val month = months[page].month
             val year = months[page].year
 
-            // Get the first day of the month and determine the start of the first week
+            // Get the first and last day of the month
             val firstDayOfMonth = LocalDate.of(year, month, 1)
             val lastDayOfMonth = LocalDate.of(year, month, firstDayOfMonth.lengthOfMonth())
 
-            // Find the Monday before or on the first day of month
-            val startOfFirstWeek =
-                firstDayOfMonth.with(TemporalAdjusters.previousOrSame(DayOfWeek.MONDAY))
-
-            // Calculate the last Sunday we need to display
-            val endOfLastWeek = lastDayOfMonth.with(TemporalAdjusters.nextOrSame(DayOfWeek.SUNDAY))
-
-            // Calculate number of weeks to display
-            val numberOfDays = ChronoUnit.DAYS.between(startOfFirstWeek, endOfLastWeek) + 1
-            val numberOfWeeks = (numberOfDays / 7).toInt()
+            // Generate all days to display
+            val allDays = generateCalendarDays(firstDayOfMonth, lastDayOfMonth)
 
             // Calendar grid with proper alignment
-            LazyVerticalGrid(
-                columns = GridCells.Fixed(7),
-                modifier = Modifier.fillMaxWidth()
-            ) {
-                // Calculate all days to display
-                val allDays = mutableListOf<Pair<LocalDate, Boolean>>()
-
-                // Add days from previous month (but mark them as not in current month)
-                var currentDate = startOfFirstWeek
-                while (currentDate.isBefore(firstDayOfMonth)) {
-                    allDays.add(Pair(currentDate, false))
-                    currentDate = currentDate.plusDays(1)
-                }
-
-                // Add days from current month
-                while (currentDate.month == month) {
-                    allDays.add(Pair(currentDate, true))
-                    currentDate = currentDate.plusDays(1)
-                }
-
-                // Add days from next month to fill the grid
-                while (allDays.size < numberOfWeeks * 7) {
-                    allDays.add(Pair(currentDate, false))
-                    currentDate = currentDate.plusDays(1)
-                }
-
-                items(allDays.size) { index ->
-                    val (date, isCurrentMonth) = allDays[index]
-                    Box(
-                        modifier = Modifier
-                            .aspectRatio(1f)
-                    ) {
-                        if (isCurrentMonth) {
-                            val tasksForDate = homeViewModel.getTasksForDate(date)
-                            CalendarDay(
-                                date = date,
-                                isSelected = date == selectedDate,
-                                streakCount = streakData[date],
-                                tasks = tasksForDate,
-                                onClick = { onDateSelected(date) }
-                            )
-                        } else {
-                            // Faded text for days outside current month
-                            Text(
-                                text = date.dayOfMonth.toString(),
-                                modifier = Modifier
-                                    .fillMaxSize()
-                                    .alpha(0.3f),
-                                textAlign = TextAlign.Center,
-                                color = MaterialTheme.colorScheme.outlineVariant,
-                                fontSize = 18.sp
-                            )
-                        }
-                    }
-                }
-            }
+            CalendarGrid(
+                days = allDays,
+                selectedDate = selectedDate,
+                onDateSelected = onDateSelected,
+                streakData = streakData,
+                homeViewModel = homeViewModel
+            )
         }
     }
 
@@ -592,7 +518,7 @@ fun CalendarDay(
         ) {
             Text(
                 text = date.dayOfMonth.toString(),
-                fontSize = 18.sp,
+                style = MaterialTheme.typography.bodyLarge,
                 fontWeight = FontWeight.Bold,
                 color = if (isSelected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.inverseSurface
             )
@@ -603,10 +529,10 @@ fun CalendarDay(
                 ) {
                     Text(
                         text = streakCount.toString(),
-                        fontSize = 12.sp,
+                        style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.inverseSurface
                     )
-                    Text(text = "🔥", fontSize = 14.sp)
+                    Text(text = "🔥", style = MaterialTheme.typography.bodyMedium)
                 }
             }
         }
