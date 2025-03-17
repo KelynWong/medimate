@@ -16,6 +16,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
@@ -25,6 +26,7 @@ import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.livedata.observeAsState
 import androidx.compose.runtime.mutableStateOf
@@ -37,6 +39,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.example.medimate.R
 import com.example.medimate.model.DayOfWeek
+import com.example.medimate.ui.home.NotificationHelper.createNotificationChannel
 import java.util.Calendar
 
 @Composable
@@ -86,6 +89,8 @@ fun RemindersScreen(
                 modifier = Modifier.padding(vertical = 16.dp),
             )
         }
+
+        NotificationButton()
 
         val scrollState = rememberScrollState()
         Column(
@@ -180,6 +185,23 @@ fun RemindersScreen(
                 )
             }
         }
+    }
+}
+
+@Composable
+fun NotificationButton() {
+    // Notification test
+    val context = LocalContext.current
+
+    LaunchedEffect(Unit) {
+        createNotificationChannel(context)
+    }
+
+    Button(
+        onClick = { NotificationHelper.sendNotification(context) },
+        modifier = Modifier.padding(16.dp)
+    ) {
+        Text("Send Notification")
     }
 }
 

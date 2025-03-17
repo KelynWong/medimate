@@ -1,4 +1,4 @@
-package com.example.medimate.ui.health
+package com.example.medimate.ui.home
 
 import android.Manifest
 import android.app.NotificationChannel
