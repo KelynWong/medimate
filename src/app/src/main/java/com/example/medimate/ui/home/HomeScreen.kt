@@ -827,7 +827,7 @@ fun TaskDialog(
                             } else {
                                 homeViewModel.addTask(
                                     MedicationTask(
-                                        id = "${selectedTimeOfDay.value}-${selectedDate.value}-new",
+                                        id = "${taskName.value}-${selectedTimeOfDay.value}-${selectedDate.value}",
                                         title = taskName.value,
                                         timeOfDay = selectedTimeOfDay.value,
                                         date = selectedDate.value ?: LocalDate.now(),
