@@ -103,6 +103,7 @@ import java.time.temporal.ChronoUnit
 import java.time.temporal.TemporalAdjusters
 import java.util.Locale
 import kotlin.math.min
+import kotlin.random.Random
 import com.example.medimate.model.DayOfWeek as MyDayOfWeek
 
 @Composable
@@ -564,7 +565,7 @@ fun DateHeader(selectedDate: LocalDate, homeViewModel: HomeViewModel) {
                 if (cameraIntent.resolveActivity(context.packageManager) != null) {
                     cameraLauncher.launch(cameraIntent)
                 } else {
-                    Toast.makeText(context, "Cannot open camera", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(context, context.getString(R.string.toast_camera_error), Toast.LENGTH_SHORT).show()
                 }
             },
             colors = ButtonDefaults.buttonColors(
@@ -1492,6 +1493,7 @@ fun TaskItem(
     onTaskCompleted: (String, Boolean) -> Unit = { _, _ -> },
     homeViewModel: HomeViewModel
 ) {
+    val context = LocalContext.current
     val currentDate = LocalDate.now()
     val isTaskInFuture = task.date.isAfter(currentDate)
 
@@ -1531,7 +1533,13 @@ fun TaskItem(
                 )
                 Checkbox(
                     checked = task.isCompleted,
-                    onCheckedChange = { onTaskCompleted(task.id, it) },
+                    onCheckedChange = {
+                        onTaskCompleted(task.id, it)
+                        if (it) {
+                            val healthPoints = Random.nextInt(1, 6)
+                            Toast.makeText(context, context.getString(R.string.toast_health_points, healthPoints), Toast.LENGTH_SHORT).show()
+                        }
+                    },
                     enabled = !isTaskInFuture
                 )
                 IconButton(onClick = { showEditDialog = true }) {

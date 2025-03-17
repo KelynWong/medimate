@@ -155,5 +155,9 @@
         5. 您的权利
         您有权访问、更正或删除您的个人信息。
     </string>
+
+    <!-- toast boxes -->
+    <string name="toast_health_points">你获得了 %1$d 点健康积分！</string>
+    <string name="toast_camera_error">打开相机时出错！</string>
 </resources>
 

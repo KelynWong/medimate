@@ -155,4 +155,8 @@
         5. Sus Derechos
         Usted tiene derecho a acceder, corregir o eliminar su información personal.
     </string>
+
+    <!-- toast boxes -->
+    <string name="toast_health_points">¡Has ganado %1$d puntos de salud!</string>
+    <string name="toast_camera_error">¡Error al abrir la cámara!</string>
 </resources>

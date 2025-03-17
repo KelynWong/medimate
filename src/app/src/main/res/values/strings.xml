@@ -154,4 +154,8 @@
         5. Your Rights
         You have the right to access, correct, or delete your personal information.
     </string>
+
+    <!-- toast boxes -->
+    <string name="toast_health_points">You\'ve earned %1$d health points!</string>
+    <string name="toast_camera_error">Error opening camera!</string>
 </resources>
