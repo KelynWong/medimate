@@ -1,4 +1,4 @@
-package com.example.medimate.ui.notifications
+package com.example.medimate.ui.health
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -33,7 +33,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.medimate.R
-import com.example.medimate.ui.notifications.NotificationHelper.createNotificationChannel
+import com.example.medimate.ui.health.NotificationHelper.createNotificationChannel
 
 
 @Composable

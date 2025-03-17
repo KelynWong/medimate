@@ -1,4 +1,4 @@
-package com.example.medimate.ui.notifications
+package com.example.medimate.ui.health
 
 import android.os.Build
 import android.os.Bundle
@@ -27,11 +27,10 @@ Add additional screens for flow and CRUD.
 
  */
 
-class NotificationsFragment : Fragment() {
+class HealthFragment : Fragment() {
 
 //    private var notificationsViewModel: NotificationsViewModel
 
-    @RequiresApi(Build.VERSION_CODES.O)
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,

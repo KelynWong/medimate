@@ -1,4 +1,4 @@
-package com.example.medimate.ui.notifications
+package com.example.medimate.ui.health
 
 import android.Manifest
 import android.app.NotificationChannel
@@ -14,17 +14,15 @@ object NotificationHelper {
     private const val CHANNEL_ID = "my_channel_id"
 
     fun createNotificationChannel(context: Context) {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            val channel = NotificationChannel(
-                CHANNEL_ID,
-                "My Channel",
-                NotificationManager.IMPORTANCE_DEFAULT
-            ).apply { description = "Channel for test notifications" }
+        val channel = NotificationChannel(
+            CHANNEL_ID,
+            "My Channel",
+            NotificationManager.IMPORTANCE_DEFAULT
+        ).apply { description = "Channel for test notifications" }
 
-            val notificationManager =
-                context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
-            notificationManager.createNotificationChannel(channel)
-        }
+        val notificationManager =
+            context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
+        notificationManager.createNotificationChannel(channel)
     }
 
     fun sendNotification(context: Context) {

@@ -3,7 +3,7 @@
     <!-- general & navbar -->
     <string name="app_name">MediMate</string>
     <string name="title_chat">ChatBot</string>
-    <string name="title_notifications">Notificaciones</string>
+    <string name="title_health">Salud</string>
     <string name="title_home">Inicio</string>
     <string name="title_achievements">Logros</string>
     <string name="title_social">Social</string>

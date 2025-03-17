@@ -13,9 +13,9 @@
 
     <fragment
         android:id="@+id/navigation_notifications"
-        android:name="com.example.medimate.ui.notifications.NotificationsFragment"
-        android:label="@string/title_notifications"
-        tools:layout="@layout/fragment_notifications" />
+        android:name="com.example.medimate.ui.health.HealthFragment"
+        android:label="@string/title_health"
+        tools:layout="@layout/fragment_health" />
 
     <fragment
         android:id="@+id/navigation_home"

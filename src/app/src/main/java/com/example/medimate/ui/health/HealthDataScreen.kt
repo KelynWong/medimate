@@ -1,4 +1,4 @@
-package com.example.medimate.ui.notifications
+package com.example.medimate.ui.health
 
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
