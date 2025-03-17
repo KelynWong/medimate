@@ -3,6 +3,7 @@ package com.example.medimate.ui.home
 import android.app.TimePickerDialog
 import android.content.Context
 import android.widget.TimePicker
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -81,6 +82,7 @@ fun RemindersScreen(
 
         Row(
             verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.SpaceBetween,
             modifier = Modifier.fillMaxWidth()
         ) {
             Text(
@@ -88,9 +90,8 @@ fun RemindersScreen(
                 style = MaterialTheme.typography.headlineMedium,
                 modifier = Modifier.padding(vertical = 16.dp),
             )
+            ReminderButton(homeViewModel)
         }
-
-        NotificationButton()
 
         val scrollState = rememberScrollState()
         Column(
@@ -189,7 +190,7 @@ fun RemindersScreen(
 }
 
 @Composable
-fun NotificationButton() {
+fun ReminderButton(homeViewModel: HomeViewModel) {
     // Notification test
     val context = LocalContext.current
 
@@ -198,10 +199,9 @@ fun NotificationButton() {
     }
 
     Button(
-        onClick = { NotificationHelper.sendNotification(context) },
-        modifier = Modifier.padding(16.dp)
+        onClick = { NotificationHelper.sendNotification(context, homeViewModel) },
     ) {
-        Text("Send Notification")
+        Text("Remind")
     }
 }
 

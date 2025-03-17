@@ -159,6 +159,11 @@ class HomeViewModel(private val repository: HomeDataRepository, context: Context
         return repository.getTasksForDate(date).values.flatten()
     }
 
+    fun getTasksForDateAndTimePeriod(date: LocalDate, timeOfDay: TimeOfDay): List<MedicationTask> {
+        val tasks = repository.getTasksForDate(date)
+        return tasks[timeOfDay] ?: emptyList()
+    }
+
     fun addTask(task: MedicationTask) {
         repository.addTask(task)
         refreshTasks()
