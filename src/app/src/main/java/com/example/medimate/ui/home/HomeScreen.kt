@@ -626,17 +626,17 @@ fun TaskDialog(
     homeViewModel: HomeViewModel,
     existingTask: MedicationTask? = null
 ) {
-    val taskName = remember { mutableStateOf(existingTask?.title ?: "") }
-    val isRepeatEnabled = remember { mutableStateOf(existingTask?.isRepeating ?: false) }
-    val startDate = remember { mutableStateOf(existingTask?.startDate) }
-    val endDate = remember { mutableStateOf(existingTask?.endDate) }
-    val selectedDate = remember { mutableStateOf(existingTask?.date) }
-    val selectedTimeOfDay = remember { mutableStateOf(existingTask?.timeOfDay ?: TimeOfDay.Morning) }
-    val selectedFrequency = remember { mutableStateOf(existingTask?.frequency ?: Frequency.Daily) }
-    val showDatePicker = remember { mutableStateOf(false) }
-    val showStartDatePicker = remember { mutableStateOf(false) }
-    val showEndDatePicker = remember { mutableStateOf(false) }
-    val customDays = remember { mutableStateOf(existingTask?.customFrequency?.days ?: 2) }
+    // Create a temporary task to manipulate
+    val initialTask = existingTask ?: MedicationTask(
+        id = "",
+        title = "",
+        date = LocalDate.now(),
+        timeOfDay = TimeOfDay.Morning,
+        isRepeating = false
+    )
+
+    // State to track the current task
+    val currentTask = remember { mutableStateOf(initialTask) }
 
     Dialog(onDismissRequest = onDismiss) {
         Surface(
@@ -664,205 +664,51 @@ fun TaskDialog(
 
                 HorizontalDivider(modifier = Modifier.padding(vertical = 8.dp))
 
-                Spacer(modifier = Modifier.height(8.dp))
-
-                // Task name field
-                Text(stringResource(id = R.string.home_task_name))
-                OutlinedTextField(
-                    value = taskName.value,
-                    onValueChange = { taskName.value = it },
-                    modifier = Modifier.fillMaxWidth(),
-                    maxLines = 1,
+                DialogTaskItem(
+                    task = currentTask.value,
+                    onUpdate = { updatedTask ->
+                        currentTask.value = updatedTask
+                    },
+                    showDeleteButton = false
                 )
-
-                Spacer(modifier = Modifier.height(4.dp))
-
-                // Repeat Toggle
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Text(stringResource(id = R.string.home_repeat_task))
-                    Switch(
-                        checked = isRepeatEnabled.value,
-                        onCheckedChange = { isRepeatEnabled.value = it }
-                    )
-                }
-
-                Spacer(modifier = Modifier.height(4.dp))
-
-                // Conditional UI based on Repeat Toggle
-                if (isRepeatEnabled.value) {
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.SpaceBetween
-                    ) {
-                        Column(modifier = Modifier.weight(1f)) {
-                            Text(stringResource(id = R.string.home_start_date))
-                            OutlinedTextField(
-                                value = startDate.value?.toString() ?: "",
-                                onValueChange = {},
-                                readOnly = true,
-                                trailingIcon = {
-                                    IconButton(onClick = { showStartDatePicker.value = true }) {
-                                        Icon(
-                                            Icons.Default.DateRange,
-                                            contentDescription = stringResource(id = R.string.home_select_start_date)
-                                        )
-                                    }
-                                },
-                            )
-                        }
-
-                        Spacer(modifier = Modifier.width(8.dp))
-
-                        Column(modifier = Modifier.weight(1f)) {
-                            Text(stringResource(id = R.string.home_end_date))
-                            OutlinedTextField(
-                                value = endDate.value?.toString() ?: "",
-                                onValueChange = {},
-                                readOnly = true,
-                                trailingIcon = {
-                                    IconButton(onClick = { showEndDatePicker.value = true }) {
-                                        Icon(
-                                            Icons.Default.DateRange,
-                                            contentDescription = stringResource(id = R.string.home_select_end_date)
-                                        )
-                                    }
-                                },
-                            )
-                        }
-                    }
-
-                    Spacer(modifier = Modifier.height(8.dp))
-
-                    // Frequency Dropdown
-                    FrequencySelector(
-                        frequency = selectedFrequency.value,
-                        customDays = customDays.value,
-                        onFrequencyChange = { selectedFrequency.value = it },
-                        onCustomDaysChange = { customDays.value = it }
-                    )
-
-                    Spacer(modifier = Modifier.height(8.dp))
-                } else {
-                    // Single Date Field
-                    Text(stringResource(id = R.string.home_date))
-                    OutlinedTextField(
-                        value = selectedDate.value?.toString() ?: "",
-                        onValueChange = {},
-                        readOnly = true,
-                        trailingIcon = {
-                            IconButton(onClick = { showDatePicker.value = true }) {
-                                Icon(Icons.Default.DateRange, contentDescription = stringResource(id = R.string.home_select_date))
-                            }
-                        },
-                    )
-
-                    Spacer(modifier = Modifier.height(8.dp))
-                }
-
-                // Time of Day Dropdown
-                Text(stringResource(id = R.string.home_time_of_day))
-                var expandedTimeOfDay by remember { mutableStateOf(false) }
-                ExposedDropdownMenuBox(
-                    expanded = expandedTimeOfDay,
-                    onExpandedChange = { expandedTimeOfDay = !expandedTimeOfDay }
-                ) {
-                    OutlinedTextField(
-                        value = TimeOfDay.getDisplayName(selectedTimeOfDay.value),
-                        onValueChange = {},
-                        readOnly = true,
-                        trailingIcon = {
-                            ExposedDropdownMenuDefaults.TrailingIcon(expanded = expandedTimeOfDay)
-                        },
-                        colors = ExposedDropdownMenuDefaults.outlinedTextFieldColors(),
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .menuAnchor(type = MenuAnchorType.PrimaryNotEditable, enabled = true)
-                    )
-
-                    ExposedDropdownMenu(
-                        expanded = expandedTimeOfDay,
-                        onDismissRequest = { expandedTimeOfDay = false }
-                    ) {
-                        TimeOfDay.entries.forEach { timeOfDay ->
-                            DropdownMenuItem(
-                                text = { Text(TimeOfDay.getDisplayName(timeOfDay)) },
-                                onClick = {
-                                    selectedTimeOfDay.value = timeOfDay
-                                    expandedTimeOfDay = false
-                                }
-                            )
-                        }
-                    }
-                }
-
-                Spacer(modifier = Modifier.height(16.dp))
 
                 // Create/Update button
                 Button(
                     onClick = {
+                        val task = currentTask.value
+
                         if (existingTask == null) {
                             // New Task Creation
-                            if (isRepeatEnabled.value) {
+                            if (task.isRepeating) {
                                 homeViewModel.addRepeatedTasks(
-                                    title = taskName.value,
+                                    title = task.title,
                                     description = "",
-                                    startDate = startDate.value ?: LocalDate.now(),
-                                    endDate = endDate.value ?: LocalDate.now(),
-                                    timeOfDay = selectedTimeOfDay.value,
-                                    frequency = selectedFrequency.value,
-                                    customFrequency = if (selectedFrequency.value == Frequency.Custom) CustomFrequency(
-                                        customDays.value
-                                    ) else null
+                                    startDate = task.startDate ?: LocalDate.now(),
+                                    endDate = task.endDate ?: LocalDate.now(),
+                                    timeOfDay = task.timeOfDay,
+                                    frequency = task.frequency ?: Frequency.Daily,
+                                    customFrequency = if (task.frequency == Frequency.Custom) task.customFrequency else null
                                 )
                             } else {
-                                homeViewModel.addTask(
-                                    MedicationTask(
-                                        id = "${taskName.value}-${selectedTimeOfDay.value}-${selectedDate.value}",
-                                        title = taskName.value,
-                                        timeOfDay = selectedTimeOfDay.value,
-                                        date = selectedDate.value ?: LocalDate.now(),
-                                        isRepeating = isRepeatEnabled.value,
-                                        frequency = if (isRepeatEnabled.value) selectedFrequency.value else null,
-                                        customFrequency = if (isRepeatEnabled.value && selectedFrequency.value == Frequency.Custom)
-                                            CustomFrequency(customDays.value) else null,
-                                        startDate = if (isRepeatEnabled.value) startDate.value else null,
-                                        endDate = if (isRepeatEnabled.value) endDate.value else null
-                                    )
-                                )
+                                homeViewModel.addTask(task)
                             }
                         } else {
-                            // Task Update (Single or Repeated)
+                            // Task Update
                             if (existingTask.isRepeating) {
                                 homeViewModel.editRepeatedTasks(
                                     originalTask = existingTask,
-                                    newTitle = taskName.value,
-                                    newStartDate = startDate.value ?: LocalDate.now(),
-                                    newEndDate = endDate.value ?: LocalDate.now(),
-                                    newTimeOfDay = selectedTimeOfDay.value,
-                                    newFrequency = selectedFrequency.value,
-                                    newCustomFrequency = if (selectedFrequency.value == Frequency.Custom) CustomFrequency(
-                                        customDays.value
-                                    ) else null
+                                    newTitle = task.title,
+                                    newStartDate = task.startDate ?: LocalDate.now(),
+                                    newEndDate = task.endDate ?: LocalDate.now(),
+                                    newTimeOfDay = task.timeOfDay,
+                                    newFrequency = task.frequency ?: Frequency.Daily,
+                                    newCustomFrequency = if (task.frequency == Frequency.Custom) task.customFrequency else null
                                 )
                             } else {
-                                val updatedTask = existingTask.copy(
-                                    title = taskName.value,
-                                    timeOfDay = selectedTimeOfDay.value,
-                                    date = selectedDate.value ?: LocalDate.now(),
-                                    isRepeating = isRepeatEnabled.value,
-                                    frequency = if (isRepeatEnabled.value) selectedFrequency.value else null,
-                                    customFrequency = if (isRepeatEnabled.value && selectedFrequency.value == Frequency.Custom)
-                                        CustomFrequency(customDays.value) else null,
-                                    startDate = if (isRepeatEnabled.value) startDate.value else null,
-                                    endDate = if (isRepeatEnabled.value) endDate.value else null
-                                )
-                                homeViewModel.editTask(updatedTask)
+                                homeViewModel.editTask(task)
                             }
                         }
+
                         onTaskSaved()
                         onDismiss()
                     },
@@ -873,33 +719,6 @@ fun TaskDialog(
                 }
             }
         }
-    }
-
-    if (showDatePicker.value) {
-        ShowDatePickerDialog(
-            showDialog = showDatePicker,
-            onDateSelected = { date ->
-                selectedDate.value = date
-            }
-        )
-    }
-
-    if (showStartDatePicker.value) {
-        ShowDatePickerDialog(
-            showDialog = showStartDatePicker,
-            onDateSelected = { date ->
-                startDate.value = date
-            }
-        )
-    }
-
-    if (showEndDatePicker.value) {
-        ShowDatePickerDialog(
-            showDialog = showEndDatePicker,
-            onDateSelected = { date ->
-                endDate.value = date
-            }
-        )
     }
 }
 
@@ -988,6 +807,7 @@ fun RecommendTaskDialog(
                                 )
                             )
                         },
+                        colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.inversePrimary),
                         modifier = Modifier.weight(1f)
                     ) {
                         Text(stringResource(id = R.string.home_add_task))
@@ -1017,6 +837,7 @@ fun RecommendTaskDialog(
                             onTaskSaved()
                             onDismiss()
                         },
+                        colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.inversePrimary),
                         modifier = Modifier.weight(1f)
                     ) {
                         Text(stringResource(id = R.string.home_save_all_tasks))
@@ -1032,7 +853,8 @@ fun RecommendTaskDialog(
 fun DialogTaskItem(
     task: MedicationTask,
     onUpdate: (MedicationTask) -> Unit,
-    onRemove: () -> Unit
+    onRemove: (() -> Unit)? = null,
+    showDeleteButton: Boolean = true
 ) {
     val taskName = remember { mutableStateOf(task.title) }
     val isRepeatEnabled = remember { mutableStateOf(task.isRepeating) }
@@ -1056,8 +878,10 @@ fun DialogTaskItem(
             verticalAlignment = Alignment.CenterVertically
         ) {
             Text(stringResource(id = R.string.home_task_name))
-            IconButton(onClick = onRemove) {
-                Icon(Icons.Default.Delete, contentDescription = stringResource(id = R.string.home_delete_task))
+            if (showDeleteButton && onRemove != null) {
+                IconButton(onClick = onRemove) {
+                    Icon(Icons.Default.Delete, contentDescription = stringResource(id = R.string.home_delete_task))
+                }
             }
         }
         OutlinedTextField(
