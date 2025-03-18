@@ -601,32 +601,30 @@ fun DateHeader(selectedDate: LocalDate, homeViewModel: HomeViewModel) {
     if (showTaskDialog.value) {
         TaskDialog(
             onDismiss = { showTaskDialog.value = false },
-            onTaskSaved = {
-                // Handle new task creation
-                showTaskDialog.value = false
-            },
+            onTaskSaved = { showTaskDialog.value = false },
             homeViewModel = homeViewModel
         )
     }
 
     if (showRecommendedDialog.value) {
-        RecommendTaskDialog(
+        TaskDialog(
             onDismiss = { showRecommendedDialog.value = false },
             onTaskSaved = { showRecommendedDialog.value = false },
-            homeViewModel = homeViewModel
+            homeViewModel = homeViewModel,
+            isRecommendationsMode = true
         )
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun TaskDialog(
     onDismiss: () -> Unit,
     onTaskSaved: () -> Unit,
     homeViewModel: HomeViewModel,
-    existingTask: MedicationTask? = null
+    existingTask: MedicationTask? = null,
+    isRecommendationsMode: Boolean = false
 ) {
-    // Create a temporary task to manipulate
+    // For single task mode
     val initialTask = existingTask ?: MedicationTask(
         id = "",
         title = "",
@@ -634,100 +632,9 @@ fun TaskDialog(
         timeOfDay = TimeOfDay.Morning,
         isRepeating = false
     )
-
-    // State to track the current task
     val currentTask = remember { mutableStateOf(initialTask) }
 
-    Dialog(onDismissRequest = onDismiss) {
-        Surface(
-            shape = RoundedCornerShape(8.dp),
-            color = MaterialTheme.colorScheme.surface,
-            modifier = Modifier
-                .border(1.dp, MaterialTheme.colorScheme.primary, RoundedCornerShape(8.dp)),
-            shadowElevation = 8.dp
-        ) {
-            Column(modifier = Modifier.padding(16.dp)) {
-                // Header
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Text(
-                        text = if (existingTask == null) stringResource(id = R.string.home_create_new_task) else stringResource(id = R.string.home_edit_task),
-                        style = MaterialTheme.typography.titleLarge
-                    )
-                    IconButton(onClick = onDismiss) {
-                        Icon(Icons.Default.Close, contentDescription = stringResource(id = R.string.home_close))
-                    }
-                }
-
-                HorizontalDivider(modifier = Modifier.padding(vertical = 8.dp))
-
-                DialogTaskItem(
-                    task = currentTask.value,
-                    onUpdate = { updatedTask ->
-                        currentTask.value = updatedTask
-                    },
-                    showDeleteButton = false
-                )
-
-                // Create/Update button
-                Button(
-                    onClick = {
-                        val task = currentTask.value
-
-                        if (existingTask == null) {
-                            // New Task Creation
-                            if (task.isRepeating) {
-                                homeViewModel.addRepeatedTasks(
-                                    title = task.title,
-                                    description = "",
-                                    startDate = task.startDate ?: LocalDate.now(),
-                                    endDate = task.endDate ?: LocalDate.now(),
-                                    timeOfDay = task.timeOfDay,
-                                    frequency = task.frequency ?: Frequency.Daily,
-                                    customFrequency = if (task.frequency == Frequency.Custom) task.customFrequency else null
-                                )
-                            } else {
-                                homeViewModel.addTask(task)
-                            }
-                        } else {
-                            // Task Update
-                            if (existingTask.isRepeating) {
-                                homeViewModel.editRepeatedTasks(
-                                    originalTask = existingTask,
-                                    newTitle = task.title,
-                                    newStartDate = task.startDate ?: LocalDate.now(),
-                                    newEndDate = task.endDate ?: LocalDate.now(),
-                                    newTimeOfDay = task.timeOfDay,
-                                    newFrequency = task.frequency ?: Frequency.Daily,
-                                    newCustomFrequency = if (task.frequency == Frequency.Custom) task.customFrequency else null
-                                )
-                            } else {
-                                homeViewModel.editTask(task)
-                            }
-                        }
-
-                        onTaskSaved()
-                        onDismiss()
-                    },
-                    colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.inversePrimary),
-                    modifier = Modifier.fillMaxWidth()
-                ) {
-                    Text(if (existingTask == null) stringResource(id = R.string.home_create_new) else stringResource(id = R.string.home_update_task))
-                }
-            }
-        }
-    }
-}
-
-@Composable
-fun RecommendTaskDialog(
-    onDismiss: () -> Unit,
-    onTaskSaved: () -> Unit,
-    homeViewModel: HomeViewModel
-) {
+    // For recommendations mode
     val tasks = remember { mutableStateListOf<MedicationTask>() }
     val description = remember { mutableStateOf("") }
 
@@ -737,8 +644,15 @@ fun RecommendTaskDialog(
             color = MaterialTheme.colorScheme.surface,
             modifier = Modifier
                 .border(1.dp, MaterialTheme.colorScheme.primary, RoundedCornerShape(8.dp))
-                .fillMaxWidth()
-                .heightIn(max = LocalConfiguration.current.screenHeightDp.dp * 0.8f),
+                .then(
+                    if (isRecommendationsMode) {
+                        Modifier
+                            .fillMaxWidth()
+                            .heightIn(max = LocalConfiguration.current.screenHeightDp.dp * 0.8f)
+                    } else {
+                        Modifier
+                    }
+                ),
             shadowElevation = 8.dp
         ) {
             Column(modifier = Modifier.padding(16.dp)) {
@@ -749,7 +663,11 @@ fun RecommendTaskDialog(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Text(
-                        text = stringResource(id = R.string.home_create_new_tasks),
+                        text = when {
+                            isRecommendationsMode -> stringResource(id = R.string.home_create_new_tasks)
+                            existingTask == null -> stringResource(id = R.string.home_create_new_task)
+                            else -> stringResource(id = R.string.home_edit_task)
+                        },
                         style = MaterialTheme.typography.titleLarge
                     )
                     IconButton(onClick = onDismiss) {
@@ -759,88 +677,145 @@ fun RecommendTaskDialog(
 
                 HorizontalDivider(modifier = Modifier.padding(vertical = 8.dp))
 
-                Spacer(modifier = Modifier.height(8.dp))
+                if (isRecommendationsMode) {
+                    // Recommendations mode content
+                    Spacer(modifier = Modifier.height(8.dp))
 
-                // Summary Description
-                Text(stringResource(id = R.string.home_summary_description))
-                OutlinedTextField(
-                    value = description.value,
-                    onValueChange = { description.value = it },
-                    modifier = Modifier.fillMaxWidth(),
-                    maxLines = 3,
-                )
+                    // Summary Description
+                    Text(stringResource(id = R.string.home_summary_description))
+                    OutlinedTextField(
+                        value = description.value,
+                        onValueChange = { description.value = it },
+                        modifier = Modifier.fillMaxWidth(),
+                        maxLines = 3,
+                    )
 
-                Spacer(modifier = Modifier.height(8.dp))
+                    Spacer(modifier = Modifier.height(8.dp))
 
-                Text(
-                    text = stringResource(id = R.string.home_recommended_tasks),
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .wrapContentHeight(Alignment.CenterVertically)
-                )
+                    Text(
+                        text = stringResource(id = R.string.home_recommended_tasks),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .wrapContentHeight(Alignment.CenterVertically)
+                    )
 
-                // Divider
-                HorizontalDivider(modifier = Modifier.padding(vertical = 8.dp))
+                    HorizontalDivider(modifier = Modifier.padding(vertical = 8.dp))
 
-                LazyColumn(modifier = Modifier.weight(1f, false)) {
-                    itemsIndexed(tasks) { index, task ->
-                        DialogTaskItem(
-                            task = task,
-                            onUpdate = { updatedTask -> tasks[index] = updatedTask },
-                            onRemove = { tasks.removeAt(index) }
-                        )
-                    }
-                }
-
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp) // Optional: Add spacing between buttons
-                ) {
-                    Button(
-                        onClick = {
-                            tasks.add(
-                                MedicationTask(
-                                    id = "",
-                                    title = "",
-                                    timeOfDay = TimeOfDay.Morning,
-                                    date = LocalDate.now()
-                                )
+                    LazyColumn(modifier = Modifier.weight(1f, false)) {
+                        itemsIndexed(tasks) { index, task ->
+                            DialogTaskItem(
+                                task = task,
+                                onUpdate = { updatedTask -> tasks[index] = updatedTask },
+                                onRemove = { tasks.removeAt(index) }
                             )
-                        },
-                        colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.inversePrimary),
-                        modifier = Modifier.weight(1f)
-                    ) {
-                        Text(stringResource(id = R.string.home_add_task))
+                        }
                     }
 
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        Button(
+                            onClick = {
+                                tasks.add(
+                                    MedicationTask(
+                                        id = "",
+                                        title = "",
+                                        timeOfDay = TimeOfDay.Morning,
+                                        date = LocalDate.now()
+                                    )
+                                )
+                            },
+                            colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.inversePrimary),
+                            modifier = Modifier.weight(1f)
+                        ) {
+                            Text(stringResource(id = R.string.home_add_task))
+                        }
+
+                        Button(
+                            onClick = {
+                                tasks.forEach { task ->
+                                    val updatedTask = task.copy(
+                                        id = "${task.timeOfDay.name}-${task.startDate ?: task.date}-${task.title}",
+                                        description = description.value
+                                    )
+                                    if (task.isRepeating) {
+                                        homeViewModel.addRepeatedTasks(
+                                            title = updatedTask.title,
+                                            description = updatedTask.description ?: "",
+                                            startDate = updatedTask.startDate ?: LocalDate.now(),
+                                            endDate = updatedTask.endDate ?: LocalDate.now(),
+                                            timeOfDay = updatedTask.timeOfDay,
+                                            frequency = updatedTask.frequency ?: Frequency.Daily,
+                                            customFrequency = updatedTask.customFrequency
+                                        )
+                                    } else {
+                                        homeViewModel.addTask(updatedTask)
+                                    }
+                                }
+                                onTaskSaved()
+                                onDismiss()
+                            },
+                            colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.inversePrimary),
+                            modifier = Modifier.weight(1f)
+                        ) {
+                            Text(stringResource(id = R.string.home_save_all_tasks))
+                        }
+                    }
+                } else {
+                    // Single task mode content
+                    DialogTaskItem(
+                        task = currentTask.value,
+                        onUpdate = { updatedTask ->
+                            currentTask.value = updatedTask
+                        },
+                        showDeleteButton = false
+                    )
+
+                    // Create/Update button
                     Button(
                         onClick = {
-                            tasks.forEach { task ->
-                                val updatedTask = task.copy(
-                                    id = "${task.timeOfDay.name}-${task.startDate ?: task.date}-${task.title}",
-                                    description = description.value
-                                )
+                            val task = currentTask.value
+
+                            if (existingTask == null) {
+                                // New Task Creation
                                 if (task.isRepeating) {
                                     homeViewModel.addRepeatedTasks(
-                                        title = updatedTask.title,
-                                        description = updatedTask.description ?: "",
-                                        startDate = updatedTask.startDate ?: LocalDate.now(),
-                                        endDate = updatedTask.endDate ?: LocalDate.now(),
-                                        timeOfDay = updatedTask.timeOfDay,
-                                        frequency = updatedTask.frequency ?: Frequency.Daily,
-                                        customFrequency = updatedTask.customFrequency
+                                        title = task.title,
+                                        description = "",
+                                        startDate = task.startDate ?: LocalDate.now(),
+                                        endDate = task.endDate ?: LocalDate.now(),
+                                        timeOfDay = task.timeOfDay,
+                                        frequency = task.frequency ?: Frequency.Daily,
+                                        customFrequency = if (task.frequency == Frequency.Custom) task.customFrequency else null
                                     )
                                 } else {
-                                    homeViewModel.addTask(updatedTask)
+                                    homeViewModel.addTask(task)
+                                }
+                            } else {
+                                // Task Update
+                                if (existingTask.isRepeating) {
+                                    homeViewModel.editRepeatedTasks(
+                                        originalTask = existingTask,
+                                        newTitle = task.title,
+                                        newStartDate = task.startDate ?: LocalDate.now(),
+                                        newEndDate = task.endDate ?: LocalDate.now(),
+                                        newTimeOfDay = task.timeOfDay,
+                                        newFrequency = task.frequency ?: Frequency.Daily,
+                                        newCustomFrequency = if (task.frequency == Frequency.Custom) task.customFrequency else null
+                                    )
+                                } else {
+                                    homeViewModel.editTask(task)
                                 }
                             }
+
                             onTaskSaved()
                             onDismiss()
                         },
                         colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.inversePrimary),
-                        modifier = Modifier.weight(1f)
+                        modifier = Modifier.fillMaxWidth()
                     ) {
-                        Text(stringResource(id = R.string.home_save_all_tasks))
+                        Text(if (existingTask == null) stringResource(id = R.string.home_create_new) else stringResource(id = R.string.home_update_task))
                     }
                 }
             }
@@ -1129,9 +1104,7 @@ fun FrequencySelector(
                     ExposedDropdownMenuDefaults.TrailingIcon(expanded = expanded)
                 },
                 colors = ExposedDropdownMenuDefaults.outlinedTextFieldColors(),
-                modifier = Modifier
-                    .menuAnchor(type = MenuAnchorType.PrimaryNotEditable, enabled = true)
-                    .fillMaxWidth()
+                modifier = Modifier.fillMaxWidth()
             )
 
             ExposedDropdownMenu(
