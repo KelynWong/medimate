@@ -1601,7 +1601,12 @@ fun TaskItem(
                 Button(onClick = { showDeleteDialog = false }) {
                     Text(stringResource(id = R.string.home_cancel))
                 }
-            }
+            },
+            shape = RoundedCornerShape(8.dp),
+            containerColor = MaterialTheme.colorScheme.surface,
+            modifier = Modifier
+                .border(1.dp, MaterialTheme.colorScheme.primary, RoundedCornerShape(8.dp)),
+            tonalElevation = 8.dp
         )
     }
 }
