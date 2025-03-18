@@ -24,6 +24,8 @@ import androidx.compose.material.icons.outlined.Person
 import androidx.compose.material.icons.outlined.Shield
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -142,19 +144,19 @@ fun SettingsScreen(navController: NavController, homeViewModel: HomeViewModel) {
         TextButton(
             onClick = { /* Handle Sign Out */ },
             modifier = Modifier
-                .fillMaxWidth()
-                .background(MaterialTheme.colorScheme.errorContainer)
+                .fillMaxWidth(),
+            colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.errorContainer),
         ) {
             Text(text = stringResource(id = R.string.home_sign_out), color = MaterialTheme.colorScheme.error)
         }
 
-        Spacer(modifier = Modifier.height(8.dp))
+        Spacer(modifier = Modifier.height(4.dp))
 
         TextButton(
             onClick = { /* Handle Delete Account */ },
             modifier = Modifier
-                .fillMaxWidth()
-                .background(MaterialTheme.colorScheme.errorContainer)
+                .fillMaxWidth(),
+            colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.errorContainer),
         ) {
             Text(text = stringResource(id = R.string.home_delete_account), color = MaterialTheme.colorScheme.error)
         }
@@ -222,7 +224,12 @@ fun LanguageSelectionDialog(
 
     AlertDialog(
         onDismissRequest = onDismissRequest,
-        title = { Text(stringResource(id = R.string.home_select_language)) },
+        title = {
+            Column {
+                Text(stringResource(id = R.string.home_select_language))
+                HorizontalDivider(modifier = Modifier.padding(top = 8.dp))
+            }
+        },
         text = {
             Column {
                 languages.forEach { language ->
@@ -241,18 +248,24 @@ fun LanguageSelectionDialog(
                         Text(text = language)
                     }
                 }
+                HorizontalDivider(modifier = Modifier.padding(top = 8.dp))
             }
         },
         confirmButton = {
-            Button(onClick = {
-                onLanguageSelected(selectedLanguage.value)
-                onDismissRequest()
-            }) {
+            Button(
+                onClick = {
+                    onLanguageSelected(selectedLanguage.value)
+                    onDismissRequest()
+                },
+                colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.inversePrimary),) {
                 Text(stringResource(id = R.string.home_ok))
             }
         },
         dismissButton = {
-            Button(onClick = onDismissRequest) {
+            Button(
+                onClick = onDismissRequest,
+                colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.inversePrimary),
+            ) {
                 Text(stringResource(id = R.string.home_cancel))
             }
         },
