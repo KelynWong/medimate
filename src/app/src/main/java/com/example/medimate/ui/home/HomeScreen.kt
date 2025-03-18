@@ -68,6 +68,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberDatePickerState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.livedata.observeAsState
 import androidx.compose.runtime.mutableStateListOf
@@ -875,84 +876,30 @@ fun TaskDialog(
     }
 
     if (showDatePicker.value) {
-        val datePickerState = rememberDatePickerState()
-
-        DatePickerDialog(
-            onDismissRequest = { showDatePicker.value = false },
-            confirmButton = {
-                TextButton(onClick = {
-                    datePickerState.selectedDateMillis?.let {
-                        selectedDate.value = Instant.ofEpochMilli(it)
-                            .atZone(ZoneId.systemDefault())
-                            .toLocalDate()
-                    }
-                    showDatePicker.value = false
-                }) {
-                    Text(stringResource(id = R.string.home_ok))
-                }
-            },
-            dismissButton = {
-                TextButton(onClick = { showDatePicker.value = false }) {
-                    Text(stringResource(id = R.string.home_cancel))
-                }
+        ShowDatePickerDialog(
+            showDialog = showDatePicker,
+            onDateSelected = { date ->
+                selectedDate.value = date
             }
-        ) {
-            DatePicker(state = datePickerState)
-        }
+        )
     }
 
     if (showStartDatePicker.value) {
-        val datePickerState = rememberDatePickerState()
-
-        DatePickerDialog(
-            onDismissRequest = { showStartDatePicker.value = false },
-            confirmButton = {
-                TextButton(onClick = {
-                    datePickerState.selectedDateMillis?.let {
-                        startDate.value = Instant.ofEpochMilli(it)
-                            .atZone(ZoneId.systemDefault())
-                            .toLocalDate()
-                    }
-                    showStartDatePicker.value = false
-                }) {
-                    Text(stringResource(id = R.string.home_ok))
-                }
-            },
-            dismissButton = {
-                TextButton(onClick = { showStartDatePicker.value = false }) {
-                    Text(stringResource(id = R.string.home_cancel))
-                }
+        ShowDatePickerDialog(
+            showDialog = showStartDatePicker,
+            onDateSelected = { date ->
+                startDate.value = date
             }
-        ) {
-            DatePicker(state = datePickerState)
-        }
+        )
     }
 
     if (showEndDatePicker.value) {
-        val datePickerState = rememberDatePickerState()
-
-        DatePickerDialog(
-            onDismissRequest = { showEndDatePicker.value = false },
-            confirmButton = {
-                TextButton(onClick = {
-                    datePickerState.selectedDateMillis?.let {
-                        endDate.value = Instant.ofEpochMilli(it)
-                            .atZone(ZoneId.systemDefault())
-                            .toLocalDate()
-                    }
-                    showEndDatePicker.value = false
-                }) {
-                    Text(stringResource(id = R.string.home_ok))
-                }
-            },
-            dismissButton = {
-                TextButton(onClick = { showEndDatePicker.value = false }) {
-                    Text(stringResource(id = R.string.home_cancel))
-                }
+        ShowDatePickerDialog(
+            showDialog = showEndDatePicker,
+            onDateSelected = { date ->
+                endDate.value = date
             }
-        ) {
-            DatePicker(state = datePickerState)
-        }
+        )
     }
 }
 
@@ -1267,81 +1214,62 @@ fun DialogTaskItem(
     }
 
     if (showDatePicker.value) {
-        val datePickerState = rememberDatePickerState()
-
-        DatePickerDialog(
-            onDismissRequest = { showDatePicker.value = false },
-            confirmButton = {
-                TextButton(onClick = {
-                    datePickerState.selectedDateMillis?.let {
-                        selectedDate.value = Instant.ofEpochMilli(it)
-                            .atZone(ZoneId.systemDefault())
-                            .toLocalDate()
-                        onUpdate(task.copy(date = selectedDate.value))
-                    }
-                    showDatePicker.value = false
-                }) {
-                    Text(stringResource(id = R.string.home_ok))
-                }
-            },
-            dismissButton = {
-                TextButton(onClick = { showDatePicker.value = false }) {
-                    Text(stringResource(id = R.string.home_cancel))
-                }
+        ShowDatePickerDialog(
+            showDialog = showDatePicker,
+            onDateSelected = { date ->
+                selectedDate.value = date
+                onUpdate(task.copy(date = date))
             }
-        ) {
-            DatePicker(state = datePickerState)
-        }
+        )
     }
 
     if (showStartDatePicker.value) {
-        val datePickerState = rememberDatePickerState()
-
-        DatePickerDialog(
-            onDismissRequest = { showStartDatePicker.value = false },
-            confirmButton = {
-                TextButton(onClick = {
-                    datePickerState.selectedDateMillis?.let {
-                        startDate.value = Instant.ofEpochMilli(it)
-                            .atZone(ZoneId.systemDefault())
-                            .toLocalDate()
-                        onUpdate(task.copy(startDate = startDate.value))
-                    }
-                    showStartDatePicker.value = false
-                }) {
-                    Text(stringResource(id = R.string.home_ok))
-                }
-            },
-            dismissButton = {
-                TextButton(onClick = { showStartDatePicker.value = false }) {
-                    Text(stringResource(id = R.string.home_cancel))
-                }
+        ShowDatePickerDialog(
+            showDialog = showStartDatePicker,
+            onDateSelected = { date ->
+                startDate.value = date
+                onUpdate(task.copy(startDate = date))
             }
-        ) {
-            DatePicker(state = datePickerState)
-        }
+        )
     }
 
     if (showEndDatePicker.value) {
+        ShowDatePickerDialog(
+            showDialog = showEndDatePicker,
+            onDateSelected = { date ->
+                endDate.value = date
+                onUpdate(task.copy(endDate = date))
+            }
+        )
+    }
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun ShowDatePickerDialog(
+    showDialog: MutableState<Boolean>,
+    onDateSelected: (LocalDate) -> Unit
+) {
+    if (showDialog.value) {
         val datePickerState = rememberDatePickerState()
 
         DatePickerDialog(
-            onDismissRequest = { showEndDatePicker.value = false },
+            onDismissRequest = { showDialog.value = false },
             confirmButton = {
                 TextButton(onClick = {
                     datePickerState.selectedDateMillis?.let {
-                        endDate.value = Instant.ofEpochMilli(it)
+                        val selectedDate = Instant.ofEpochMilli(it)
                             .atZone(ZoneId.systemDefault())
                             .toLocalDate()
-                        onUpdate(task.copy(endDate = endDate.value))
+                        onDateSelected(selectedDate)
                     }
-                    showEndDatePicker.value = false
+                    showDialog.value = false
                 }) {
                     Text(stringResource(id = R.string.home_ok))
                 }
             },
             dismissButton = {
-                TextButton(onClick = { showEndDatePicker.value = false }) {
+                TextButton(onClick = { showDialog.value = false }) {
                     Text(stringResource(id = R.string.home_cancel))
                 }
             }
