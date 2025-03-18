@@ -623,23 +623,18 @@ fun TaskDialog(
     onDismiss: () -> Unit,
     onTaskSaved: () -> Unit,
     homeViewModel: HomeViewModel,
-    existingTask: MedicationTask? = null  // Optional parameter for editing
+    existingTask: MedicationTask? = null
 ) {
     val taskName = remember { mutableStateOf(existingTask?.title ?: "") }
     val isRepeatEnabled = remember { mutableStateOf(existingTask?.isRepeating ?: false) }
-
     val startDate = remember { mutableStateOf(existingTask?.startDate) }
     val endDate = remember { mutableStateOf(existingTask?.endDate) }
     val selectedDate = remember { mutableStateOf(existingTask?.date) }
-
-    val selectedTimeOfDay =
-        remember { mutableStateOf(existingTask?.timeOfDay ?: TimeOfDay.Morning) }
+    val selectedTimeOfDay = remember { mutableStateOf(existingTask?.timeOfDay ?: TimeOfDay.Morning) }
     val selectedFrequency = remember { mutableStateOf(existingTask?.frequency ?: Frequency.Daily) }
-
     val showDatePicker = remember { mutableStateOf(false) }
     val showStartDatePicker = remember { mutableStateOf(false) }
     val showEndDatePicker = remember { mutableStateOf(false) }
-
     val customDays = remember { mutableStateOf(existingTask?.customFrequency?.days ?: 2) }
 
     Dialog(onDismissRequest = onDismiss) {
@@ -675,10 +670,11 @@ fun TaskDialog(
                 OutlinedTextField(
                     value = taskName.value,
                     onValueChange = { taskName.value = it },
-                    modifier = Modifier.fillMaxWidth()
+                    modifier = Modifier.fillMaxWidth(),
+                    maxLines = 1,
                 )
 
-                Spacer(modifier = Modifier.height(8.dp))
+                Spacer(modifier = Modifier.height(4.dp))
 
                 // Repeat Toggle
                 Row(
@@ -693,7 +689,7 @@ fun TaskDialog(
                     )
                 }
 
-                Spacer(modifier = Modifier.height(8.dp))
+                Spacer(modifier = Modifier.height(4.dp))
 
                 // Conditional UI based on Repeat Toggle
                 if (isRepeatEnabled.value) {
@@ -715,7 +711,6 @@ fun TaskDialog(
                                         )
                                     }
                                 },
-                                modifier = Modifier.fillMaxWidth()
                             )
                         }
 
@@ -735,7 +730,6 @@ fun TaskDialog(
                                         )
                                     }
                                 },
-                                modifier = Modifier.fillMaxWidth()
                             )
                         }
                     }
@@ -763,7 +757,6 @@ fun TaskDialog(
                                 Icon(Icons.Default.DateRange, contentDescription = stringResource(id = R.string.home_select_date))
                             }
                         },
-                        modifier = Modifier.fillMaxWidth()
                     )
 
                     Spacer(modifier = Modifier.height(8.dp))
@@ -1007,7 +1000,8 @@ fun RecommendTaskDialog(
                 OutlinedTextField(
                     value = description.value,
                     onValueChange = { description.value = it },
-                    modifier = Modifier.fillMaxWidth()
+                    modifier = Modifier.fillMaxWidth(),
+                    maxLines = 3,
                 )
 
                 Spacer(modifier = Modifier.height(8.dp))
@@ -1106,8 +1100,6 @@ fun DialogTaskItem(
     val showStartDatePicker = remember { mutableStateOf(false) }
     val showEndDatePicker = remember { mutableStateOf(false) }
 
-
-
     Column(modifier = Modifier
         .fillMaxWidth()
         .padding(vertical = 8.dp)) {
@@ -1127,10 +1119,11 @@ fun DialogTaskItem(
                 taskName.value = it
                 onUpdate(task.copy(title = it))
             },
-            modifier = Modifier.fillMaxWidth()
+            modifier = Modifier.fillMaxWidth(),
+            maxLines = 1,
         )
 
-        Spacer(modifier = Modifier.height(8.dp))
+        Spacer(modifier = Modifier.height(4.dp))
 
         // Repeat Toggle
         Row(
@@ -1148,7 +1141,7 @@ fun DialogTaskItem(
             )
         }
 
-        Spacer(modifier = Modifier.height(8.dp))
+        Spacer(modifier = Modifier.height(4.dp))
 
         // Conditional UI based on Repeat Toggle
         if (isRepeatEnabled.value) {
