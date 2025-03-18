@@ -1,6 +1,12 @@
 package com.example.medimate.data
 
-import com.example.medimate.model.*
+import com.example.medimate.model.CustomFrequency
+import com.example.medimate.model.DayOfWeek
+import com.example.medimate.model.Frequency
+import com.example.medimate.model.MedicationTask
+import com.example.medimate.model.Reminder
+import com.example.medimate.model.TimeOfDay
+import com.example.medimate.model.UserProfile
 import java.time.LocalDate
 
 class HomeDataRepository {
@@ -141,7 +147,6 @@ class HomeDataRepository {
                 timeOfDay = timeOfDay,
                 date = currentDate,
                 isCompleted = false,
-                hasCheckbox = true,
                 isRepeating = true,
                 frequency = frequency,
                 customFrequency = customFrequency,

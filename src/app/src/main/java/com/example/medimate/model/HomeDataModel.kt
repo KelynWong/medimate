@@ -11,7 +11,6 @@ data class MedicationTask(
     val description: String? = null,
     val isCompleted: Boolean = false,
     val timeOfDay: TimeOfDay,
-    val hasCheckbox: Boolean = true,
     val date: LocalDate,
     val isRepeating: Boolean = false,
     val frequency: Frequency? = null,
