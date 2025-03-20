@@ -8,6 +8,11 @@ import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.Crossfade
+import androidx.compose.animation.animateContentSize
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.animateDpAsState
+import androidx.compose.animation.core.spring
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -181,10 +186,20 @@ fun CalendarViewComponent(
     streakData: Map<LocalDate, Int>,
     homeViewModel: HomeViewModel
 ) {
-    when (homeViewModel.selectedView.value) {
-        CalendarView.WEEK -> WeekView(selectedDate, onDateSelected, streakData, homeViewModel)
-        CalendarView.MONTH -> MonthView(selectedDate, onDateSelected, streakData, homeViewModel)
-        CalendarView.YEAR -> YearView(selectedDate, onDateSelected, streakData, homeViewModel)
+    Crossfade(
+        targetState = homeViewModel.selectedView.value,
+        modifier = Modifier.animateContentSize(
+            animationSpec = spring(
+                dampingRatio = Spring.DampingRatioMediumBouncy,
+                stiffness = Spring.StiffnessLow
+            )
+        )
+    ) { view ->
+        when (view) {
+            CalendarView.WEEK -> WeekView(selectedDate, onDateSelected, streakData, homeViewModel)
+            CalendarView.MONTH -> MonthView(selectedDate, onDateSelected, streakData, homeViewModel)
+            CalendarView.YEAR -> YearView(selectedDate, onDateSelected, streakData, homeViewModel)
+        }
     }
 }
 
@@ -790,7 +805,10 @@ fun TaskDialog(
                                         customFrequency = if (task.frequency == Frequency.Custom) task.customFrequency else null
                                     )
                                 } else {
-                                    homeViewModel.addTask(task)
+                                    val newtask = task.copy(
+                                        id = "${task.timeOfDay.name}-${task.startDate ?: task.date}-${task.title}",
+                                    )
+                                    homeViewModel.addTask(newtask)
                                 }
                             } else {
                                 // Task Update
@@ -1222,10 +1240,16 @@ fun TaskItem(
     var deleteAllRepeating by remember { mutableStateOf(false) }
     var isExpanded by remember { mutableStateOf(false) }
 
+    val padding by animateDpAsState(
+        targetValue = if (isExpanded) 6.dp else 4.dp,
+        animationSpec = spring(dampingRatio = Spring.DampingRatioMediumBouncy, stiffness = Spring.StiffnessLow)
+    )
+
     Card(
         modifier = Modifier
             .fillMaxWidth()
             .padding(vertical = 4.dp)
+            .animateContentSize()
             .then(
                 if (task.description.isNullOrEmpty()) Modifier else Modifier.clickable {
                     isExpanded = !isExpanded
@@ -1235,7 +1259,7 @@ fun TaskItem(
             containerColor = if (task.isCompleted) MaterialTheme.colorScheme.inversePrimary else MaterialTheme.colorScheme.surfaceVariant
         )
     ) {
-        Column(modifier = Modifier.padding(8.dp)) {
+        Column(modifier = Modifier.padding(top = padding, start = 8.dp, end = 8.dp, bottom = padding)) {
             Row(
                 verticalAlignment = Alignment.CenterVertically
             ) {
