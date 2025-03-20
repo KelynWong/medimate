@@ -13,6 +13,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.ComposeView
 import androidx.compose.ui.unit.dp
 import androidx.fragment.app.Fragment
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.rememberNavController
+import com.example.medimate.ui.achievements.AchievementScreen
 import com.example.medimate.ui.theme.MediMateTheme
 
 class GameFragment : Fragment() {
@@ -34,7 +38,8 @@ class GameFragment : Fragment() {
                             .fillMaxSize()
                             .padding(bottom = 56.dp)
                     ) {
-                        GashaponScreen()
+                        val navController = rememberNavController()
+                        GashaponScreen(navController)
                     }
                 }
             }

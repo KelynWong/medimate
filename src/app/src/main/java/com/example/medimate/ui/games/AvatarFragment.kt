@@ -13,6 +13,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.ComposeView
 import androidx.compose.ui.unit.dp
 import androidx.fragment.app.Fragment
+import androidx.navigation.compose.rememberNavController
 import com.example.medimate.ui.theme.MediMateTheme
 
 class AvatarFragment : Fragment() {
@@ -33,7 +34,8 @@ class AvatarFragment : Fragment() {
                             .fillMaxSize()
                             .padding(bottom = 56.dp)
                     ) {
-                        AvatarScreen()
+                        val navController = rememberNavController()
+                        AvatarScreen(navController)
                     }
                 }
             }

@@ -44,11 +44,12 @@ class RewardFragment : Fragment() {
                         NavHost(navController, startDestination = "achievements") {
                             composable("achievements") {
                                 RewardsScreen(
+                                    navController,
                                     onRewardHistoryClick = { navController.navigate("rewardhistory") }
                                 )
                             }
                             composable("rewardhistory") {
-                                RewardHistory()
+                                RewardHistory(navController)
                             }
                         }
                     }

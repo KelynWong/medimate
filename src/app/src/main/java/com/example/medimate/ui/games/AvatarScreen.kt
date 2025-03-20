@@ -15,35 +15,58 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.Divider
 import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.VerticalDivider
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.navigation.NavController
+import androidx.navigation.compose.rememberNavController
 import com.example.medimate.R
 import kotlin.math.min
 
 @Composable
-fun AvatarScreen() {
+fun AvatarScreen(navController: NavController) {
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(Color(0xFFD1F1E0))
-            .padding(16.dp),
+            .background(MaterialTheme.colorScheme.primaryContainer)
+    ) {
+        // Top Bar
+        IconButton(onClick = { navController.popBackStack() }) {
+            Icon(
+                Icons.AutoMirrored.Filled.ArrowBack,
+                contentDescription = stringResource(id = R.string.home_back)
+            )
+        }
+        AvatarBody(navController)
+    }
+}
+
+@Composable
+fun AvatarBody(navController: NavController) {
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(MaterialTheme.colorScheme.primaryContainer)
+            .padding(16.dp,0.dp,16.dp,16.dp),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         HeaderSection()
@@ -60,7 +83,8 @@ fun AvatarScreen() {
                     .fillMaxWidth()
                     .padding(top = 200.dp)
                     .align(Alignment.BottomCenter),
-                elevation = CardDefaults.cardElevation(8.dp)
+                elevation = CardDefaults.cardElevation(8.dp),
+                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.background)
             ) {
                 PetStatus()
             }
@@ -83,14 +107,16 @@ fun HeaderSection() {
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Text(text = "My Avatar", fontSize = 24.sp, fontWeight = FontWeight.Bold)
+        Text(text = "My Avatar", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
     }
 }
 
 @Composable
 fun PetStatus() {
     Column(
-        modifier = Modifier.fillMaxWidth().fillMaxHeight(),
+        modifier = Modifier
+            .fillMaxWidth()
+            .fillMaxHeight(),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         Text("Dino", fontSize = 24.sp, fontWeight = FontWeight.Bold)
@@ -116,22 +142,48 @@ fun PetStatus() {
 
 @Composable
 fun PetExperience(progress: Float) {
-    Column (modifier = Modifier.fillMaxWidth().padding(top=80.dp).padding(bottom = 10.dp)) {
-        Text("Dino", fontSize = 30.sp, fontWeight = FontWeight.Bold,textAlign = TextAlign.Center,modifier = Modifier.fillMaxWidth().padding(bottom = 8.dp))
-        Box(modifier = Modifier.fillMaxWidth().height(10.dp).padding(bottom = 5.dp), contentAlignment = Alignment.Center) {
+    Column(modifier = Modifier
+        .fillMaxWidth()
+        .padding(top = 80.dp)
+        .padding(bottom = 10.dp)) {
+        Text(
+            "Dino",
+            style = MaterialTheme.typography.displaySmall,
+            fontWeight = FontWeight.Bold,
+            textAlign = TextAlign.Center,
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(bottom = 8.dp)
+        )
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(10.dp)
+                .padding(bottom = 5.dp),
+            contentAlignment = Alignment.Center
+        ) {
             LinearProgressIndicator(
                 progress = { 0.6f },
-                modifier = Modifier.width(200.dp).height(8.dp),
+                modifier = Modifier
+                    .width(200.dp)
+                    .height(8.dp),
             )
         }
-        Text("EXP 400/10000", fontSize = 12.sp,textAlign = TextAlign.Center,modifier = Modifier.fillMaxWidth())
+        Text(
+            "EXP 400/10000",
+            style = MaterialTheme.typography.labelSmall,
+            textAlign = TextAlign.Center,
+            modifier = Modifier.fillMaxWidth()
+        )
     }
 }
 
 @Composable
 fun PetWeightHeightState() {
     Row(
-        modifier = Modifier.fillMaxWidth().padding(top=8.dp),
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(top = 8.dp),
         horizontalArrangement = Arrangement.SpaceEvenly
     ) {
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
@@ -184,7 +236,7 @@ fun PetLevel() {
 fun PetWord() {
     Text(
         "Please eat your medication on time and I will evolve!!",
-        fontSize = 14.sp,
+
         fontWeight = FontWeight.Bold,
         modifier = Modifier.padding(16.dp)
     )
@@ -193,5 +245,6 @@ fun PetWord() {
 @Preview(showBackground = true)
 @Composable
 fun PreviewAvatar() {
-    AvatarScreen()
+    val navController = rememberNavController()
+    AvatarScreen(navController)
 }

@@ -43,10 +43,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import com.example.medimate.BaseActivity
 import com.example.medimate.R
+import com.example.medimate.ui.achievements.AchievementScreen
 import com.example.medimate.ui.common.InfoDialog
 import com.example.medimate.ui.common.PrivacyDialog
 import com.example.medimate.ui.common.TermsDialog

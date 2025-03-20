@@ -15,51 +15,63 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.navigation.NavController
+import androidx.navigation.compose.rememberNavController
 import com.example.medimate.R
 
 @Composable
-fun GashaponScreen() {
+fun GashaponScreen(navController: NavController) {
     Column(
         modifier = Modifier
-            .fillMaxSize()
-            .background(
-                brush = Brush.verticalGradient(
-                    listOf(
-                        Color(0xFF93D9E7),
-                        Color(0xFF91D5C3),
-                        Color(0xFF90D099),
-                        Color(0xFF527981)
-                    )
-                )
-            )
-            .padding(16.dp),
+            .fillMaxWidth()
+//            .background(MaterialTheme.colorScheme.primaryContainer)
     ) {
-        Row(
-            modifier = Modifier
-                .fillMaxWidth(), // Optional padding from the edge
-            horizontalArrangement = Arrangement.End
-        ) {
-            LikeCounter(100)
+        // Top Bar
+        IconButton(onClick = { navController.popBackStack() }) {
+            Icon(
+                Icons.AutoMirrored.Filled.ArrowBack,
+                contentDescription = stringResource(id = R.string.home_back)
+            )
         }
-        Spacer(modifier = Modifier.height(16.dp))
-        GameScreen()
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+//                .background(
+//                    MaterialTheme.colorScheme.primaryContainer
+//                )
+                .padding(16.dp),
+        ) {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth(), // Optional padding from the edge
+                horizontalArrangement = Arrangement.End
+            ) {
+                LikeCounter(100)
+            }
+            Spacer(modifier = Modifier.height(16.dp))
+            GameScreen()
+        }
     }
 }
 
@@ -67,12 +79,12 @@ fun GashaponScreen() {
 fun LikeCounter(likes: Int) {
     Row(
         modifier = Modifier
-            .border(2.dp, Color.Black, shape = RoundedCornerShape(50))
+            .border(2.dp, MaterialTheme.colorScheme.inverseSurface, shape = RoundedCornerShape(50))
             .padding(horizontal = 16.dp, vertical = 4.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Icon(
-            painter = painterResource(id = R.drawable.ic_trophy_black_24), // Use a heart drawable
+            painter = painterResource(id = R.drawable.heart), // Use a heart drawable
             contentDescription = "Heart",
             tint = Color.Red,
             modifier = Modifier
@@ -83,8 +95,7 @@ fun LikeCounter(likes: Int) {
         Text(
             text = likes.toString(),
             fontWeight = FontWeight.Bold,
-            fontSize = 20.sp,
-            color = Color.Black
+            style = MaterialTheme.typography.bodyLarge
         )
     }
 }
@@ -112,7 +123,7 @@ fun GameScreen() {
             GashaponMachine(vouchers)
             Text(
                 "Try your luck to win incredible prices!",
-                fontSize = 24.sp,
+                style = MaterialTheme.typography.titleLarge,
                 fontWeight = FontWeight.Bold,
                 textAlign = TextAlign.Center,
             )
@@ -138,18 +149,19 @@ fun GashaponMachine(vouchers: List<String> = listOf()) {
     }
 }
 
-val customColor = Color(0xFFA8EFD8)
+@Composable
+fun customColor() = MaterialTheme.colorScheme.primaryContainer
 
 @Composable
 fun TopMachine() {
     Card(
         shape = RoundedCornerShape(topStart = 16.dp, topEnd = 16.dp),
         modifier = Modifier.fillMaxWidth(),
-        colors = CardDefaults.cardColors(containerColor = customColor)
-    ) {
+        colors = CardDefaults.cardColors(containerColor = customColor())
+    ) {1
         Text(
             text = "Gashapon Machine",
-            fontSize = 26.sp, // Increased font size
+            style = MaterialTheme.typography.titleLarge, // Increased font size
             fontWeight = FontWeight.Bold,
             textAlign = TextAlign.Center,
             modifier = Modifier
@@ -175,7 +187,7 @@ fun MiddleMachine(vouchers: List<String> = listOf()) {
         modifier = Modifier
             .fillMaxWidth()
             .height(180.dp), // Increased height
-        colors = CardDefaults.cardColors(containerColor = customColor)
+        colors = CardDefaults.cardColors(containerColor = customColor())
     ) {
         Box(
             modifier = Modifier
@@ -209,7 +221,7 @@ fun BottomMachine() {
         modifier = Modifier
             .fillMaxWidth()
             .height(400.dp), // Increased height
-        colors = CardDefaults.cardColors(containerColor = customColor)
+        colors = CardDefaults.cardColors(containerColor = customColor())
     ) {
         Row(
             modifier = Modifier
@@ -239,7 +251,7 @@ fun BottomMachine() {
             ) {
                 Text(
                     text = "100\nPoints",
-                    fontSize = 20.sp, // Increased font size
+                    style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold,
                     modifier = Modifier
                         .fillMaxWidth()
@@ -289,5 +301,6 @@ fun Voucher(voucherType: String, modifier: Modifier = Modifier) {
 @Preview(showBackground = true)
 @Composable
 fun PreviewGashapon() {
-    GashaponScreen()
+    val navController = rememberNavController()
+    GashaponScreen(navController)
 }

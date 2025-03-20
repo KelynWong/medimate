@@ -54,17 +54,18 @@ class AchievementsFragment : Fragment() {
                             }
                             composable("reward") {
                                 RewardsScreen(
+                                    navController = navController,
                                     onRewardHistoryClick = { navController.navigate("rewardhistory") }
                                 )
                             }
                             composable("rewardhistory") {
-                                RewardHistory()
+                                RewardHistory(navController = navController)
                             }
                             composable("game") {
-                                GashaponScreen()
+                                GashaponScreen(navController = navController)
                             }
                             composable("avatarscreen") {
-                                AvatarScreen()
+                                AvatarScreen(navController = navController)
                             }
                         }
                     }

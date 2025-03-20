@@ -20,15 +20,11 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
-import androidx.compose.material3.Checkbox
-import androidx.compose.material3.Icon
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -39,7 +35,6 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.example.medimate.R
 
 @Composable
@@ -51,7 +46,6 @@ fun AchievementScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(Color(0xFFF5F5F5))
             .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
@@ -77,7 +71,11 @@ fun HeaderSection() {
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Text(text = "Achievement", fontSize = 24.sp, fontWeight = FontWeight.Bold)
+        Text(
+            text = "Achievement",
+            style = MaterialTheme.typography.titleLarge,
+            fontWeight = FontWeight.Bold
+        )
     }
 }
 
@@ -91,7 +89,8 @@ fun ProfileSection(
         shape = RoundedCornerShape(12.dp),
         modifier = Modifier
             .fillMaxWidth()
-            .height(230.dp)
+            .height(230.dp),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)
     ) {
         Row(
             modifier = Modifier.padding(10.dp),
@@ -114,8 +113,12 @@ fun ProfileSection(
                             .align(Alignment.TopCenter)
                     )
                 }
-                Column{
-                    Text(text = "5 Lvl", fontSize = 12.sp, fontWeight = FontWeight.Bold)
+                Column {
+                    Text(
+                        text = "5 Lvl",
+                        style = MaterialTheme.typography.bodySmall,
+                        fontWeight = FontWeight.Bold
+                    )
                     LinearProgressIndicator(
                         progress = { 0.4f },
                         modifier = Modifier
@@ -133,40 +136,46 @@ fun ProfileSection(
             ) {
                 Row(
                     modifier = Modifier
+                        .fillMaxWidth()
                         .weight(1f)
                         .padding(top = 8.dp)
                         .clip(RoundedCornerShape(topStart = 12.dp, topEnd = 12.dp))
-                        .background(Color(0xFFF5F5F5))
+                        .background(MaterialTheme.colorScheme.surfaceContainerLow),
+                    horizontalArrangement = Arrangement.Center
                 ) {
                     Column(
                         modifier = Modifier
-                            .weight(1f)
+
                             .fillMaxHeight()
-                            .padding(top = 8.dp, bottom = 8.dp)
+                            .padding(top = 8.dp, bottom = 8.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally
+
                     ) {
                         Text(
                             text = "2150",
-                            fontSize = 16.sp,
+                            style = MaterialTheme.typography.bodyLarge,
                             fontWeight = FontWeight.Bold,
                             textAlign = TextAlign.Center,
                             modifier = Modifier
-                                .fillMaxWidth()
+
                                 .weight(1f)
                         )
                         Text(
                             text = "Healthpoints",
-                            fontSize = 16.sp,
+                            style = MaterialTheme.typography.bodyLarge,
                             fontWeight = FontWeight.Bold,
                             textAlign = TextAlign.Center,
                             modifier = Modifier
-                                .fillMaxWidth()
+
                                 .weight(1f)
                         )
                     }
-                    Icon(
-                        painter = painterResource(id = R.drawable.ic_trophy_black_24),
+                    Image(
+                        painter = painterResource(id = R.drawable.heart),
                         contentDescription = "Redeem",
-                        modifier = Modifier.fillMaxHeight()
+                        modifier = Modifier
+                            .fillMaxHeight()
+                            .size(40.dp)
                     )
                 }
 
@@ -178,10 +187,16 @@ fun ProfileSection(
                         .fillMaxWidth()
                         .padding(top = 8.dp)
                 ) {
-                    Text(text = "Redeem Reward")
-                    Icon(
-                        painter = painterResource(id = R.drawable.ic_trophy_black_24),
-                        contentDescription = "Redeem"
+                    Text(
+                        text = "Redeem\n Reward ",
+                        style = MaterialTheme.typography.bodyMedium,
+                        fontWeight = FontWeight.Bold
+                    )
+                    Spacer(modifier = Modifier.width(8.dp))
+                    Image(
+                        painter = painterResource(id = R.drawable.reward),
+                        contentDescription = "Redeem",
+                        modifier = Modifier.size(40.dp)
                     )
                 }
                 Button(
@@ -192,10 +207,16 @@ fun ProfileSection(
                         .fillMaxWidth()
                         .padding(top = 8.dp)
                 ) {
-                    Text(text = "Play Games")
-                    Icon(
-                        painter = painterResource(id = R.drawable.ic_trophy_black_24),
-                        contentDescription = "Redeem"
+                    Text(
+                        text = "Play Games",
+                        style = MaterialTheme.typography.bodyMedium,
+                        fontWeight = FontWeight.Bold
+                    )
+                    Spacer(modifier = Modifier.width(8.dp))
+                    Image(
+                        painter = painterResource(id = R.drawable.game),
+                        contentDescription = "Redeem",
+                        modifier = Modifier.size(40.dp)
                     )
                 }
             }
@@ -207,10 +228,16 @@ fun ProfileSection(
 fun BadgesSection() {
     Card(
         shape = RoundedCornerShape(12.dp),
-        modifier = Modifier.fillMaxWidth()
+        modifier = Modifier
+            .fillMaxWidth(),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)
     ) {
         Column(modifier = Modifier.padding(10.dp)) {
-            Text(text = "Badges (12/60)", fontSize = 18.sp, fontWeight = FontWeight.Bold)
+            Text(
+                text = "Badges (12/60)",
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.Bold
+            )
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceEvenly
@@ -220,15 +247,16 @@ fun BadgesSection() {
                         horizontalAlignment = Alignment.CenterHorizontally,
                         modifier = Modifier.padding(3.dp)
                     ) {
-                        Icon(
-                            painter = painterResource(id = R.drawable.ic_trophy_black_24),
+                        val imageID =
+                            if (it == "Early Bird") R.drawable.perfect else if (it == "Punctual Pro") R.drawable.punctual else R.drawable.consistent
+                        Image(
+                            painter = painterResource(id = imageID),
                             contentDescription = it,
-                            modifier = Modifier.size(40.dp)
+                            modifier = Modifier.size(70.dp)
                         )
                         Text(
                             text = it,
-                            fontSize = 14.sp,
-                            color = Color.Gray,
+                            style = MaterialTheme.typography.bodyMedium,
                             maxLines = 2,
                             overflow = TextOverflow.Ellipsis,
                             modifier = Modifier.width(100.dp),
@@ -246,15 +274,18 @@ fun BadgesSection() {
 fun StreakSection() {
     Card(
         shape = RoundedCornerShape(16.dp),
-        modifier = Modifier.fillMaxWidth()
+        modifier = Modifier
+            .fillMaxWidth(),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)
+
     ) {
         Column(
-            modifier = Modifier.padding(16.dp),
+            modifier = Modifier.padding(10.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             Text(
                 text = "Weekly Streak",
-                fontSize = 18.sp,
+                style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.Bold,
                 modifier = Modifier.align(Alignment.Start)
             )
@@ -276,15 +307,17 @@ fun StreakSection() {
                             contentAlignment = Alignment.Center
                         ) {
                             if (completed.contains(day)) {
-                                Icon(
-                                    painter = painterResource(id = R.drawable.ic_launcher_background), // Replace with actual checkmark resource
+                                Image(
+                                    painter = painterResource(id = R.drawable.checked), // Replace with actual checkmark resource
                                     contentDescription = "Completed",
-                                    tint = Color.White
                                 )
                             }
                         }
                         Spacer(modifier = Modifier.height(4.dp))
-                        Text(text = day, fontSize = 12.sp)
+                        Text(
+                            text = day,
+                            style = MaterialTheme.typography.bodyMedium
+                        )
                     }
                 }
             }
@@ -297,10 +330,16 @@ fun StreakSection() {
 fun ChallengesSection() {
     Card(
         shape = RoundedCornerShape(12.dp),
-        modifier = Modifier.fillMaxWidth()
+        modifier = Modifier
+            .fillMaxWidth(),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)
     ) {
-        Column(modifier = Modifier.padding(16.dp)) {
-            Text(text = "Daily Challenges", fontSize = 18.sp, fontWeight = FontWeight.Bold)
+        Column(modifier = Modifier.padding(10.dp)) {
+            Text(
+                text = "Daily Challenges",
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.Bold
+            )
             val challenges = listOf(
                 "Kickstart your day — take all your morning meds like a champ!" to 21,
                 "Stay on track — take your afternoon meds right on time!" to 15,
@@ -311,50 +350,67 @@ fun ChallengesSection() {
                     verticalAlignment = Alignment.CenterVertically,
                     modifier = Modifier
                         .padding(top = 8.dp)
-                        .height(50.dp)
+                        .height(80.dp)
                 ) {
-                    Column(
+                    Row(
                         modifier = Modifier
                             .fillMaxHeight()
                             .weight(0.8f)
+                            .background(
+                                MaterialTheme.colorScheme.surfaceContainerLow,
+                                shape = RoundedCornerShape(12.dp)
+                            )
+                            .clip(RoundedCornerShape(12.dp))
+                            .padding(8.dp)
                     ) {
-                        Text(text = challenge, fontSize = 16.sp)
-                        Box(
+                        Column(
                             modifier = Modifier
-                                .height(20.dp)
-                                .fillMaxWidth()
-                                .padding(end = 10.dp)
-                                .background(Color(0xFF4A7BFE), shape = RoundedCornerShape(20.dp)),
-                            contentAlignment = Alignment.Center
+                                .fillMaxHeight()
+                                .weight(0.8f)
                         ) {
                             Text(
-                                text = "0/1",
-                                color = Color.White,
-                                fontSize = 12.sp,
-                                fontWeight = FontWeight.Bold
+                                text = challenge, style = MaterialTheme.typography.bodyMedium
+                            )
+                            Box(
+                                modifier = Modifier
+                                    .height(14.dp)
+                                    .fillMaxWidth()
+                                    .padding(end = 10.dp)
+                                    .background(
+                                        MaterialTheme.colorScheme.onPrimaryContainer,
+                                        shape = RoundedCornerShape(20.dp)
+                                    ),
+                                contentAlignment = Alignment.Center
+                            ) {
+                                Text(
+                                    text = "0/1",
+                                    color = Color.White,
+                                    style = MaterialTheme.typography.bodySmall,
+                                    fontWeight = FontWeight.Bold,
+                                    modifier = Modifier.fillMaxHeight()
+                                )
+                            }
+                        }
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            modifier = Modifier
+                                .fillMaxHeight()
+                                .weight(0.2f)
+                        ) {
+                            Text(
+                                text = "+$points",
+                                style = MaterialTheme.typography.bodyLarge,
+                                modifier = Modifier.weight(1f)
+                            )
+                            Image(
+                                painter = painterResource(id = R.drawable.heart),
+                                contentDescription = "Heart",
+                                modifier = Modifier
+                                    .weight(1f)
+                                    .fillMaxHeight()
+                                    .align(Alignment.CenterVertically)
                             )
                         }
-                    }
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        modifier = Modifier
-                            .fillMaxHeight()
-                            .weight(0.2f)
-                    ) {
-                        Text(
-                            text = "+$points",
-                            fontSize = 16.sp,
-                            modifier = Modifier.weight(1f)
-                        )
-                        Icon(
-                            painter = painterResource(id = R.drawable.ic_heart),
-                            contentDescription = "Heart",
-                            tint = Color.Red,
-                            modifier = Modifier
-                                .weight(1f)
-                                .fillMaxHeight()
-                                .align(Alignment.CenterVertically)
-                        )
                     }
                 }
             }

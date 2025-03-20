@@ -18,9 +18,13 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -28,127 +32,195 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.navigation.NavController
+import androidx.navigation.compose.rememberNavController
 import com.example.medimate.R
 
 @Composable
-fun RewardHistory() {
+fun RewardHistory(navController: NavController) {
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(Color.White)
-            .padding(16.dp)
+            .background(MaterialTheme.colorScheme.surfaceContainerLow)
     ) {
-        // Header
-        Text(
-            text = "Rewards",
-            fontSize = 24.sp,
-            fontWeight = FontWeight.Bold,
-        )
-
-        Spacer(Modifier.height(16.dp))
-
-        Text(
-            text = "Latest Record",
-            fontSize = 18.sp,
-            fontWeight = FontWeight.Bold,
-        )
-
-        // Points Section
-        Row(
-            modifier = Modifier
-                .fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceEvenly
-        ) {
-            val pointClaimHistory = listOf(
-                "Claim FairPrice eVoucher on 18 Dec 2025",
-                "Claim FairPrice eVoucher on 18 Dec 2025",
-                "Claim FairPrice eVoucher on 18 Dec 2025",
-                "Claim FairPrice eVoucher on 18 Dec 2025"
+        // Top Bar
+        IconButton(onClick = { navController.popBackStack() }) {
+            Icon(
+                Icons.AutoMirrored.Filled.ArrowBack,
+                contentDescription = stringResource(id = R.string.home_back)
             )
-            RecordHistory(pointClaimHistory, Color(0xFFA8DADC), Modifier.weight(0.79f))
-            RewardHistoryButton(Color(0xFFA8DADC), Modifier.weight(0.21f))
         }
-
-        // Catalogue
-        Text(
-            text = "Expiring Soon",
-            fontSize = 18.sp,
-            fontWeight = FontWeight.Bold,
-        )
-
-        // Rewards List
-        val rewardExpiring = mapOf(
-            "$5 FairPrice eVoucher" to 750,
-            "$10 FairPrice eVoucher" to 1500
-        )
         Column(
             modifier = Modifier
-                .verticalScroll(rememberScrollState())
-                .heightIn(max = 300.dp)
+                .fillMaxSize()
+                .padding(16.dp, 0.dp, 16.dp, 16.dp)
         ) {
-            for ((voucher, points) in rewardExpiring) {
-                RewardItemHistory(voucher, points)
+            // Header
+            Text(
+                text = "Rewards",
+                style = MaterialTheme.typography.titleLarge,
+                fontWeight = FontWeight.Bold,
+            )
+
+            Spacer(Modifier.height(16.dp))
+            Text(
+                text = "Latest Record",
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.Bold,
+            )
+            Row(
+                modifier = Modifier.height(110.dp)
+            ) {
+
+                // Points Section
+                Card(
+                    shape = RoundedCornerShape(5.dp, 5.dp, 5.dp, 5.dp),
+                    modifier = Modifier
+                        .weight(0.8f)
+                        .padding(0.dp, 3.dp, 3.dp, 3.dp)
+                ) {
+
+                    Row(
+                        horizontalArrangement = Arrangement.SpaceEvenly,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                    ) {
+                        val pointClaimHistory = listOf(
+                            "Claim FairPrice eVoucher on 18 Dec 2025",
+                            "Claim FairPrice eVoucher on 18 Dec 2025",
+                            "Claim FairPrice eVoucher on 18 Dec 2025",
+                            "Claim FairPrice eVoucher on 18 Dec 2025"
+                        )
+
+
+
+
+                        Column(
+                            modifier = Modifier
+                                .background(MaterialTheme.colorScheme.primaryContainer)
+                                .weight(0.8f)
+                        ) {
+//                            Row(
+//                                modifier = Modifier
+//                                    .fillMaxWidth()
+//                                    .padding(start = 10.dp, top = 5.dp, bottom = 5.dp),
+//                            ) {
+////                                Icon(
+////                                    painter = painterResource(id = R.drawable.ic_trophy_black_24), // Replace with your icon resource
+////                                    contentDescription = "Points Icon",
+////                                    modifier = Modifier.size(20.dp)
+////                                )
+////                                Spacer(modifier = Modifier.width(5.dp))
+////                                Text(
+////                                    text = "Latest Record",
+////                                    fontSize = 18.sp,
+////                                    fontWeight = FontWeight.Bold,
+////                                )
+//                            }
+////                            HorizontalDivider(
+////                                thickness = 2.dp,
+////                                color = Color.Black,
+////                                modifier = Modifier.fillMaxWidth()
+////                            )
+
+                            Column(
+                                modifier = Modifier
+                                    .padding(5.dp, 5.dp, 5.dp, 5.dp)
+                                    .verticalScroll(rememberScrollState()),
+                                verticalArrangement = Arrangement.spacedBy(4.dp) // Add vertical spacing
+
+                            ) {
+                                for (claim in pointClaimHistory) {
+                                    RecordHistory(claim)
+//                                    Spacer(modifier = Modifier.height(2.dp)) // Add vertical spacing
+                                }
+                            }
+                        }
+
+                    }
+                }
+                RewardHistoryButton(Color(0xFFA8DADC), Modifier.weight(0.20f))
+            }
+            Spacer(Modifier.height(16.dp))
+            // Catalogue
+            Text(
+                text = "Expiring Soon",
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.Bold,
+            )
+
+            // Rewards List
+            val rewardExpiring = mapOf(
+                "$5 FairPrice eVoucher" to 750,
+                "$10 Cold Storage eVoucher" to 1500
+            )
+            Column(
+                modifier = Modifier
+                    .verticalScroll(rememberScrollState())
+                    .heightIn(max = 300.dp)
+            ) {
+                for ((voucher, points) in rewardExpiring) {
+                    val imageRes = when {
+                        "FairPrice" in voucher -> R.drawable.fairprice
+                        "Sheng Siong" in voucher -> R.drawable.sheng_siong
+                        "Cold Storage" in voucher -> R.drawable.cold_storage
+                        else -> R.drawable.reward // Optional default case
+                    }
+                    RewardItemHistory(voucher, points, imageRes)
+                }
+            }
+
+            Spacer(Modifier.height(16.dp))
+            Text(
+                text = "Active",
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.Bold,
+            )
+            // Rewards List
+            val rewardActive = mapOf(
+                "$5 FairPrice eVoucher" to 750,
+                "$10 Sheng Siong eVoucher" to 1500
+            )
+            Column(
+                modifier = Modifier
+                    .verticalScroll(rememberScrollState())
+                    .heightIn(max = 300.dp)
+            ) {
+                for ((voucher, points) in rewardActive) {
+                    val imageRes = when {
+                        "FairPrice" in voucher -> R.drawable.fairprice
+                        "Sheng Siong" in voucher -> R.drawable.sheng_siong
+                        "Cold Storage" in voucher -> R.drawable.cold_storage
+                        else -> R.drawable.reward // Optional default case
+                    }
+                    RewardItemHistory(voucher, points, imageRes)
+                }
             }
         }
-
-        Text(
-            text = "Active",
-            fontSize = 18.sp,
-            fontWeight = FontWeight.Bold,
-        )
-        // Rewards List
-        val rewardActive = mapOf(
-            "$5 FairPrice eVoucher" to 750,
-            "$10 FairPrice eVoucher" to 1500
-        )
-        Column(
-            modifier = Modifier
-                .verticalScroll(rememberScrollState())
-                .heightIn(max = 300.dp)
-        ) {
-            for ((voucher, points) in rewardActive) {
-                RewardItemHistory(voucher, points)
-            }
-        }
-
     }
 }
 
 @Composable
-fun RecordHistory(pointClaimHistory: List<String>, color: Color, modifier: Modifier) {
+fun RecordHistory(pointClaim: String) {
     Box(
-        modifier = modifier
-            .height(110.dp)
+        modifier = Modifier
+            .height(30.dp)
             .fillMaxWidth()
-            .padding(0.dp, 3.dp, 3.dp, 8.dp)
-            .clip(RoundedCornerShape(4.dp))
-            .background(color),
+            .clip(RoundedCornerShape(8.dp))
+            .background(MaterialTheme.colorScheme.onPrimary),
+        contentAlignment = Alignment.CenterStart
     ) {
-        Column(
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.Center,
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(start = 2.dp)
-                .verticalScroll(rememberScrollState())
-        ) {
-            for (claim in pointClaimHistory) {
-                Spacer(Modifier.height(5.dp))
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text(
-                        text = "\u2022",
-                        fontSize = 14.sp,
-                        modifier = Modifier.padding(start = 1.dp, end = 5.dp)
-                    ) // Bullet point
-                    Text(text = claim, fontSize = 13.sp)
-                }
-            }
-        }
+        Text(
+            text = pointClaim,
+            style = MaterialTheme.typography.bodyMedium,
+            modifier = Modifier.padding(start = 2.dp)
+        )
     }
 }
 
@@ -158,17 +230,19 @@ fun RewardHistoryButton(color: Color, modifier: Modifier) {
         modifier = modifier
             .height(110.dp)
             .fillMaxWidth()
-            .padding(3.dp, 3.dp, 3.dp, 8.dp)
+            .padding(3.dp, 3.dp, 0.dp, 3.dp)
             .clip(RoundedCornerShape(4.dp))
-            .background(color)
+            .background(MaterialTheme.colorScheme.primaryContainer)
             .clickable { },
     ) {
         Column(
-            modifier = Modifier.fillMaxWidth().padding(top=8.dp),
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(top = 8.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             Icon(
-                painter = painterResource(id = R.drawable.ic_trophy_black_24),
+                painter = painterResource(id = R.drawable.history),
                 contentDescription = "View history",
                 modifier = Modifier
                     .width(50.dp)
@@ -176,7 +250,7 @@ fun RewardHistoryButton(color: Color, modifier: Modifier) {
             )
             Text(
                 text = "View History",
-                fontSize = 13.sp,
+                style = MaterialTheme.typography.bodyMedium,
                 lineHeight = 14.sp,
                 color = Color.Black,
                 textAlign = TextAlign.Center,
@@ -189,25 +263,29 @@ fun RewardHistoryButton(color: Color, modifier: Modifier) {
 
 
 @Composable
-fun RewardItemHistory(voucher: String, points: Int) {
+fun RewardItemHistory(voucher: String, points: Int, logo: Int) {
     Card(
-        colors = CardDefaults.cardColors(containerColor = Color(0xFFA8DADC)),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer),
         modifier = Modifier
             .fillMaxWidth()
-            .padding(0.dp, 8.dp, 8.dp, 8.dp),
+            .padding(0.dp, 8.dp, 0.dp, 8.dp),
         elevation = CardDefaults.cardElevation(defaultElevation = 4.dp)
     ) {
         Row(modifier = Modifier.padding(16.dp)) {
             Image(
-                painter = painterResource(id = R.drawable.ic_trophy_black_24), // Replace with actual image resource
-                contentDescription = "FairPrice Logo",
-                modifier = Modifier.size(50.dp)
+                painter = painterResource(id = logo), // Replace with actual image resource
+                contentDescription = "Logo",
+                modifier = Modifier.size(70.dp)
             )
             Spacer(modifier = Modifier.width(16.dp))
             Column {
-                Text(text = voucher, fontSize = 16.sp, fontWeight = FontWeight.Bold)
+                Text(
+                    text = voucher,
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.Bold
+                )
                 Spacer(modifier = Modifier.height(4.dp))
-                Text(text = "$points Healthpoints", fontSize = 14.sp)
+                Text(text = "$points Healthpoints", style = MaterialTheme.typography.titleSmall)
             }
         }
     }
@@ -216,5 +294,6 @@ fun RewardItemHistory(voucher: String, points: Int) {
 @Preview(showBackground = true)
 @Composable
 fun PreviewRewardHistory() {
-    RewardHistory()
+    val navController = rememberNavController()
+    RewardHistory(navController)
 }

@@ -17,9 +17,13 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -27,26 +31,34 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.navigation.NavController
+import androidx.navigation.compose.rememberNavController
 import com.example.medimate.R
 
 
 @Composable
-fun RewardsScreen(onRewardHistoryClick: () -> Unit) {
+fun RewardsScreen(navController: NavController, onRewardHistoryClick: () -> Unit) {
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(Color.White)
+            .background(MaterialTheme.colorScheme.surfaceContainerLow)
     ) {
+        // Top Bar
+        IconButton(onClick = { navController.popBackStack() }) {
+            Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(id = R.string.home_back))
+        }
+
         // Header
         Text(
             text = "Rewards",
-            fontSize = 24.sp,
+            style = MaterialTheme.typography.titleLarge,
             fontWeight = FontWeight.Bold,
-            modifier = Modifier.padding(16.dp, 16.dp, 16.dp, 8.dp)
+            modifier = Modifier.padding(16.dp, 0.dp, 16.dp, 8.dp)
         )
 
         // Points Section
@@ -56,11 +68,12 @@ fun RewardsScreen(onRewardHistoryClick: () -> Unit) {
                 .padding(8.dp),
             horizontalArrangement = Arrangement.SpaceEvenly
         ) {
-            PointsCard("2150", "My Healthpoints", Color(0xFFA8DADC), Modifier.weight(1f), {})
+            PointsCard("2150", "My Healthpoints",R.drawable.heart, MaterialTheme.colorScheme.primaryContainer, Modifier.weight(1f), {})
             PointsCard(
                 "5",
                 "My Rewards",
-                Color(0xFF457B9D),
+                R.drawable.reward,
+                MaterialTheme.colorScheme.primaryContainer,
                 Modifier.weight(1f),
                 onRewardHistoryClick
             )
@@ -69,7 +82,7 @@ fun RewardsScreen(onRewardHistoryClick: () -> Unit) {
         // Catalogue
         Text(
             text = "Catalogue",
-            fontSize = 20.sp,
+            style = MaterialTheme.typography.titleLarge,
             fontWeight = FontWeight.Bold,
             modifier = Modifier.padding(16.dp, 16.dp, 16.dp, 8.dp)
         )
@@ -77,17 +90,23 @@ fun RewardsScreen(onRewardHistoryClick: () -> Unit) {
         // Rewards List
         val rewardAll = mapOf(
             "$5 FairPrice eVoucher" to 750,
-            "$10 FairPrice eVoucher" to 1500,
-            "$11 FairPrice eVoucher" to 1600,
+            "$10 Sheng Siong eVoucher" to 1500,
+            "$11 Cold Storage eVoucher" to 1600,
             "$12 FairPrice eVoucher" to 1700,
-            "$13 FairPrice eVoucher" to 1800,
-            "$14 FairPrice eVoucher" to 1900,
+            "$13 Cold Storage eVoucher" to 1800,
+            "$14 Sheng Siong eVoucher" to 1900,
             "$15 FairPrice eVoucher" to 2000,
-            "$16 FairPrice eVoucher" to 2100,
+            "$16 Sheng Siong eVoucher" to 2100,
         )
         Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
             for ((voucher, points) in rewardAll) {
-                RewardItem(voucher, points)
+                val imageRes = when {
+                    "FairPrice" in voucher -> R.drawable.fairprice
+                    "Sheng Siong" in voucher -> R.drawable.sheng_siong
+                    "Cold Storage" in voucher -> R.drawable.cold_storage
+                    else -> R.drawable.reward // Optional default case
+                }
+                RewardItem(voucher, points, imageRes)
             }
         }
     }
@@ -97,6 +116,7 @@ fun RewardsScreen(onRewardHistoryClick: () -> Unit) {
 fun PointsCard(
     points: String,
     label: String,
+    icon: Int,
     color: Color,
     modifier: Modifier,
     onClick: () -> Unit
@@ -119,23 +139,23 @@ fun PointsCard(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.Center
             ) {
-                Text(text = points, fontSize = 20.sp, fontWeight = FontWeight.Bold)
+                Text(text = points, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
                 Spacer(modifier = Modifier.width(8.dp))
-                Icon(
-                    painter = painterResource(id = R.drawable.ic_trophy_black_24), // Replace with your icon resource
+                Image(
+                    painter = painterResource(icon), // Replace with your icon resource
                     contentDescription = "Points Icon",
-                    modifier = Modifier.size(24.dp)
+                    modifier = Modifier.size(30.dp)
                 )
             }
-            Text(text = label, fontSize = 14.sp)
+            Text(text = label, style = MaterialTheme.typography.bodyMedium)
         }
     }
 }
 
 @Composable
-fun RewardItem(voucher: String, points: Int) {
+fun RewardItem(voucher: String, points: Int, logo: Int) {
     Card(
-        colors = CardDefaults.cardColors(containerColor = Color(0xFFA8DADC)),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer),
         modifier = Modifier
             .fillMaxWidth()
             .padding(8.dp),
@@ -145,15 +165,15 @@ fun RewardItem(voucher: String, points: Int) {
             .padding(16.dp)
             .height(55.dp)) {
             Image(
-                painter = painterResource(id = R.drawable.ic_trophy_black_24), // Replace with actual image resource
-                contentDescription = "FairPrice Logo",
-                modifier = Modifier.size(50.dp)
+                painter = painterResource(id = logo), // Replace with actual image resource
+                contentDescription = "Logo",
+                modifier = Modifier.size(70.dp)
             )
             Spacer(modifier = Modifier.width(16.dp))
             Column(modifier = Modifier.fillMaxSize()) {
-                Text(text = voucher, fontSize = 16.sp, fontWeight = FontWeight.Bold)
+                Text(text = voucher, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
                 Spacer(modifier = Modifier.height(5.dp))
-                Text(text = "$points Healthpoints", fontSize = 14.sp)
+                Text(text = "$points Healthpoints", style = MaterialTheme.typography.bodyMedium)
             }
         }
     }
@@ -213,5 +233,6 @@ fun StreakSection() {
 @Preview(showBackground = true)
 @Composable
 fun PreviewRewardScreen() {
-    RewardsScreen(onRewardHistoryClick = { })
+    val navController = rememberNavController()
+    RewardsScreen(navController, onRewardHistoryClick = { })
 }
