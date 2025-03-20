@@ -24,6 +24,9 @@ class MainActivity : BaseActivity() {
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
+        overridePendingTransition(R.anim.no_animation, R.anim.no_animation)
+//        overrideActivityTransition(R.anim.no_animation, R.anim.no_animation, R.anim.no_animation)
+
         // Request notification permission at startup
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             requestPermissions(arrayOf(Manifest.permission.POST_NOTIFICATIONS), 0)
