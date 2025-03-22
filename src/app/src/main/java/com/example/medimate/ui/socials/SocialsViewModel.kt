@@ -17,65 +17,22 @@ data class MedicationTask(
 class SocialsViewModel : ViewModel() {
     private val _medicationTasks = MutableStateFlow(
         listOf(
-            // Morning tasks
-            MedicationTask(
-                personName = "Mum",
-                medicationName = "Take Paracetamol",
-                isCompleted = true,
-                timeOfDay = "Morning"
-            ),
-            MedicationTask(
-                personName = "Mum",
-                medicationName = "Take Paracetamol",
-                isCompleted = true,
-                timeOfDay = "Morning"
-            ),
-            MedicationTask(
-                personName = "Mum",
-                medicationName = "Take Paracetamol",
-                isCompleted = false,
-                timeOfDay = "Morning"
-            ),
+            // Morning
+            MedicationTask(personName = "Mum", medicationName = "Take Paracetamol", isCompleted = true, timeOfDay = "Morning"),
+            MedicationTask(personName = "Mum", medicationName = "Take Paracetamol", isCompleted = true, timeOfDay = "Morning"),
+            MedicationTask(personName = "Mum", medicationName = "Take Paracetamol", isCompleted = false, timeOfDay = "Morning"),
 
-            // Afternoon tasks
-            MedicationTask(
-                personName = "Dad",
-                medicationName = "Take Paracetamol",
-                isCompleted = true,
-                timeOfDay = "Afternoon"
-            ),
-            MedicationTask(
-                personName = "Dad",
-                medicationName = "Take Paracetamol",
-                isCompleted = true,
-                timeOfDay = "Afternoon"
-            ),
-            MedicationTask(
-                personName = "Dad",
-                medicationName = "Take Paracetamol",
-                isCompleted = false,
-                timeOfDay = "Afternoon"
-            ),
+            // Afternoon (Dad + NEW Mum task)
+            MedicationTask(personName = "Dad", medicationName = "Take Paracetamol", isCompleted = true, timeOfDay = "Afternoon"),
+            MedicationTask(personName = "Dad", medicationName = "Take Paracetamol", isCompleted = true, timeOfDay = "Afternoon"),
+            MedicationTask(personName = "Dad", medicationName = "Take Paracetamol", isCompleted = false, timeOfDay = "Afternoon"),
+            MedicationTask(personName = "Mum", medicationName = "Take Calcium Supplements", isCompleted = false, timeOfDay = "Afternoon"),
 
-            // Night tasks
-            MedicationTask(
-                personName = "Mum",
-                medicationName = "Take Paracetamol",
-                isCompleted = true,
-                timeOfDay = "Night"
-            ),
-            MedicationTask(
-                personName = "Mum",
-                medicationName = "Take Paracetamol",
-                isCompleted = true,
-                timeOfDay = "Night"
-            ),
-            MedicationTask(
-                personName = "Mum",
-                medicationName = "Take Paracetamol",
-                isCompleted = false,
-                timeOfDay = "Night"
-            )
+            // Night (Mum + NEW Dad task)
+            MedicationTask(personName = "Mum", medicationName = "Take Paracetamol", isCompleted = true, timeOfDay = "Night"),
+            MedicationTask(personName = "Mum", medicationName = "Take Paracetamol", isCompleted = true, timeOfDay = "Night"),
+            MedicationTask(personName = "Mum", medicationName = "Take Paracetamol", isCompleted = false, timeOfDay = "Night"),
+            MedicationTask(personName = "Dad", medicationName = "Use Eye Drops", isCompleted = false, timeOfDay = "Night")
         )
     )
     val medicationTasks: StateFlow<List<MedicationTask>> = _medicationTasks.asStateFlow()
@@ -93,8 +50,13 @@ class SocialsViewModel : ViewModel() {
     }
 
     fun sendReminder(personName: String, timeOfDay: String) {
-        // In a real app, this would send an actual reminder
-        // For now, it just marks the action as done
-        // The UI handles showing the notification
+        // For demo: no actual reminder
+    }
+
+    fun getCompletionPercentage(): Float {
+        val tasks = _medicationTasks.value
+        val total = tasks.size
+        val completed = tasks.count { it.isCompleted }
+        return if (total > 0) completed.toFloat() / total else 0f
     }
 }

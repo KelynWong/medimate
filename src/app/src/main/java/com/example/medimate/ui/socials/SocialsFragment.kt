@@ -18,7 +18,6 @@ class SocialsFragment : Fragment() {
         savedInstanceState: Bundle?
     ): View {
         socialsViewModel = ViewModelProvider(this).get(SocialsViewModel::class.java)
-
         return ComposeView(requireContext()).apply {
             setContent {
                 MaterialTheme {
