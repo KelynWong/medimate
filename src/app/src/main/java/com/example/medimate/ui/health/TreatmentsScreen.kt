@@ -1,7 +1,11 @@
 package com.example.medimate.ui.health
 
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -13,15 +17,24 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ProgressIndicatorDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
@@ -35,22 +48,38 @@ import com.example.medimate.R
 
 @Composable
 fun TreatmentsScreen(onHealthDataClick: () -> Unit) {
-    Column(
+    Box(
         modifier = Modifier
             .fillMaxSize()
             .padding(horizontal = 16.dp, vertical = 8.dp)
     ) {
-        Spacer(Modifier.height(42.dp))
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+        ) {
+            Spacer(Modifier.height(42.dp))
 
-        TreatmentSection()
+            TreatmentSection()
 
-        Spacer(modifier = Modifier.height(32.dp))
+            Spacer(modifier = Modifier.height(32.dp))
 
-        SymptomsSection()
+            SymptomsSection()
 
-        Spacer(modifier = Modifier.height(32.dp))
+            Spacer(modifier = Modifier.height(32.dp))
 
-        ViewHealthDataButton(onHealthDataClick)
+            ViewHealthDataButton(onHealthDataClick)
+        }
+
+        FloatingActionButton(
+            onClick = { /* Edit medication */ },
+            containerColor = MaterialTheme.colorScheme.secondaryContainer,
+            contentColor = MaterialTheme.colorScheme.secondary,
+            modifier = Modifier
+                .align(Alignment.BottomEnd)
+                .padding(bottom = 16.dp) // Adds spacing from screen edges
+        ) {
+            Icon(Icons.Filled.Edit, "Floating action button.")
+        }
     }
 }
 
@@ -67,7 +96,7 @@ fun TreatmentSection() {
     TreatmentItem(
         "Migraine",
         "1 medication",
-        "20 qty remaining",
+        "Started: 1 Jan 2025",
         10,
         12,
         R.drawable.ic_pill,
@@ -76,7 +105,7 @@ fun TreatmentSection() {
     TreatmentItem(
         "Fever",
         "1 medication",
-        "20 qty remaining",
+        "Started: 1 Jan 2025",
         11,
         13,
         R.drawable.ic_thermometer,
@@ -85,7 +114,7 @@ fun TreatmentSection() {
     TreatmentItem(
         "Thyroid disease",
         "2 medication",
-        "20 qty remaining",
+        "Started: 1 Jan 2025",
         5,
         10,
         R.drawable.ic_thyroid,
@@ -97,7 +126,7 @@ fun TreatmentSection() {
 fun TreatmentItem(
     title: String,
     subtitle: String,
-    quantity: String,
+    startDate: String,
     progress: Int,
     total: Int,
     iconRes: Int,
@@ -123,20 +152,46 @@ fun TreatmentItem(
         Column(modifier = Modifier.weight(1f)) {
             Text(title, fontSize = 18.sp, fontWeight = FontWeight.Bold)
             Text(subtitle, fontSize = 12.sp)
-            Text(quantity, fontSize = 12.sp)
+            Text(startDate, fontSize = 12.sp)
         }
 
-        CircularProgressIndicator(
-            progress = { progress / total.toFloat() },
-            color = color,
-            modifier = Modifier.size(30.dp),
-            trackColor = ProgressIndicatorDefaults.circularIndeterminateTrackColor,
-        )
+        AnimatedCircularProgressIndicator(progress = progress, total = total, color = color)
 
         Spacer(modifier = Modifier.width(8.dp))
 
         Text("$progress / $total days", fontSize = 12.sp, color = Color(0xFF606060))
     }
+}
+
+@Composable
+fun AnimatedCircularProgressIndicator(
+    progress: Int,
+    total: Int,
+    color: Color
+) {
+    var animatedProgress by remember { mutableFloatStateOf(0f) }
+
+    // Animate progress when the screen appears
+    val animatedValue by animateFloatAsState(
+        targetValue = animatedProgress,
+        animationSpec = tween(
+            durationMillis = 1000,
+            easing = FastOutSlowInEasing
+        ), // 1-second smooth animation
+        label = "progressAnimation"
+    )
+
+    // Trigger animation when the composable enters the composition
+    LaunchedEffect(progress) {
+        animatedProgress = progress / total.toFloat()
+    }
+
+    CircularProgressIndicator(
+        progress = { animatedValue },
+        color = color,
+        modifier = Modifier.size(30.dp),
+        trackColor = ProgressIndicatorDefaults.circularIndeterminateTrackColor
+    )
 }
 
 @Composable
