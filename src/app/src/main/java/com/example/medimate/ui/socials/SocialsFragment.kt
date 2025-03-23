@@ -11,12 +11,7 @@ import androidx.lifecycle.ViewModelProvider
 
 class SocialsFragment : Fragment() {
     private lateinit var socialsViewModel: SocialsViewModel
-
-    override fun onCreateView(
-        inflater: LayoutInflater,
-        container: ViewGroup?,
-        savedInstanceState: Bundle?
-    ): View {
+    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
         socialsViewModel = ViewModelProvider(this).get(SocialsViewModel::class.java)
         return ComposeView(requireContext()).apply {
             setContent {

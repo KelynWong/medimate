@@ -14,21 +14,18 @@ data class MedicationTask(
     val timeOfDay: String
 )
 
+data class FeedPost(val author: String, val content: String)
+
 class SocialsViewModel : ViewModel() {
     private val _medicationTasks = MutableStateFlow(
         listOf(
-            // Morning
             MedicationTask(personName = "Mum", medicationName = "Take Paracetamol", isCompleted = true, timeOfDay = "Morning"),
             MedicationTask(personName = "Mum", medicationName = "Take Paracetamol", isCompleted = true, timeOfDay = "Morning"),
             MedicationTask(personName = "Mum", medicationName = "Take Paracetamol", isCompleted = false, timeOfDay = "Morning"),
-
-            // Afternoon (Dad + NEW Mum task)
             MedicationTask(personName = "Dad", medicationName = "Take Paracetamol", isCompleted = true, timeOfDay = "Afternoon"),
             MedicationTask(personName = "Dad", medicationName = "Take Paracetamol", isCompleted = true, timeOfDay = "Afternoon"),
             MedicationTask(personName = "Dad", medicationName = "Take Paracetamol", isCompleted = false, timeOfDay = "Afternoon"),
             MedicationTask(personName = "Mum", medicationName = "Take Calcium Supplements", isCompleted = false, timeOfDay = "Afternoon"),
-
-            // Night (Mum + NEW Dad task)
             MedicationTask(personName = "Mum", medicationName = "Take Paracetamol", isCompleted = true, timeOfDay = "Night"),
             MedicationTask(personName = "Mum", medicationName = "Take Paracetamol", isCompleted = true, timeOfDay = "Night"),
             MedicationTask(personName = "Mum", medicationName = "Take Paracetamol", isCompleted = false, timeOfDay = "Night"),
@@ -37,26 +34,24 @@ class SocialsViewModel : ViewModel() {
     )
     val medicationTasks: StateFlow<List<MedicationTask>> = _medicationTasks.asStateFlow()
 
+    private val _feed = MutableStateFlow(listOf(FeedPost("Dad", "Good morning everyone!")))
+    val feed: StateFlow<List<FeedPost>> = _feed.asStateFlow()
+
     fun toggleTask(task: MedicationTask) {
-        _medicationTasks.update { currentTasks ->
-            currentTasks.map { currentTask ->
-                if (currentTask.id == task.id) {
-                    currentTask.copy(isCompleted = !currentTask.isCompleted)
-                } else {
-                    currentTask
-                }
-            }
+        _medicationTasks.update {
+            it.map { t -> if (t.id == task.id) t.copy(isCompleted = !t.isCompleted) else t }
         }
     }
 
-    fun sendReminder(personName: String, timeOfDay: String) {
-        // For demo: no actual reminder
-    }
+    fun sendReminder(personName: String, timeOfDay: String) {}
 
     fun getCompletionPercentage(): Float {
-        val tasks = _medicationTasks.value
-        val total = tasks.size
-        val completed = tasks.count { it.isCompleted }
+        val total = _medicationTasks.value.size
+        val completed = _medicationTasks.value.count { it.isCompleted }
         return if (total > 0) completed.toFloat() / total else 0f
+    }
+
+    fun addPost(author: String, content: String) {
+        _feed.update { old -> old + FeedPost(author, content) }
     }
 }
