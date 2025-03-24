@@ -106,7 +106,7 @@ fun FilterByDate() {
             "Filter by",
             fontWeight = FontWeight.Bold,
             fontSize = 16.sp,
-            color = Color(0xFF2563EB)
+            color = MaterialTheme.colorScheme.primary
         )
 
         Spacer(modifier = Modifier.height(8.dp))

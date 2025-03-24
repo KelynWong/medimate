@@ -2,6 +2,7 @@ package com.example.medimate.ui.health
 
 import LocalExtendedColorScheme
 import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Image
@@ -22,6 +23,8 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Done
 import androidx.compose.material.icons.filled.Edit
+import androidx.compose.material.icons.filled.KeyboardArrowDown
+import androidx.compose.material.icons.filled.KeyboardArrowUp
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
@@ -31,6 +34,7 @@ import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ProgressIndicatorDefaults
 import androidx.compose.material3.Text
@@ -217,6 +221,15 @@ fun AnimatedCircularProgressIndicator(
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun SymptomsSection() {
+    var isExpanded by remember { mutableStateOf(false) }
+
+    // Animate card height smoothly
+    val cardHeight by animateDpAsState(
+        targetValue = if (isExpanded) 150.dp else 100.dp,
+        animationSpec = tween(durationMillis = 300, easing = FastOutSlowInEasing),
+        label = "cardHeightAnimation"
+    )
+
     Column {
         Text(
             "Symptoms",
@@ -227,20 +240,30 @@ fun SymptomsSection() {
 
         Spacer(modifier = Modifier.height(8.dp))
 
+        // Collapsable card
         Card(
             colors = CardDefaults.cardColors(
                 containerColor = Color.White,
             ),
             modifier = Modifier
-                .size(width = 390.dp, height = 100.dp)
+                .size(width = 390.dp, height = cardHeight)
         ) {
-            Text(
-                "How are you feeling today?",
-                fontSize = 14.sp,
-                color = MaterialTheme.colorScheme.primary,
-                modifier = Modifier
-                    .padding(8.dp)
-            )
+            Row {
+                Text(
+                    "How are you feeling today?",
+                    fontSize = 14.sp,
+                    color = MaterialTheme.colorScheme.primary,
+                    modifier = Modifier
+                        .padding(8.dp)
+                )
+
+                IconButton(onClick = { isExpanded = !isExpanded }) {
+                    Icon(
+                        imageVector = if (isExpanded) Icons.Default.KeyboardArrowUp else Icons.Default.KeyboardArrowDown,
+                        contentDescription = "Expand/Collapse"
+                    )
+                }
+            }
 
             FlowRow(
                 modifier = Modifier.fillMaxWidth(),
