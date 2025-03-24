@@ -1,14 +1,16 @@
 package com.example.medimate.ui.theme
 
-import android.content.Context
 import ExtendedColorScheme
 import LocalExtendedColorScheme
+import android.content.Context
+import android.os.Build
+import androidx.annotation.RequiresApi
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
-import androidx.compose.material3.lightColorScheme
 import androidx.compose.material3.dynamicDarkColorScheme
 import androidx.compose.material3.dynamicLightColorScheme
+import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 
@@ -324,6 +326,7 @@ fun highContrastDarkExtendedColorScheme(): ExtendedColorScheme {
     )
 }
 
+@RequiresApi(Build.VERSION_CODES.S)
 fun dynamicDarkExtendedColorScheme(context: Context): ExtendedColorScheme {
     val base = dynamicDarkColorScheme(context)
     return ExtendedColorScheme(
@@ -340,6 +343,7 @@ fun dynamicDarkExtendedColorScheme(context: Context): ExtendedColorScheme {
     )
 }
 
+@RequiresApi(Build.VERSION_CODES.S)
 fun dynamicLightExtendedColorScheme(context: Context): ExtendedColorScheme {
     val base = dynamicLightColorScheme(context)
     return ExtendedColorScheme(
@@ -356,10 +360,11 @@ fun dynamicLightExtendedColorScheme(context: Context): ExtendedColorScheme {
     )
 }
 
+@RequiresApi(Build.VERSION_CODES.S)
 @Composable
 fun MediMateTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
-    dynamicColor: Boolean = false,
+    dynamicColor: Boolean = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S,
     contrastLevel: ContrastLevel = ContrastLevel.NORMAL,
     context: Context,
     content: @Composable () -> Unit
