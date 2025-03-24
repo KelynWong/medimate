@@ -2,7 +2,6 @@ package com.example.medimate.ui.health
 
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -19,8 +18,10 @@ import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -45,40 +46,16 @@ fun HealthDataScreen(onBackClick: () -> Unit, onHistoryClick: () -> Unit) {
             .fillMaxSize()
             .padding(16.dp)
     ) {
-        Spacer(modifier = Modifier.height(16.dp))
+        Spacer(modifier = Modifier.height(8.dp))
 
         IconButton(onClick = onBackClick) {
             Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
         }
 
         Text(
-            "Health Data",
-            fontSize = 32.sp,
-            fontWeight = FontWeight.Bold,
-            color = Color(0xFF3B82F6)
+            "Health Data By Week",
+            style = MaterialTheme.typography.headlineMedium
         )
-
-        Spacer(modifier = Modifier.height(8.dp))
-
-        // Time Period Tabs
-        Row(
-            modifier = Modifier.padding(vertical = 16.dp),
-            horizontalArrangement = Arrangement.spacedBy(8.dp)
-        ) {
-            listOf("This week", "This month", "This year").forEach { period ->
-                Text(
-                    text = period,
-                    modifier = Modifier
-                        .clip(RoundedCornerShape(20.dp))
-                        .background(
-                            if (period == "This week") Color(0xFFA8E1F0)
-                            else Color.Transparent
-                        )
-                        .padding(horizontal = 16.dp, vertical = 8.dp),
-                    color = if (period == "This week") Color.Black else Color.Gray
-                )
-            }
-        }
 
         Spacer(modifier = Modifier.height(16.dp))
 
@@ -86,8 +63,8 @@ fun HealthDataScreen(onBackClick: () -> Unit, onHistoryClick: () -> Unit) {
             title = "Medication adherence",
             subtitle = "Comparison by week",
             icon = R.drawable.ic_graph, // Replace with actual resource ID
-            lineColor = Color(0xFF3B82F6),
-            fillColor = Color(0xFF3B82F6).copy(alpha = 0.2f),
+            lineColor = MaterialTheme.colorScheme.primary,
+            fillColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.2f),
             dataPoints = listOf(3, 6, 5, 8, 7, 9, 10),
             infoBoxText = "100% completion for 5 days this week!"
         )
@@ -98,8 +75,8 @@ fun HealthDataScreen(onBackClick: () -> Unit, onHistoryClick: () -> Unit) {
             title = "Average Heart Rate",
             subtitle = "Comparison by week",
             icon = R.drawable.ic_heart, // Replace with actual resource ID
-            lineColor = Color(0xFF60A5FA),
-            fillColor = Color(0xFF60A5FA).copy(alpha = 0.2f),
+            lineColor = MaterialTheme.colorScheme.primary,
+            fillColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.2f),
             dataPoints = listOf(4, 7, 6, 9, 8, 10, 11),
             infoBoxText = "60 bpm"
         )
@@ -121,6 +98,9 @@ fun GraphCard(
     infoBoxText: String
 ) {
     Card(
+        colors = CardDefaults.cardColors(
+            containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
+        ),
         modifier = Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(16.dp)),
@@ -215,7 +195,7 @@ fun LineChart(dataPoints: List<Int>, lineColor: Color, fillColor: Color) {
 fun InfoBox(text: String) {
     Box(
         modifier = Modifier
-            .background(Color(0xFFF1F5F9), shape = RoundedCornerShape(12.dp))
+            .background(Color.White, shape = RoundedCornerShape(12.dp))
             .padding(horizontal = 10.dp, vertical = 6.dp),
         contentAlignment = Alignment.Center
     ) {
@@ -225,15 +205,14 @@ fun InfoBox(text: String) {
 
 @Composable
 fun HistoryButton(onHistoryClick: () -> Unit) {
-
     Button(
         modifier = Modifier
             .fillMaxWidth()
             .background(
                 brush = Brush.horizontalGradient(
                     colors = listOf(
+                        MaterialTheme.colorScheme.primary,
                         Color.White,
-                        Color(0xFF8DAFEC),
                     )
                 ), shape = ButtonDefaults.shape
             )
@@ -241,6 +220,6 @@ fun HistoryButton(onHistoryClick: () -> Unit) {
         onClick = onHistoryClick,
         colors = ButtonDefaults.buttonColors(containerColor = Color.Transparent)
     ) {
-        Text("View Health History", fontSize = 16.sp, color = Color(0xFF5169F1))
+        Text("View Health History", fontSize = 18.sp, color = Color.White)
     }
 }

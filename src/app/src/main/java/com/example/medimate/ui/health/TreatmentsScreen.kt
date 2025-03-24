@@ -1,5 +1,6 @@
 package com.example.medimate.ui.health
 
+import LocalExtendedColorScheme
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
@@ -50,6 +51,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.medimate.R
 
+// LocalExtendedColorScheme.current.cyanGreen
 
 @Composable
 fun TreatmentsScreen(onHealthDataClick: () -> Unit) {
@@ -62,7 +64,14 @@ fun TreatmentsScreen(onHealthDataClick: () -> Unit) {
             modifier = Modifier
                 .fillMaxSize()
         ) {
-            Spacer(Modifier.height(16.dp))
+            Spacer(Modifier.height(8.dp))
+
+            Text(
+                "Health",
+                style = MaterialTheme.typography.headlineMedium
+            )
+
+            Spacer(modifier = Modifier.height(16.dp))
 
             TreatmentSection()
 
@@ -90,11 +99,13 @@ fun TreatmentsScreen(onHealthDataClick: () -> Unit) {
 
 @Composable
 fun TreatmentSection() {
-    Text("Health", fontSize = 36.sp, color = Color(0xFF3B82F6))
 
-    Spacer(modifier = Modifier.height(60.dp))
-
-    Text("Medication", color = Color(0xFF5169F1), fontSize = 21.sp)
+    Text(
+        "Medication",
+        color = MaterialTheme.colorScheme.primary,
+        fontSize = 21.sp,
+        fontWeight = FontWeight.Bold
+    )
 
     Spacer(modifier = Modifier.height(32.dp))
 
@@ -105,7 +116,7 @@ fun TreatmentSection() {
         10,
         12,
         R.drawable.ic_pill,
-        Color(0xFF34D399)
+        LocalExtendedColorScheme.current.cyanGreen
     )
     TreatmentItem(
         "Fever",
@@ -114,7 +125,7 @@ fun TreatmentSection() {
         11,
         13,
         R.drawable.ic_thermometer,
-        Color(0xFF8B5CF6)
+        LocalExtendedColorScheme.current.purple
     )
     TreatmentItem(
         "Thyroid disease",
@@ -123,7 +134,7 @@ fun TreatmentSection() {
         5,
         10,
         R.drawable.ic_thyroid,
-        Color(0xFFEC6B56)
+        LocalExtendedColorScheme.current.orange
     )
 }
 
@@ -164,7 +175,11 @@ fun TreatmentItem(
 
         Spacer(modifier = Modifier.width(8.dp))
 
-        Text("$progress / $total days", fontSize = 12.sp, color = Color(0xFF606060))
+        Text(
+            "$progress / $total days",
+            fontSize = 12.sp,
+            color = MaterialTheme.colorScheme.outline,
+        )
     }
 }
 
@@ -203,7 +218,12 @@ fun AnimatedCircularProgressIndicator(
 @Composable
 fun SymptomsSection() {
     Column {
-        Text("Symptoms", color = Color(0xFF5169F1), fontSize = 21.sp)
+        Text(
+            "Symptoms",
+            color = MaterialTheme.colorScheme.primary,
+            fontSize = 21.sp,
+            fontWeight = FontWeight.Bold
+        )
 
         Spacer(modifier = Modifier.height(8.dp))
 
@@ -217,7 +237,7 @@ fun SymptomsSection() {
             Text(
                 "How are you feeling today?",
                 fontSize = 14.sp,
-                color = Color(0xFF5169F1),
+                color = MaterialTheme.colorScheme.primary,
                 modifier = Modifier
                     .padding(8.dp)
             )
@@ -225,7 +245,6 @@ fun SymptomsSection() {
             FlowRow(
                 modifier = Modifier.fillMaxWidth(),
 //                horizontalArrangement = Arrangement.spacedBy(8.dp),
-
             ) {
                 SymptomChip("Headache", R.drawable.ic_headache)
                 SymptomChip("Nausea", R.drawable.ic_nausea)
@@ -264,13 +283,6 @@ fun SymptomChip(label: String, iconRes: Int) {
         } else {
             null
         },
-        colors = FilterChipDefaults.filterChipColors(
-//            containerColor = color, // Light Blue when unselected
-//            labelColor = Color(0xFF1976D2), // Dark Blue text when unselected
-//            selectedContainerColor = Color(0xFF1976D2), // Dark Blue when selected
-//            selectedLabelColor = Color.White, // White text when selected
-//            iconColor = Color.White
-        ),
         modifier = Modifier.padding(start = 8.dp)
     )
 }
@@ -284,8 +296,8 @@ fun ViewHealthDataButton(onHealthDataClick: () -> Unit) {
             .background(
                 brush = Brush.horizontalGradient(
                     colors = listOf(
+                        MaterialTheme.colorScheme.primary,
                         Color.White,
-                        Color(0xFF8DAFEC),
                     )
                 ), shape = ButtonDefaults.shape
             )
@@ -293,6 +305,6 @@ fun ViewHealthDataButton(onHealthDataClick: () -> Unit) {
         onClick = onHealthDataClick,
         colors = ButtonDefaults.buttonColors(containerColor = Color.Transparent)
     ) {
-        Text("View Health Data", fontSize = 16.sp, color = Color(0xFF5169F1))
+        Text("View Health Data", fontSize = 18.sp, color = Color.White)
     }
 }

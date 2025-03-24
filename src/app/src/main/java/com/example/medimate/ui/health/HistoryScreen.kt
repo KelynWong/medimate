@@ -19,8 +19,10 @@ import androidx.compose.material.icons.filled.Share
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -35,7 +37,6 @@ fun HistoryScreen(onBackClick: () -> Unit) {
         modifier = Modifier
             .fillMaxSize()
             .padding(16.dp)
-            .verticalScroll(rememberScrollState())
     ) {
         Spacer(modifier = Modifier.height(16.dp))
 
@@ -43,15 +44,17 @@ fun HistoryScreen(onBackClick: () -> Unit) {
             Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
         }
 
-        Text(
-            "Health History",
-            fontSize = 32.sp,
-            fontWeight = FontWeight.Bold,
-            color = Color(0xFF3B82F6)
-        )
+        Row {
+            Text(
+                "Health History",
+                style = MaterialTheme.typography.headlineMedium
+            )
 
-        IconButton(onClick = { /* Handle share action */ }) {
-            Icon(Icons.Default.Share, contentDescription = "Share")
+            Spacer(modifier = Modifier.height(16.dp))
+
+            IconButton(onClick = { /* Handle share action */ }) {
+                Icon(Icons.Default.Share, contentDescription = "Share")
+            }
         }
 
         Spacer(modifier = Modifier.height(16.dp))
@@ -60,35 +63,39 @@ fun HistoryScreen(onBackClick: () -> Unit) {
 
         Spacer(modifier = Modifier.height(16.dp))
 
-        HistoryCard(
-            title = "Today",
-            medications = listOf("Paracetamol (on time)", "Levothyroxine (on time)"),
-            symptoms = listOf("Headache", "Nausea")
-        )
+        Column(
+            modifier = Modifier.verticalScroll(rememberScrollState())
+        ) {
+            HistoryCard(
+                title = "Today",
+                medications = listOf("Paracetamol (on time)", "Levothyroxine (on time)"),
+                symptoms = listOf("Headache", "Nausea")
+            )
 
-        Spacer(modifier = Modifier.height(12.dp))
+            Spacer(modifier = Modifier.height(12.dp))
 
-        HistoryCard(
-            title = "Fri, 2 July 2024",
-            medications = listOf("Paracetamol (on time)", "Levothyroxine (on time)"),
-            symptoms = listOf("Headache", "Nausea")
-        )
+            HistoryCard(
+                title = "Fri, 2 July 2024",
+                medications = listOf("Paracetamol (on time)", "Levothyroxine (on time)"),
+                symptoms = listOf("Headache", "Nausea")
+            )
 
-        Spacer(modifier = Modifier.height(16.dp))
+            Spacer(modifier = Modifier.height(16.dp))
 
-        HistoryCard(
-            title = "Today",
-            medications = listOf("Paracetamol (on time)", "Levothyroxine (on time)"),
-            symptoms = listOf("Headache", "Nausea")
-        )
+            HistoryCard(
+                title = "Today",
+                medications = listOf("Paracetamol (on time)", "Levothyroxine (on time)"),
+                symptoms = listOf("Headache", "Nausea")
+            )
 
-        Spacer(modifier = Modifier.height(12.dp))
+            Spacer(modifier = Modifier.height(12.dp))
 
-        HistoryCard(
-            title = "Fri, 2 July 2024",
-            medications = listOf("Paracetamol (on time)", "Levothyroxine (on time)"),
-            symptoms = listOf("Headache", "Nausea")
-        )
+            HistoryCard(
+                title = "Fri, 2 July 2024",
+                medications = listOf("Paracetamol (on time)", "Levothyroxine (on time)"),
+                symptoms = listOf("Headache", "Nausea")
+            )
+        }
     }
 }
 
@@ -119,7 +126,7 @@ fun FilterByDate() {
 fun DatePickerButton(date: String) {
     Button(
         onClick = { /* Handle date picker */ },
-        colors = ButtonDefaults.buttonColors(Color(0xFFF1F5F9)),
+        colors = ButtonDefaults.buttonColors(MaterialTheme.colorScheme.surfaceContainer),
     ) {
         Icon(Icons.Default.CalendarToday, contentDescription = "Calendar", tint = Color(0xFF2563EB))
         Spacer(modifier = Modifier.width(6.dp))
@@ -130,6 +137,9 @@ fun DatePickerButton(date: String) {
 @Composable
 fun HistoryCard(title: String, medications: List<String>, symptoms: List<String>) {
     Card(
+        colors = CardDefaults.cardColors(
+            containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
+        ),
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(16.dp),
 //        elevation = 4
@@ -141,7 +151,12 @@ fun HistoryCard(title: String, medications: List<String>, symptoms: List<String>
 
             Text("Medication taken:", fontWeight = FontWeight.SemiBold, fontSize = 14.sp)
             medications.forEach {
-                Text(it, fontSize = 14.sp, fontWeight = FontWeight.Bold, color = Color(0xFF6B46C1))
+                Text(
+                    it,
+                    fontSize = 14.sp,
+                    fontWeight = FontWeight.Bold,
+                    color = MaterialTheme.colorScheme.primary
+                )
             }
 
             Spacer(modifier = Modifier.height(8.dp))
