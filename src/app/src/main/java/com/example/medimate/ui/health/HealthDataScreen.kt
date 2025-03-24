@@ -58,7 +58,7 @@ fun HealthDataScreen(onBackClick: () -> Unit, onHistoryClick: () -> Unit) {
             color = Color(0xFF3B82F6)
         )
 
-        Spacer(modifier = Modifier.height(16.dp))
+        Spacer(modifier = Modifier.height(8.dp))
 
         // Time Period Tabs
         Row(

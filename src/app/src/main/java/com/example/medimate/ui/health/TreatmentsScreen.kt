@@ -7,6 +7,8 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -16,14 +18,16 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Done
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -33,6 +37,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -57,15 +62,15 @@ fun TreatmentsScreen(onHealthDataClick: () -> Unit) {
             modifier = Modifier
                 .fillMaxSize()
         ) {
-            Spacer(Modifier.height(42.dp))
+            Spacer(Modifier.height(16.dp))
 
             TreatmentSection()
 
-            Spacer(modifier = Modifier.height(32.dp))
+            Spacer(modifier = Modifier.height(16.dp))
 
             SymptomsSection()
 
-            Spacer(modifier = Modifier.height(32.dp))
+            Spacer(modifier = Modifier.height(16.dp))
 
             ViewHealthDataButton(onHealthDataClick)
         }
@@ -194,6 +199,7 @@ fun AnimatedCircularProgressIndicator(
     )
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun SymptomsSection() {
     Column {
@@ -216,31 +222,57 @@ fun SymptomsSection() {
                     .padding(8.dp)
             )
 
-            Row {
-                SymptomChip("Headache", R.drawable.ic_headache, Color(0xFF00BCD4))
-                Spacer(modifier = Modifier.width(8.dp))
-                SymptomChip("Nausea", R.drawable.ic_nausea, Color(0xFF00BCD4))
+            FlowRow(
+                modifier = Modifier.fillMaxWidth(),
+//                horizontalArrangement = Arrangement.spacedBy(8.dp),
+
+            ) {
+                SymptomChip("Headache", R.drawable.ic_headache)
+                SymptomChip("Nausea", R.drawable.ic_nausea)
+                SymptomChip("Fever", R.drawable.ic_fever)
+                SymptomChip("Sneeze", R.drawable.ic_sneeze)
             }
         }
     }
 }
 
 @Composable
-fun SymptomChip(label: String, iconRes: Int, color: Color) {
-    Row(
-        modifier = Modifier
-            .background(color.copy(alpha = 0.2f), shape = RoundedCornerShape(30.dp))
-            .padding(horizontal = 12.dp, vertical = 6.dp),
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        Image(
-            painter = painterResource(id = iconRes),
-            contentDescription = label,
-            modifier = Modifier.size(30.dp)
-        )
-        Spacer(modifier = Modifier.width(8.dp))
-        Text(label, fontSize = 14.sp, fontWeight = FontWeight.Medium)
-    }
+fun SymptomChip(label: String, iconRes: Int) {
+
+    var selected by remember { mutableStateOf(false) }
+
+    FilterChip(
+        onClick = { selected = !selected },
+        label = {
+            Image(
+                painter = painterResource(id = iconRes),
+                contentDescription = label,
+                modifier = Modifier.size(30.dp)
+            )
+            Spacer(modifier = Modifier.width(8.dp))
+            Text(label, fontSize = 14.sp, fontWeight = FontWeight.Medium)
+        },
+        selected = selected,
+        leadingIcon = if (selected) {
+            {
+                Icon(
+                    imageVector = Icons.Filled.Done,
+                    contentDescription = "Done icon",
+                    modifier = Modifier.size(FilterChipDefaults.IconSize)
+                )
+            }
+        } else {
+            null
+        },
+        colors = FilterChipDefaults.filterChipColors(
+//            containerColor = color, // Light Blue when unselected
+//            labelColor = Color(0xFF1976D2), // Dark Blue text when unselected
+//            selectedContainerColor = Color(0xFF1976D2), // Dark Blue when selected
+//            selectedLabelColor = Color.White, // White text when selected
+//            iconColor = Color.White
+        ),
+        modifier = Modifier.padding(start = 8.dp)
+    )
 }
 
 @Composable
