@@ -1,11 +1,9 @@
 package com.example.medimate.ui.achievements
 
-import android.os.Build
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import androidx.annotation.RequiresApi
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Surface
@@ -27,7 +25,6 @@ class AchievementsFragment : Fragment() {
 
 //    private lateinit var homeViewModel: HomeViewModel
 
-    @RequiresApi(Build.VERSION_CODES.O)
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
@@ -38,7 +35,7 @@ class AchievementsFragment : Fragment() {
 
         val composeView = ComposeView(requireContext()).apply {
             setContent {
-                MediMateTheme {
+                MediMateTheme(context = requireContext()) {
                     Surface(
                         modifier = Modifier
                             .fillMaxSize()

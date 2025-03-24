@@ -2,26 +2,84 @@ package com.example.medimate.ui.theme
 
 import androidx.compose.ui.graphics.Color
 
+// -------------------------------
+// Custom colors
+// -------------------------------
+
 // Light mode colors
 val taskCompletedLight = Color(0xFFB2DFBA) // Light green
 val taskPartialLight = Color(0xFFFFE0B2) // Light yellow
 val taskNoneLight = Color(0xFFFFCDD2) // Light red
+val cyanGreenLight = Color(0xFF4AD6A7) // Cyan Green
+val cyanGreenBGLight = Color(0xFFE0F7F4) // Cyan Green background
+val orangeLight = Color(0xFFFF9800) // Orange
+val orangeBGLight = Color(0xFFFFF3E0) // Orange background
+val purpleLight = Color(0xFF7E57C2) // Purple
+val purpleBGLight = Color(0xFFEDE7F6) // Purple background
+
+// Light Medium contrast
+val taskCompletedLightMediumContrast = Color(0xFF81C784)
+val taskPartialLightMediumContrast = Color(0xFFFFCC80)
+val taskNoneLightMediumContrast = Color(0xFFEF9A9A)
+val cyanGreenLightMediumContrast = Color(0xFF26C6DA)
+val cyanGreenBGLightMediumContrast = Color(0xFFB2EBF2)
+val orangeLightMediumContrast = Color(0xFFFFA726)
+val orangeBGLightMediumContrast = Color(0xFFFFE0B2)
+val purpleLightMediumContrast = Color(0xFF9575CD)
+val purpleBGLightMediumContrast = Color(0xFFD1C4E9)
+
+// Light High contrast
+val taskCompletedLightHighContrast = Color(0xFF4CAF50)
+val taskPartialLightHighContrast = Color(0xFFFF9800)
+val taskNoneLightHighContrast = Color(0xFFE57373)
+val cyanGreenLightHighContrast = Color(0xFF00ACC1)
+val cyanGreenBGLightHighContrast = Color(0xFF80DEEA)
+val orangeLightHighContrast = Color(0xFFFB8C00)
+val orangeBGLightHighContrast = Color(0xFFFFD180)
+val purpleLightHighContrast = Color(0xFF5E35B1)
+val purpleBGLightHighContrast = Color(0xFFB39DDB)
 
 // Dark mode colors
-val taskCompletedDark = Color(0xFF4CAF50) // Dark green
-val taskPartialDark = Color(0xFFFFB74D) // Dark yellow
-val taskNoneDark = Color(0xFFE57373) // Dark red
+val taskCompletedDark = Color(0xFF4CAF50)
+val taskPartialDark = Color(0xFFFFB74D)
+val taskNoneDark = Color(0xFFE57373)
+val cyanGreenDark = Color(0xFF26A69A)
+val cyanGreenBGDark = Color(0xFF004D40)
+val orangeDark = Color(0xFFF57C00)
+val orangeBGDark = Color(0xFF4E342E)
+val purpleDark = Color(0xFF512DA8)
+val purpleBGDark = Color(0xFF311B92)
 
-// Medium contrast
-val taskCompletedMediumContrast = Color(0xFF388E3C)
-val taskPartialMediumContrast = Color(0xFFFFB74D)
-val taskNoneMediumContrast = Color(0xFFE57373)
 
-// High contrast
-val taskCompletedHighContrast = Color(0xFF2E7D32)
-val taskPartialHighContrast = Color(0xFFFF9800)
-val taskNoneHighContrast = Color(0xFFC62828)
+// Dark Medium contrast
+val taskCompletedDarkMediumContrast = Color(0xFF388E3C)
+val taskPartialDarkMediumContrast = Color(0xFFFFA726)
+val taskNoneDarkMediumContrast = Color(0xFFD32F2F)
+val cyanGreenDarkMediumContrast = Color(0xFF00897B)
+val cyanGreenBGDarkMediumContrast = Color(0xFF00695C)
+val orangeDarkMediumContrast = Color(0xFFEF6C00)
+val orangeBGDarkMediumContrast = Color(0xFF6D4C41)
+val purpleDarkMediumContrast = Color(0xFF7E57C2)
+val purpleBGDarkMediumContrast = Color(0xFF4527A0)
 
+
+// Dark High contrast
+val taskCompletedDarkHighContrast = Color(0xFF2E7D32)
+val taskPartialDarkHighContrast = Color(0xFFFF9800)
+val taskNoneDarkHighContrast = Color(0xFFC62828)
+val cyanGreenDarkHighContrast = Color(0xFF00796B)
+val cyanGreenBGDarkHighContrast = Color(0xFF004D40)
+val orangeDarkHighContrast = Color(0xFFF57C00)
+val orangeBGDarkHighContrast = Color(0xFFBF360C)
+val purpleDarkHighContrast = Color(0xFF512DA8)
+val purpleBGDarkHighContrast = Color(0xFF311B92)
+
+
+
+
+// -------------------------------
+// AppTheme colors
+// -------------------------------
 val primaryLight = Color(0xFF00687A)
 val onPrimaryLight = Color(0xFFFFFFFF)
 val primaryContainerLight = Color(0xFFACEDFF)

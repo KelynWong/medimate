@@ -1,11 +1,9 @@
 package com.example.medimate.ui.health
 
-import android.os.Build
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import androidx.annotation.RequiresApi
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Surface
@@ -40,7 +38,7 @@ class HealthFragment : Fragment() {
 //        notificationsViewModel = NotificationsViewModel(homeDataRepository)
         val composeView = ComposeView(requireContext()).apply {
             setContent {
-                MediMateTheme {
+                MediMateTheme(context = requireContext()) {
                     Surface(
                         modifier = Modifier
                             .fillMaxSize()

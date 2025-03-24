@@ -33,7 +33,7 @@ class HomeFragment : Fragment() {
 
         val composeView = ComposeView(requireContext()).apply {
             setContent {
-                MediMateTheme {
+                MediMateTheme(context = requireContext()) {
                     Surface(
                         modifier = Modifier
                             .fillMaxSize()

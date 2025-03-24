@@ -17,7 +17,7 @@ class AuthActivity : BaseActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContent {
-            MediMateTheme {
+            MediMateTheme(context = this) {
                 Surface(
                     modifier = Modifier
                         .fillMaxSize()
