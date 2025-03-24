@@ -159,4 +159,30 @@
     <!-- toast boxes -->
     <string name="toast_health_points">¡Has ganado %1$d puntos de salud!</string>
     <string name="toast_camera_error">¡Error al abrir la cámara!</string>
+
+    <!-- Pantalla de tratamiento -->
+    <string name="health_title">Salud</string>
+    <string name="medication_section_title">Medicación</string>
+    <string name="symptoms_section_title">Síntomas</string>
+    <string name="how_are_you_feeling">¿Cómo te sientes hoy?</string>
+    <string name="expand_collapse">Expandir/Colapsar</string>
+    <string name="view_health_data">Ver datos de salud</string>
+    <string name="days_format">%1$d / %2$d días</string>
+    <string name="medication_count_format">%1$d medicamento</string>
+    <string name="started_date_format">Iniciado: %1$s</string>
+
+    <!-- Chips de síntomas -->
+    <string name="symptom_headache">Dolor de cabeza</string>
+    <string name="symptom_nausea">Náuseas</string>
+    <string name="symptom_fever">Fiebre</string>
+    <string name="symptom_sneeze">Estornudo</string>
+
+    <!-- Elementos de tratamiento -->
+    <string name="treatment_migraine">Migraña</string>
+    <string name="treatment_fever">Fiebre</string>
+    <string name="treatment_thyroid_disease">Enfermedad tiroidea</string>
+
+    <!-- Iconos y accesibilidad -->
+    <string name="floating_action_button">Botón de acción flotante</string>
+    <string name="done_icon">Ícono de hecho</string>
 </resources>

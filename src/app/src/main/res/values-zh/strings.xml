@@ -159,5 +159,32 @@
     <!-- toast boxes -->
     <string name="toast_health_points">你获得了 %1$d 点健康积分！</string>
     <string name="toast_camera_error">打开相机时出错！</string>
+
+    <!-- 治疗界面 -->
+    <string name="health_title">健康</string>
+    <string name="medication_section_title">药物</string>
+    <string name="symptoms_section_title">症状</string>
+    <string name="how_are_you_feeling">你今天感觉如何？</string>
+    <string name="expand_collapse">展开/折叠</string>
+    <string name="view_health_data">查看健康数据</string>
+    <string name="days_format">%1$d / %2$d 天</string>
+    <string name="medication_count_format">%1$d 种药物</string>
+    <string name="started_date_format">开始时间：%1$s</string>
+
+    <!-- 症状标签 -->
+    <string name="symptom_headache">头痛</string>
+    <string name="symptom_nausea">恶心</string>
+    <string name="symptom_fever">发烧</string>
+    <string name="symptom_sneeze">打喷嚏</string>
+
+    <!-- 治疗项目 -->
+    <string name="treatment_migraine">偏头痛</string>
+    <string name="treatment_fever">发烧</string>
+    <string name="treatment_thyroid_disease">甲状腺疾病</string>
+
+    <!-- 图标和无障碍访问 -->
+    <string name="floating_action_button">悬浮操作按钮</string>
+    <string name="done_icon">完成图标</string>
+
 </resources>
 

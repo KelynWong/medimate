@@ -50,6 +50,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -71,7 +72,7 @@ fun TreatmentsScreen(onHealthDataClick: () -> Unit) {
             Spacer(Modifier.height(8.dp))
 
             Text(
-                "Health",
+                stringResource(R.string.health_title),
                 style = MaterialTheme.typography.headlineMedium
             )
 
@@ -96,7 +97,7 @@ fun TreatmentsScreen(onHealthDataClick: () -> Unit) {
                 .align(Alignment.BottomEnd)
                 .padding(bottom = 16.dp) // Adds spacing from screen edges
         ) {
-            Icon(Icons.Filled.Edit, "Floating action button.")
+            Icon(Icons.Filled.Edit, stringResource(R.string.floating_action_button))
         }
     }
 }
@@ -105,7 +106,7 @@ fun TreatmentsScreen(onHealthDataClick: () -> Unit) {
 fun TreatmentSection() {
 
     Text(
-        "Medication",
+        stringResource(R.string.medication_section_title),
         color = MaterialTheme.colorScheme.primary,
         fontSize = 21.sp,
         fontWeight = FontWeight.Bold
@@ -114,27 +115,27 @@ fun TreatmentSection() {
     Spacer(modifier = Modifier.height(32.dp))
 
     TreatmentItem(
-        "Migraine",
-        "1 medication",
-        "Started: 1 Jan 2025",
+        stringResource(R.string.treatment_migraine),
+        stringResource(R.string.medication_count_format, 3),
+        stringResource(R.string.started_date_format, "1 Jan 2025"),
         10,
         12,
         R.drawable.ic_pill,
         LocalExtendedColorScheme.current.cyanGreen
     )
     TreatmentItem(
-        "Fever",
-        "1 medication",
-        "Started: 1 Jan 2025",
+        stringResource(R.string.treatment_fever),
+        stringResource(R.string.medication_count_format, 2),
+        stringResource(R.string.started_date_format, "2 Jan 2025"),
         11,
         13,
         R.drawable.ic_thermometer,
         LocalExtendedColorScheme.current.purple
     )
     TreatmentItem(
-        "Thyroid disease",
-        "2 medication",
-        "Started: 1 Jan 2025",
+        stringResource(R.string.treatment_thyroid_disease),
+        stringResource(R.string.medication_count_format, 1),
+        stringResource(R.string.started_date_format, "1 Jan 2025"),
         5,
         10,
         R.drawable.ic_thyroid,
@@ -180,7 +181,7 @@ fun TreatmentItem(
         Spacer(modifier = Modifier.width(8.dp))
 
         Text(
-            "$progress / $total days",
+            stringResource(R.string.days_format, progress, total),
             fontSize = 12.sp,
             color = MaterialTheme.colorScheme.outline,
         )
@@ -232,7 +233,7 @@ fun SymptomsSection() {
 
     Column {
         Text(
-            "Symptoms",
+            stringResource(R.string.symptoms_section_title),
             color = MaterialTheme.colorScheme.primary,
             fontSize = 21.sp,
             fontWeight = FontWeight.Bold
@@ -250,7 +251,7 @@ fun SymptomsSection() {
         ) {
             Row {
                 Text(
-                    "How are you feeling today?",
+                    stringResource(R.string.how_are_you_feeling),
                     fontSize = 14.sp,
                     color = MaterialTheme.colorScheme.primary,
                     modifier = Modifier
@@ -269,10 +270,10 @@ fun SymptomsSection() {
                 modifier = Modifier.fillMaxWidth(),
 //                horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
-                SymptomChip("Headache", R.drawable.ic_headache)
-                SymptomChip("Nausea", R.drawable.ic_nausea)
-                SymptomChip("Fever", R.drawable.ic_fever)
-                SymptomChip("Sneeze", R.drawable.ic_sneeze)
+                SymptomChip(stringResource(R.string.symptom_headache), R.drawable.ic_headache)
+                SymptomChip(stringResource(R.string.symptom_nausea), R.drawable.ic_nausea)
+                SymptomChip(stringResource(R.string.symptom_fever), R.drawable.ic_fever)
+                SymptomChip(stringResource(R.string.symptom_sneeze), R.drawable.ic_sneeze)
             }
         }
     }
@@ -328,6 +329,6 @@ fun ViewHealthDataButton(onHealthDataClick: () -> Unit) {
         onClick = onHealthDataClick,
         colors = ButtonDefaults.buttonColors(containerColor = Color.Transparent)
     ) {
-        Text("View Health Data", fontSize = 18.sp, color = Color.White)
+        Text(stringResource(R.string.view_health_data), fontSize = 18.sp, color = Color.White)
     }
 }
