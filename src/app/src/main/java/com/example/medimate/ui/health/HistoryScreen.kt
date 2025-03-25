@@ -27,9 +27,11 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.medimate.R
 
 @Composable
 fun HistoryScreen(onBackClick: () -> Unit) {
@@ -41,19 +43,25 @@ fun HistoryScreen(onBackClick: () -> Unit) {
         Spacer(modifier = Modifier.height(16.dp))
 
         IconButton(onClick = onBackClick) {
-            Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
+            Icon(
+                Icons.AutoMirrored.Filled.ArrowBack,
+                contentDescription = stringResource(R.string.back_button_description)
+            )
         }
 
         Row {
             Text(
-                "Health History",
+                stringResource(R.string.health_history_title),
                 style = MaterialTheme.typography.headlineMedium
             )
 
             Spacer(modifier = Modifier.height(16.dp))
 
             IconButton(onClick = { /* Handle share action */ }) {
-                Icon(Icons.Default.Share, contentDescription = "Share")
+                Icon(
+                    Icons.Default.Share,
+                    contentDescription = stringResource(R.string.share_button_description)
+                )
             }
         }
 
@@ -63,37 +71,62 @@ fun HistoryScreen(onBackClick: () -> Unit) {
 
         Spacer(modifier = Modifier.height(16.dp))
 
+        // Scrolling history section
         Column(
             modifier = Modifier.verticalScroll(rememberScrollState())
         ) {
             HistoryCard(
-                title = "Today",
-                medications = listOf("Paracetamol (on time)", "Levothyroxine (on time)"),
-                symptoms = listOf("Headache", "Nausea")
+                title = stringResource(R.string.sample_date_1),
+                medications = listOf(
+                    stringResource(R.string.sample_medication_1) + " " + stringResource(R.string.medication_status_format),
+                    stringResource(R.string.sample_medication_2) + " " + stringResource(R.string.medication_status_format)
+                ),
+                symptoms = listOf(
+                    stringResource(R.string.sample_symptom_1),
+                    stringResource(R.string.sample_symptom_2)
+                )
             )
 
             Spacer(modifier = Modifier.height(12.dp))
 
             HistoryCard(
-                title = "Fri, 2 July 2024",
-                medications = listOf("Paracetamol (on time)", "Levothyroxine (on time)"),
-                symptoms = listOf("Headache", "Nausea")
+                title = stringResource(R.string.sample_date_2),
+                medications = listOf(
+                    stringResource(R.string.sample_medication_1) + " " + stringResource(R.string.medication_status_format),
+                    stringResource(R.string.sample_medication_2) + " " + stringResource(R.string.medication_status_format)
+                ),
+                symptoms = listOf(
+                    stringResource(R.string.sample_symptom_1),
+                    stringResource(R.string.sample_symptom_2)
+                )
             )
 
             Spacer(modifier = Modifier.height(16.dp))
 
             HistoryCard(
-                title = "Today",
-                medications = listOf("Paracetamol (on time)", "Levothyroxine (on time)"),
-                symptoms = listOf("Headache", "Nausea")
+                title = stringResource(R.string.sample_date_3),
+                medications = listOf(
+                    stringResource(R.string.sample_medication_1) + " " + stringResource(R.string.medication_status_format),
+                    stringResource(R.string.sample_medication_2) + " " + stringResource(R.string.medication_status_format)
+                ),
+                symptoms = listOf(
+                    stringResource(R.string.sample_symptom_1),
+                    stringResource(R.string.sample_symptom_2)
+                )
             )
 
             Spacer(modifier = Modifier.height(12.dp))
 
             HistoryCard(
-                title = "Fri, 2 July 2024",
-                medications = listOf("Paracetamol (on time)", "Levothyroxine (on time)"),
-                symptoms = listOf("Headache", "Nausea")
+                title = stringResource(R.string.sample_date_4),
+                medications = listOf(
+                    stringResource(R.string.sample_medication_1) + " " + stringResource(R.string.medication_status_format),
+                    stringResource(R.string.sample_medication_2) + " " + stringResource(R.string.medication_status_format)
+                ),
+                symptoms = listOf(
+                    stringResource(R.string.sample_symptom_1),
+                    stringResource(R.string.sample_symptom_2)
+                )
             )
         }
     }
@@ -103,10 +136,9 @@ fun HistoryScreen(onBackClick: () -> Unit) {
 fun FilterByDate() {
     Column {
         Text(
-            "Filter by",
+            stringResource(R.string.filter_by_label),
             fontWeight = FontWeight.Bold,
             fontSize = 16.sp,
-            color = MaterialTheme.colorScheme.primary
         )
 
         Spacer(modifier = Modifier.height(8.dp))
@@ -116,7 +148,7 @@ fun FilterByDate() {
             horizontalArrangement = Arrangement.SpaceBetween
         ) {
             DatePickerButton(date = "2 July 2024")
-            Text("to", fontSize = 14.sp)
+            Text(stringResource(R.string.date_range_to), fontSize = 14.sp)
             DatePickerButton(date = "2 July 2024")
         }
     }
@@ -128,9 +160,13 @@ fun DatePickerButton(date: String) {
         onClick = { /* Handle date picker */ },
         colors = ButtonDefaults.buttonColors(MaterialTheme.colorScheme.surfaceContainer),
     ) {
-        Icon(Icons.Default.CalendarToday, contentDescription = "Calendar", tint = Color(0xFF2563EB))
+        Icon(
+            Icons.Default.CalendarToday,
+            contentDescription = "Calendar",
+            tint = MaterialTheme.colorScheme.primary
+        )
         Spacer(modifier = Modifier.width(6.dp))
-        Text(date, color = Color(0xFF2563EB), fontSize = 14.sp)
+        Text(date, color = MaterialTheme.colorScheme.primary, fontSize = 14.sp)
     }
 }
 
@@ -149,7 +185,12 @@ fun HistoryCard(title: String, medications: List<String>, symptoms: List<String>
 
             Spacer(modifier = Modifier.height(8.dp))
 
-            Text("Medication taken:", fontWeight = FontWeight.SemiBold, fontSize = 14.sp)
+            // Medication taken:
+            Text(
+                stringResource(R.string.medication_taken_label),
+                fontWeight = FontWeight.SemiBold,
+                fontSize = 14.sp
+            )
             medications.forEach {
                 Text(
                     it,
@@ -161,7 +202,12 @@ fun HistoryCard(title: String, medications: List<String>, symptoms: List<String>
 
             Spacer(modifier = Modifier.height(8.dp))
 
-            Text("Symptoms:", fontWeight = FontWeight.SemiBold, fontSize = 14.sp)
+            // Symptoms:
+            Text(
+                stringResource(R.string.symptoms_label),
+                fontWeight = FontWeight.SemiBold,
+                fontSize = 14.sp
+            )
             symptoms.forEach {
                 Text(it, fontSize = 14.sp, color = Color(0xFF374151))
             }

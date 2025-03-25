@@ -185,4 +185,28 @@
     <string name="floating_action_button">Floating action button</string>
     <string name="done_icon">Done icon</string>
 
+    <!--health history screen -->
+    <string name="health_history_title">Health History</string>
+    <string name="back_button_description">Back</string>
+    <string name="share_button_description">Share</string>
+    <string name="filter_by_label">Filter by</string>
+    <string name="date_range_to">to</string>
+
+    <!-- History card strings -->
+    <string name="medication_taken_label">Medication taken:</string>
+    <string name="symptoms_label">Symptoms:</string>
+
+    <!-- Medication status strings -->
+    <string name="medication_status_format">(on time)</string>
+
+    <!-- Sample data (these might be dynamic in real app) -->
+    <string name="sample_date_1">Today</string>
+    <string name="sample_date_2">Fri, 2 July 2024</string>
+    <string name="sample_date_3">Thur, 1 July 2024</string>
+    <string name="sample_date_4">Wed, 31 June 2024</string>
+    <string name="sample_medication_1">Paracetamol</string>
+    <string name="sample_medication_2">Levothyroxine</string>
+    <string name="sample_symptom_1">Headache</string>
+    <string name="sample_symptom_2">Nausea</string>
+
 </resources>
