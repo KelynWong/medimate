@@ -34,6 +34,7 @@ import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -49,36 +50,39 @@ fun HealthDataScreen(onBackClick: () -> Unit, onHistoryClick: () -> Unit) {
         Spacer(modifier = Modifier.height(8.dp))
 
         IconButton(onClick = onBackClick) {
-            Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
+            Icon(
+                Icons.AutoMirrored.Filled.ArrowBack,
+                contentDescription = stringResource(R.string.back_button_description)
+            )
         }
 
         Text(
-            "Health Data By Week",
+            stringResource(R.string.health_data_title),
             style = MaterialTheme.typography.headlineMedium
         )
 
         Spacer(modifier = Modifier.height(16.dp))
 
         GraphCard(
-            title = "Medication adherence",
-            subtitle = "Comparison by week",
+            title = stringResource(R.string.medication_adherence_title),
+            subtitle = stringResource(R.string.comparison_by_week),
             icon = R.drawable.ic_graph, // Replace with actual resource ID
             lineColor = MaterialTheme.colorScheme.primary,
             fillColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.2f),
             dataPoints = listOf(3, 6, 5, 8, 7, 9, 10),
-            infoBoxText = "100% completion for 5 days this week!"
+            infoBoxText = stringResource(R.string.medication_adherence_format, 100, 5)
         )
 
         Spacer(modifier = Modifier.height(16.dp))
 
         GraphCard(
-            title = "Average Heart Rate",
-            subtitle = "Comparison by week",
+            title = stringResource(R.string.average_heart_rate_title),
+            subtitle = stringResource(R.string.comparison_by_week),
             icon = R.drawable.ic_heart, // Replace with actual resource ID
             lineColor = MaterialTheme.colorScheme.primary,
             fillColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.2f),
             dataPoints = listOf(4, 7, 6, 9, 8, 10, 11),
-            infoBoxText = "60 bpm"
+            infoBoxText = stringResource(R.string.heart_rate_format, 60)
         )
 
         Spacer(modifier = Modifier.height(16.dp))
@@ -110,7 +114,11 @@ fun GraphCard(
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Icon(
                     painter = painterResource(id = icon),
-                    contentDescription = null,
+                    contentDescription = when (icon) {
+                        R.drawable.ic_graph -> stringResource(R.string.graph_icon_description)
+                        R.drawable.ic_heart -> stringResource(R.string.heart_icon_description)
+                        else -> null
+                    },
                     tint = Color.Unspecified,
                     modifier = Modifier.size(24.dp)
                 )
@@ -220,6 +228,6 @@ fun HistoryButton(onHistoryClick: () -> Unit) {
         onClick = onHistoryClick,
         colors = ButtonDefaults.buttonColors(containerColor = Color.Transparent)
     ) {
-        Text("View Health History", fontSize = 18.sp, color = Color.White)
+        Text(stringResource(R.string.view_history_button), fontSize = 18.sp, color = Color.White)
     }
 }

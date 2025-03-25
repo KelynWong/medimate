@@ -187,7 +187,6 @@
 
     <!--health history screen -->
     <string name="health_history_title">Health History</string>
-    <string name="back_button_description">Back</string>
     <string name="share_button_description">Share</string>
     <string name="filter_by_label">Filter by</string>
     <string name="date_range_to">to</string>
@@ -208,5 +207,21 @@
     <string name="sample_medication_2">Levothyroxine</string>
     <string name="sample_symptom_1">Headache</string>
     <string name="sample_symptom_2">Nausea</string>
+
+    <!-- Screen title and navigation -->
+    <string name="health_data_title">Health Data By Week</string>
+    <string name="back_button_description">Back</string>
+    <string name="view_history_button">View Health History</string>
+
+    <!-- Graph card strings -->
+    <string name="medication_adherence_title">Medication adherence</string>
+    <string name="average_heart_rate_title">Average Heart Rate</string>
+    <string name="comparison_by_week">Comparison by week</string>
+    <string name="medication_adherence_format">%1$d%% completion for %2$d days this week!</string>
+    <string name="heart_rate_format">%1$d bpm</string>
+
+    <!-- Icon descriptions (for accessibility) -->
+    <string name="graph_icon_description">Graph icon</string>
+    <string name="heart_icon_description">Heart icon</string>
 
 </resources>

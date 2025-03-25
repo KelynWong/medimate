@@ -186,5 +186,45 @@
     <string name="floating_action_button">悬浮操作按钮</string>
     <string name="done_icon">完成图标</string>
 
+    <!-- 健康历史界面 -->
+    <string name="health_history_title">健康历史</string>
+    <string name="back_button_description">返回</string>
+    <string name="share_button_description">分享</string>
+    <string name="filter_by_label">筛选条件</string>
+    <string name="date_range_to">至</string>
+
+    <!-- 历史卡片内容 -->
+    <string name="medication_taken_label">服用药物：</string>
+    <string name="symptoms_label">症状：</string>
+
+    <!-- 药物状态 -->
+    <string name="medication_status_format">(按时服用)</string>
+
+    <!-- 示例数据（在实际应用中可能是动态的） -->
+    <string name="sample_date_1">今天</string>
+    <string name="sample_date_2">2024年7月2日（星期五）</string>
+    <string name="sample_date_3">2024年7月1日（星期四）</string>
+    <string name="sample_date_4">2024年6月31日（星期三）</string>
+    <string name="sample_medication_1">对乙酰氨基酚（扑热息痛）</string>
+    <string name="sample_medication_2">左旋甲状腺素</string>
+    <string name="sample_symptom_1">头痛</string>
+    <string name="sample_symptom_2">恶心</string>
+
+    <!-- 界面标题和导航 -->
+    <string name="health_data_title">每周健康数据</string>
+    <string name="view_history_button">查看健康历史</string>
+
+    <!-- 图表卡片内容 -->
+    <string name="medication_adherence_title">用药依从性</string>
+    <string name="average_heart_rate_title">平均心率</string>
+    <string name="comparison_by_week">每周对比</string>
+    <string name="medication_adherence_format">本周已完成 %1$d%%，连续 %2$d 天！</string>
+    <string name="heart_rate_format">%1$d 次/分钟</string>
+
+    <!-- 图标描述（用于无障碍访问） -->
+    <string name="graph_icon_description">图表图标</string>
+    <string name="heart_icon_description">心脏图标</string>
+
+
 </resources>
 

@@ -185,4 +185,44 @@
     <!-- Iconos y accesibilidad -->
     <string name="floating_action_button">Botón de acción flotante</string>
     <string name="done_icon">Ícono de hecho</string>
+
+    <!-- Pantalla de historial de salud -->
+    <string name="health_history_title">Historial de salud</string>
+    <string name="back_button_description">Atrás</string>
+    <string name="share_button_description">Compartir</string>
+    <string name="filter_by_label">Filtrar por</string>
+    <string name="date_range_to">a</string>
+
+    <!-- Cadenas de tarjetas de historial -->
+    <string name="medication_taken_label">Medicamento tomado:</string>
+    <string name="symptoms_label">Síntomas:</string>
+
+    <!-- Cadenas de estado de medicación -->
+    <string name="medication_status_format">(a tiempo)</string>
+
+    <!-- Datos de muestra (estos podrían ser dinámicos en la aplicación real) -->
+    <string name="sample_date_1">Hoy</string>
+    <string name="sample_date_2">Vie, 2 de julio de 2024</string>
+    <string name="sample_date_3">Jue, 1 de julio de 2024</string>
+    <string name="sample_date_4">Mié, 31 de junio de 2024</string>
+    <string name="sample_medication_1">Paracetamol</string>
+    <string name="sample_medication_2">Levotiroxina</string>
+    <string name="sample_symptom_1">Dolor de cabeza</string>
+    <string name="sample_symptom_2">Náuseas</string>
+
+    <!-- Título de pantalla y navegación -->
+    <string name="health_data_title">Datos de salud por semana</string>
+    <string name="view_history_button">Ver historial de salud</string>
+
+    <!-- Cadenas de tarjeta de gráficos -->
+    <string name="medication_adherence_title">Adherencia a la medicación</string>
+    <string name="average_heart_rate_title">Frecuencia cardíaca promedio</string>
+    <string name="comparison_by_week">Comparación por semana</string>
+    <string name="medication_adherence_format">¡%1$d%% de cumplimiento durante %2$d días esta semana!</string>
+    <string name="heart_rate_format">%1$d lpm</string>
+
+    <!-- Descripciones de iconos (para accesibilidad) -->
+    <string name="graph_icon_description">Ícono de gráfico</string>
+    <string name="heart_icon_description">Ícono de corazón</string>
+
 </resources>
