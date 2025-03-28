@@ -1,0 +1,286 @@
+# 🏥 The Story Behind MediMate: Your Smart Medication Companion
+
+## 📖 Table of Contents
+1. [💊 The Struggles of Medication Management](#the-struggles-of-medication-management)
+2. [🤝🏻 Meet Margaret & Jason](#meet-margaret--jason)
+3. [🏥 Challenge Statement](#challenge-statement)
+4. [💡 Our Solution: MediMate](#our-solution-medimate)
+   - [🎨 Product Design](#product-design)
+   - [⚡ How MediMate addresses our user needs](#how-medimate-addresses-our-user-needs)
+   - [📷 Screens & Features](#screens-and-features)
+6. [🛠️ Prototype Development](#prototype-development)
+   - [👨🏻‍💻 Implementation Process](#implementation-process)
+   - [🔧 Software Components](#software-components)
+   - [📂 Code Organization](#code-organization)
+   - [🚀 Setup & Deployment](#setup--deployment)
+7. [✨ The Glow Up Journey](#glow-up-journey)
+   - [🌟 Kelyn Wong](#kelyn-wong)
+   - [🌟 Gaberiel Wong](#gaberiel-wong)
+   - [🌟 Soh Yao Hui](#soh-yao-hui)
+   - [🌟 Clara Tan](#clara-tan)
+
+
+## The Struggles of Medication Management
+Imagine juggling multiple medications with different dosages and schedules. Morning pills, afternoon doses, evening supplements—each with its own set of instructions. Now, add tiny print on medication labels and a busy lifestyle. These are the few struggles that **74% of individuals on long-term prescriptions** struggle with. ([Source](https://hpi.georgetown.edu/rxdrugs/))
+
+<img src="images/medication proportion.png" width="150">
+
+Medication mismanagement can have serious consequences—missed doses, incorrect usage, and increased health risks. Traditional solutions like simple reminders or paper prescriptions often fall short. Patients forget doses, struggle to understand instructions, or lack motivation to stay consistent. 
+
+This is where **MediMate** steps in. 
+
+### Meet Margaret & Jason
+
+To truly understand the problem, let’s meet **Margaret** and **Jason**, two individuals facing different yet equally frustrating medication challenges.
+
+#### 👵 *Margaret, 68 – Retired Teacher*  
+<img src="images/margaret.jpg" width="150">
+
+> “Did I take my pill today?”
+
+Margaret has **hypertension and type 2 diabetes**. She has to take multiple pills daily but often forgets whether she has already taken them. Without an easy way to track her intake, she sometimes skips doses or doubles them by mistake. The small print on medication labels makes it difficult for her to read instructions, and she sometimes feels confused about when and how to take certain medications. Without clear guidance, she worries about taking the wrong dose or mixing medications improperly. She isn’t too tech-savvy, so she needs a simple and easy-to-use solution that doesn’t overwhelm her. Margaret also lives alone, and her children only visit once in a while. As a result, she often feels lonely and unmotivated, especially when it comes to managing her health.
+
+#### 👨‍💻 *Jason, 42 – Software Engineer*  
+<img src="images/jason.jpg" width="350">
+
+> “Too many reminders, too much hassle.”
+
+Jason has a **demanding job** and works late hours. He was recently prescribed cholesterol medication but struggles to integrate it into his daily routine. **Work stress makes him forget doses**, and he lacks the motivation to keep up with his prescriptions. He has tried setting reminders on his Google Calendar, but with multiple medications and varying schedules, he finds the sheer number of reminders overwhelming and often overlooks them. Manually keying in the medication information from labels is also time-consuming. 
+
+## Challenge Statement
+Margaret and Jason’s struggles highlight common challenges in medication management...
+
+- **Forgetfulness & Inconsistency:** Users need a reliable way to track and remember medications.
+- **Complicated Instructions:** Users need medication details to be easier to read and understand.
+- **Manual Entry Hassle:** Users need to reducing the effort required to input medication reminders to save time.
+- **Overwhelming Reminders:** Users need notifications that helpful, not intrusive and overwhelming.
+- **Lack of Motivation & Support:** Users would benefit from gamification and a sense of community.
+
+This led us to our challenge statement:  
+> **How can we make medication management simpler, more engaging, and stress-free for individuals on short/long term medication?**
+
+<img src="images/medication.jpg" width="350">
+
+## Our solution: MediMate
+### Product Design  
+<img src="images/logo.png" width="150">
+
+MediMate is an AI-powered mobile application designed to simplify and enhance medication management. By integrating smart reminders, AI-driven automation, and gamification, it ensures users stay on track with their prescriptions effortlessly.
+
+Designed with accessibility, ease of use, and engagement in mind, MediMate provides a seamless experience for users of all ages. With an intuitive UI, it enables users to track medications, scan labels for automated entry, and receive AI-powered guidance—all within a few taps.
+
+MediMate also prioritizes inclusivity with multi-language support (English, Chinese, and Spanish) and dark mode for enhanced readability in different lighting conditions.
+
+#### How MediMate Addresses Our User Needs  
+| Feature | Benefits |
+|---------|-------------|
+| **Smart Reminders** | Timely, structured and consolidated alerts prevent missed doses while avoiding notification overload |
+| **Medication Tracking** | A clear schedule and visual progress indicators help users monitor adherence and avoid double-dosing |
+| **Health Tracking & medication adherance history** | Logs past medication intake, tracks adherence trends, and provides insights to help users and caregivers optimize health routines |
+| **AI-Powered Label Scanning** | Reduces manual input by extracting key details from medication labels, making medication task entry seemless and summarizes medicine information for knowledge |
+| **AI Chatbot** | Provides instant answers to medication-related queries, reducing the hassle to scour through the internet to find information |
+| **Gamification & Rewards** | Encourages consistency with streak tracking and rewards for maintaining adherence |
+| **Community Support** | Offers peer interaction, motivation, and shared accountability through a support network |
+
+#### Screens and features
+##### 📷 Welcome to our app
+<img src="screens/welcome.jpg" width="70">
+<img src="screens/login.jpg" width="70">
+<img src="screens/sign up.jpg" width="70">
+
+Upon launching the app, users are greeted with a simple and intuitive welcome screen. They can log in or create an account to begin managing their medications. This streamlined onboarding ensures that even less tech-savvy users, like Margaret, can easily navigate the setup process without frustration.
+
+##### 📷 Medication Tracking
+<img src="screens/home - this week view.jpg" width="70">
+<img src="screens/home - this month view.jpg" width="70">
+<img src="screens/home - this year view.jpg" width="70">
+
+After logging/signing up, the users are greeted with the home screen. The home screen presents a clear and organized medication schedule. Users can view their daily tasks categorized into morning, afternoon, and night, reflecting the most common medication routines. They can also switch between weekly, monthly, and yearly views, making it easier to track long-term adherence and plan ahead.
+
+🔹 For Margaret, this means that she can instantly check if she has taken her pills for the day, preventing accidental double doses
+
+🔹 For Jason, he can quickly see upcoming medication tasks without overwhelming his already busy schedule.
+
+<img src="screens/home - create task.jpg" width="70">
+<img src="screens/home - taking picture.jpg" width="70">
+<img src="screens/home - recommended tasks.jpg" width="70">
+
+MediMate offers two ways to add medications...
+- Manual Entry – For users who prefer to input details themselves.
+- AI-Powered – Users can take a picture of their medication label, and MediMate’s AI will extract key details like dosage, frequency, and time of day, then suggest recommended medication tasks. Additionally, a summary of type of medication.
+
+🔹 For Margaret: No more struggling with small print—she can simply take a picture, and MediMate will summarize her medication details in an easy-to-read format.
+
+🔹 For Jason: This eliminates the tedious manual input process, saving him time and reducing frustration.
+
+<img src="screens/home - complete tasks.jpg" width="70">
+
+Users can check off medications once taken. The calendar colors visually indicate progress:
+
+- 🟩 Green – All medications taken.
+- 🟨 Yellow – Some medications missed.
+- 🟥 Red – No medications taken.
+
+Additionally, MediMate introduces a streak counter when users consistently take medications for three or more consecutive days, adding an element of motivation.
+
+🔹 For Margaret: She gets an easy visual cue to confirm her medication intake for the day.
+
+🔹 For Jason: The streak feature keeps him engaged and accountable.
+
+##### 🔔 Smart Reminders
+<img src="screens/settings.jpg" width="70">
+
+The setting of reminders is accessed through the settings screen which is accecesed from the home screen top right icon.  
+
+<img src="screens/settings - reminders.jpg" width="70">
+<img src="screens/settings - reminder set time.jpg" width="70">
+<img src="screens/settings - reminders example.jpg" width="70">
+
+Unlike generic alarms, MediMate’s reminders are customized and consolidated. Users can...
+
+- ✔ Enable reminders for morning, afternoon, or night on a particular day of the week if needed.
+- ✔ Set specific times for notifications.
+- ✔ Avoid alert overload by grouping medications into fewer, well-timed reminders.
+
+🔹 For Margaret: She receives structured, easy-to-manage reminders rather than an overwhelming number of notifications.
+
+🔹 For Jason: The reminders integrate smoothly into his routine without becoming a distraction.
+
+##### Health analysis & medication adherance history
+
+
+##### 🤖 AI Chatbot Support
+
+
+##### Community support
+
+
+##### 🎯 Gamification & rewards
+
+
+##### Others
+<img src="screens/settings - set language.jpg" width="70">
+<img src="screens/change language - example 1.jpg" width="70">
+<img src="screens/change language - example 2.jpg" width="70">
+<img src="screens/settings - profile.jpg" width="70">
+<img src="screens/settings - profile edit.jpg" width="70">
+<img src="screens/settings - about app.jpg" width="70">
+<img src="screens/settings - privacy policy.jpg" width="70">
+<img src="screens/settings - terms & conditions.jpg" width="70">
+<img src="screens/dark mode - example 1.jpg" width="70">
+<img src="screens/dark mode - example 2.jpg" width="70">
+
+Our other features of MediMate ensures accessibility for all users by offering...
+- Multi-language support (English, Chinese, Spanish).
+- Dark mode for better readability in different lighting conditions.
+- Customizable profiles for a personalized experience.
+
+🔹 For Margaret: She can read instructions in her preferred language and adjust the app’s appearance for better visibility.
+
+🔹 For Jason: He can personalize his settings for an efficient and distraction-free experience.
+
+Through these well-integrated features, MediMate transforms medication management into a stress-free and engaging experience, perfectly addressing the needs of Margaret, Jason, and many others like them! Now, how does our app work in real life? Watch our story video that walks through a typical day using MediMate. 
+- Follow Margaret as she navigates through the app, setting her preferred language, adjusting settings for better visibility, and ensuring she never misses a dose.
+- See how Jason benefits from automated reminders and personalized schedules, making his medication routine more structured and manageable.
+
+<video width="600" controls>
+  <source src="./CS461 AY2024-T2 G1-7 MediMate - Story Video" type="video/mp4">
+  Your browser does not support the video tag.
+</video>
+
+## Prototype Development  
+### **Implementation process**  
+When we first set out to prototype MediMate, we knew we wanted to create an app that was not just functional but also intuitive, engaging, and accessible. To achieve this, we looked to some of the best existing health and medication management apps for inspiration. We studied their strengths, identified common pain points, and handpicked the most effective features then refined and integrated them into MediMate to create an experience tailored to our users’ needs.
+
+Our design process began in Figma, where each team member focused on a specific feature, ensuring that every part of the app was thoughtfully crafted. However, designing in parallel came with its challenges. With each of us contributing different ideas, we quickly realized the importance of regular discussions and iterative refinement to maintain a consistent user experience.
+
+🔗 **Figma Wireframe:** [View Prototype](https://www.figma.com/design/Y1uQW329oLIwTGIpS9DzNO/CS461---Team-7-(Prototype)?node-id=1-427&t=eDpaqmjBseSyUBGS-1)
+
+We held weekly team meetings to iron out inconsistencies and align our vision. One major design challenge we faced was the navigation structure. Initially, we had a dedicated "Reminders" tab in the bottom navigation bar. While reminders are a core feature of MediMate, we found that the sheer number of primary screens made navigation cluttered. After much debate, we relocated reminders to the Settings page which was easily accessable from the home screen, making space for a Health & Medication Adherence Tracker from the bottom navigation bar. This shift allowed us to provide users with deeper insights into their medication habits, helping them track their adherence over time, a crucial addition for those managing chronic conditions. 
+
+After finalizing the Figma wireframes and agreeing on a direction, our next step was to bring the design to life through development. We adopted a collaborative approach, with each team member working on different screens while Kelyn took charge of setting up the project's base. Kelyn laid down the foundational structure of the app, including configuring the theme, styling, and bottom navigation bar. The bottom navigation bar was crucial, as it would be the primary way users navigate through the app, and each of us was assigned a tab in the navigation.
+
+We broke the development process into individual tasks based on the screens we were responsible for. Each member focused on developing their own features, ensuring we could work in parallel. Throughout this phase, we held weekly meetings to discuss progress, provide feedback, and ensure everyone was on the same page. These meetings were vital because they allowed us to see each other's work, share suggestions, and make sure that our different screens aligned with the overall app vision.
+
+Once the individual screens were ready, it was time for integration. We carefully merged each member’s feature into the app, ensuring that the bottom navigation bar linked seamlessly to the corresponding tabs. Each of us had our dedicated section in the navigation, from medication tracking to reminders, health tracking, and AI chatbot support. This integration step was crucial for maintaining a smooth user experience as it ensured that all the individual features were now accessible within one unified app interface.
+
+After the integration, we moved on to the next phase: refining the UI for consistency. This step involved reviewing all the screens and making adjustments to ensure they adhered to the same design principles. From font choices and button sizes to spacing and color schemes, we ensured everything felt cohesive and polished. Any discrepancies between the screens were corrected, ensuring a seamless visual experience for the user.
+
+Once everything was more or less complete, we began doing test runs of the app. We tested the entire flow from a user’s perspective to make sure the features worked as intended. These tests helped identify usability issues or areas where the flow could be smoother. We tested everything from setting reminders to tracking medication adherence, ensuring the app was intuitive and functional. After addressing any issues that came up during testing, we refined the app further and made final tweaks to improve the user experience. The result was an app that not only looked great but also provided a smooth, engaging experience for our users.
+
+This collaborative development process—coupled with iterative refinement and thorough testing—ensured that MediMate became a comprehensive and well-rounded solution for medication management. It was a product of teamwork, constant feedback, and dedication to providing the best experience possible for our users.
+
+### **Software Components**  
+- [Android Studio](https://developer.android.com/studio)
+- [![Jetpack Compose](https://img.shields.io/badge/Jetpack%20Compose-%2300C853.svg?style=flat&logo=android&logoColor=white)](https://developer.android.com/jetpack/compose)  
+- Kotlin 2.1+
+- Gradle 8.10.2+
+- SDK 26+
+
+### **Code Organization**  
+```
+📂 app
+┣ 📂 manifests
+┃ ┣ 📜 AndroidManifest.xml
+┣ 📂 kotlin+java/com/example/medimate
+┃ ┣ 📂 ui             # UI components (Jetpack Compose)
+┃ ┣ 📂 data           # Data layer (Repositories, DAOs)
+┃ ┣ 📂 model          # Business logic (Viewmodels)
+┃ ┣ 📜 BaseAcitivity.kt
+┃ ┗ 📜 MainActivity.kt
+┣ 📂 res
+┃ ┣ 📂 anim           # Animations
+┃ ┣ 📂 drawable       # Images & icons
+┃ ┣ 📂 layout         # Layout XML files
+┃ ┣ 📂 menu           # Menu XML files
+┃ ┣ 📂 mipmap         # Launcher icons
+┃ ┣ 📂 navigation     # Navigation bar
+┃ ┣ 📂 values         # Strings, themes, colors
+┗ ┗ 📂 xml            # Miscellaneous XML files
+
+📂 Gradle Scripts
+┃ 📜 build.gradle.kts (project)
+┃ 📜 build.gradle.kts (app)
+┃ 📜 proguard-rules.pro
+┃ 📜 gradle.properties (project)
+┃ 📜 gradle.properties (global)
+┃ 📜 gradle-wrapper.properties (gradle version)
+┃ 📜 libs.versions.toml (version catalog)
+┃ 📜 local.properties (sdk location)
+┗ 📜 settings.gradle.kts
+```
+
+### **Setup & Deployment**  
+1. Clone the repository:
+   ```sh
+   git clone https://github.com/cs461-slay/project-cs461-ay2024-t2-g1-7.git
+   cd project-cs461-ay2024-t2-g1-7
+   ```
+2. Open the project in Android Studio.
+3. Sync Gradle and build the project.
+4. Run the app on an emulator or a physical device.
+
+## Glow Up Journey  
+### Kelyn Wong
+#### Contributions
+
+#### Growth Journey
+
+
+### Gaberiel Wong
+#### Contributions
+
+#### Growth Journey
+
+### Soh Yao Hui
+#### Contributions
+
+#### Growth Journey
+
+### Clara Tan
+#### Contributions
+
+#### Growth Journey
+
+
+---
