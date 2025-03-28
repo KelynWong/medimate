@@ -84,16 +84,20 @@ MediMate also prioritizes inclusivity with multi-language support (English, Chin
 
 #### Screens and features
 ##### 📷 Welcome to our app
-<img src="screens/welcome.jpg" width="70">
-<img src="screens/login.jpg" width="70">
-<img src="screens/sign up.jpg" width="70">
+<div style="display: flex; flex-wrap: wrap; gap: 5px;">
+   <img src="screens/welcome.jpg" width="100">
+   <img src="screens/login.jpg" width="100">
+   <img src="screens/sign up.jpg" width="100">
+</div>
 
 Upon launching the app, users are greeted with a simple and intuitive welcome screen. They can log in or create an account to begin managing their medications. This streamlined onboarding ensures that even less tech-savvy users, like Margaret, can easily navigate the setup process without frustration.
 
 ##### 📷 Medication Tracking
-<img src="screens/home - this week view.jpg" width="70">
-<img src="screens/home - this month view.jpg" width="70">
-<img src="screens/home - this year view.jpg" width="70">
+<div style="display: flex; flex-wrap: wrap; gap: 5px;">
+   <img src="screens/home - this week view.jpg" width="100">
+   <img src="screens/home - this month view.jpg" width="100">
+   <img src="screens/home - this year view.jpg" width="100">
+</div>
 
 After logging/signing up, the users are greeted with the home screen. The home screen presents a clear and organized medication schedule. Users can view their daily tasks categorized into morning, afternoon, and night, reflecting the most common medication routines. They can also switch between weekly, monthly, and yearly views, making it easier to track long-term adherence and plan ahead.
 
@@ -101,9 +105,11 @@ After logging/signing up, the users are greeted with the home screen. The home s
 
 🔹 For Jason, he can quickly see upcoming medication tasks without overwhelming his already busy schedule.
 
-<img src="screens/home - create task.jpg" width="70">
-<img src="screens/home - taking picture.jpg" width="70">
-<img src="screens/home - recommended tasks.jpg" width="70">
+<div style="display: flex; flex-wrap: wrap; gap: 5px;">
+   <img src="screens/home - create task.jpg" width="100">
+   <img src="screens/home - taking picture.jpg" width="100">
+   <img src="screens/home - recommended tasks.jpg" width="100">
+</div>
 
 MediMate offers two ways to add medications...
 - Manual Entry – For users who prefer to input details themselves.
@@ -113,7 +119,7 @@ MediMate offers two ways to add medications...
 
 🔹 For Jason: This eliminates the tedious manual input process, saving him time and reducing frustration.
 
-<img src="screens/home - complete tasks.jpg" width="70">
+<img src="screens/home - complete tasks.jpg" width="100">
 
 Users can check off medications once taken. The calendar colors visually indicate progress:
 
@@ -128,13 +134,15 @@ Additionally, MediMate introduces a streak counter when users consistently take 
 🔹 For Jason: The streak feature keeps him engaged and accountable.
 
 ##### 🔔 Smart Reminders
-<img src="screens/settings.jpg" width="70">
+<img src="screens/settings.jpg" width="100">
 
 The setting of reminders is accessed through the settings screen which is accecesed from the home screen top right icon.  
 
-<img src="screens/settings - reminders.jpg" width="70">
-<img src="screens/settings - reminder set time.jpg" width="70">
-<img src="screens/settings - reminders example.jpg" width="70">
+<div style="display: flex; flex-wrap: wrap; gap: 5px;">
+   <img src="screens/settings - reminders.jpg" width="100">
+   <img src="screens/settings - reminder set time.jpg" width="100">
+   <img src="screens/settings - reminders example.jpg" width="100">
+</div>
 
 Unlike generic alarms, MediMate’s reminders are customized and consolidated. Users can...
 
@@ -159,16 +167,18 @@ Unlike generic alarms, MediMate’s reminders are customized and consolidated. U
 
 
 ##### Others
-<img src="screens/settings - set language.jpg" width="70">
-<img src="screens/change language - example 1.jpg" width="70">
-<img src="screens/change language - example 2.jpg" width="70">
-<img src="screens/settings - profile.jpg" width="70">
-<img src="screens/settings - profile edit.jpg" width="70">
-<img src="screens/settings - about app.jpg" width="70">
-<img src="screens/settings - privacy policy.jpg" width="70">
-<img src="screens/settings - terms & conditions.jpg" width="70">
-<img src="screens/dark mode - example 1.jpg" width="70">
-<img src="screens/dark mode - example 2.jpg" width="70">
+<div style="display: flex; flex-wrap: wrap; gap: 5px;">
+   <img src="screens/settings - set language.jpg" width="100">
+   <img src="screens/change language - example 1.jpg" width="100">
+   <img src="screens/change language - example 2.jpg" width="100">
+   <img src="screens/settings - profile.jpg" width="100">
+   <img src="screens/settings - profile edit.jpg" width="100">
+   <img src="screens/settings - about app.jpg" width="100">
+   <img src="screens/settings - privacy policy.jpg" width="100">
+   <img src="screens/settings - terms & conditions.jpg" width="100">
+   <img src="screens/dark mode - example 1.jpg" width="100">
+   <img src="screens/dark mode - example 2.jpg" width="100">
+</div>
 
 Our other features of MediMate ensures accessibility for all users by offering...
 - Multi-language support (English, Chinese, Spanish).
@@ -263,9 +273,61 @@ This collaborative development process—coupled with iterative refinement and t
 ## Glow Up Journey  
 ### Kelyn Wong
 #### Contributions
+- Figma wireframe
+- Project set up (bottom app navigation bar, app theming (colors/fonts), app icon design)
+- Login/signup screens
+
+<div style="display: flex; flex-wrap: wrap; gap: 5px;">
+   <img src="screens/welcome.jpg" width="100">
+   <img src="screens/login.jpg" width="100">
+   <img src="screens/sign up.jpg" width="100">
+</div>
+
+- Home screens (medication tracker)
+
+<div style="display: flex; flex-wrap: wrap; gap: 5px;">
+   <img src="screens/home - this week view.jpg" width="100">
+   <img src="screens/home - this month view.jpg" width="100">
+   <img src="screens/home - this year view.jpg" width="100">
+   <img src="screens/home - create task.jpg" width="100">
+   <img src="screens/home - taking picture.jpg" width="100">
+   <img src="screens/home - recommended tasks.jpg" width="100">
+   <img src="screens/home - complete tasks.jpg" width="100">
+</div>
+
+- Settings screens
+
+<div style="display: flex; flex-wrap: wrap; gap: 5px;">
+   <img src="screens/settings.jpg" width="100">
+   <img src="screens/settings - reminders.jpg" width="100">
+   <img src="screens/settings - reminder set time.jpg" width="100">
+   <img src="screens/settings - reminders example.jpg" width="100">
+   <img src="screens/settings - set language.jpg" width="100">
+   <img src="screens/change language - example 1.jpg" width="100">
+   <img src="screens/change language - example 2.jpg" width="100">
+   <img src="screens/settings - profile.jpg" width="100">
+   <img src="screens/settings - profile edit.jpg" width="100">
+   <img src="screens/settings - about app.jpg" width="100">
+   <img src="screens/settings - privacy policy.jpg" width="100">
+   <img src="screens/settings - terms & conditions.jpg" width="100">
+</div>
 
 #### Growth Journey
+Throughout the development of MediMate, I applied several key concepts learned in class. Utilizing Jetpack Compose allowed me to create a modular, reusable UI, which ensured the design was smooth and maintainable. Implementing LazyColumn and LazyRow allowed me to efficiently manage dynamic data like medication tracking lists, improving performance with large datasets. By following Material Design principles, I maintained a cohesive and visually appealing layout with consistent color themes and typography. I integrated a bottom navigation bar for seamless transitions between features and organized the app using a data-model-UI architecture. This structure made the app clear and scalable. The UI also dynamically updated based on real-time data, enhancing interactivity through LiveData and State management. To ensure inclusivity, I added multi-language support and accessibility features like dark mode and screen reader compatibility. This project strengthened my practical knowledge of Android development and gave me hands-on experience in building user-friendly, interactive applications.
 
+The most challenging and rewarding aspect of my contribution to MediMate was implementing the calendar view for the "This Week," "This Month," and "This Year" sections on the homepage. Here's a summary of the work involved...
+
+- **Complex UI Logic with Nested Composables**: I used nested composables to dynamically render the calendar view based on the selected time range (week, month, or year). This required thoughtful organization of UI components, with each calendar view utilizing different layouts such as LazyVerticalGrid and HorizontalPager to display the relevant date range.
+- **Dynamic Date Alignment & Conditional UI**: I implemented logic to align the calendar view with the current day of the week, ensuring an accurate display of the date grid. Days that didn't belong to the selected month were visually greyed out, providing clear separation from the active days.
+
+- **Color-coded Task Indicators**: Each calendar day was color-coded based on task completion status which made it easy for users to track their medication adherence at a glance. The streak count was also displayed to show progress in a fun and engaging way.
+   - 🟢 Green for fully completed tasks.
+   - 🟡 Yellow for partially completed tasks.
+   - 🔴 Red for no tasks completed.
+
+- **UI Refinement & State Management**: The calendar view leverages Jetpack Compose's powerful state management to create a dynamic, responsive user interface. Using remember and mutableStateOf, the calendar view can reactively update its display based on user interactions in real-time making it highly interactive. Users could click on any day to view detailed information about their medication tasks. The selected day was highlighted, enhancing user engagement.
+
+Implementing this feature was a technically challenging task, but it was incredibly fulfilling to see it come to life. It significantly improved the user experience by providing an intuitive way to track medication adherence, and it showcased my growth in Jetpack Compose development.
 
 ### Gaberiel Wong
 #### Contributions
