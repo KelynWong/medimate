@@ -28,6 +28,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -51,8 +52,6 @@ import coil.decode.GifDecoder
 import coil.request.ImageRequest
 import com.example.medimate.R
 import kotlin.random.Random
-import androidx.compose.runtime.LaunchedEffect
-import kotlinx.coroutines.delay
 
 @Composable
 fun GashaponScreen(navController: NavController) {
@@ -139,7 +138,7 @@ fun GameScreen() {
         ) {
             GashaponMachine(vouchers, showGif, showTaskDialog)
             Text(
-                "Try your luck to win incredible prices!",
+                stringResource(R.string.gashapon_promo_text),
                 style = MaterialTheme.typography.titleLarge,
                 fontWeight = FontWeight.Bold,
                 textAlign = TextAlign.Center,
@@ -201,7 +200,7 @@ fun TopMachine() {
         colors = CardDefaults.cardColors(containerColor = customColor())
     ) {
         Text(
-            text = "Gashapon Machine",
+            text = stringResource(R.string.gashapon_machine_title),
             style = MaterialTheme.typography.titleLarge, // Increased font size
             fontWeight = FontWeight.Bold,
             textAlign = TextAlign.Center,
@@ -259,29 +258,29 @@ fun MiddleMachine(vouchers: List<String> = listOf()) {
 fun BottomMachine(showGif: MutableState<Boolean>, showTaskDialog: MutableState<Boolean>) {
     val imageId = remember { mutableStateOf(R.drawable.reward) }
     val imageName = remember { mutableStateOf("") }
+    val evoucherText = stringResource(R.string.evoucher)
 
     LaunchedEffect(showTaskDialog.value) {
         if (showTaskDialog.value) {
             val rewardAll = listOf(
-                "$5 FairPrice eVoucher",
-                "$10 Sheng Siong eVoucher",
-                "$11 Cold Storage eVoucher",
-                "$12 FairPrice eVoucher",
-                "$13 Cold Storage eVoucher",
-                "$14 Sheng Siong eVoucher",
-                "$15 FairPrice eVoucher",
-                "$16 Sheng Siong eVoucher"
+                "$5 FairPrice $evoucherText",
+                "$10 Sheng Siong $evoucherText",
+                "$11 Cold Storage $evoucherText",
+                "$12 FairPrice $evoucherText",
+                "$13 Cold Storage $evoucherText",
+                "$14 Sheng Siong $evoucherText",
+                "$15 FairPrice $evoucherText",
+                "$16 Sheng Siong $evoucherText"
             )
 
             val randomReward = rewardAll[Random.nextInt(rewardAll.size)]
-            val imageRes = when {
+            imageName.value = randomReward
+            imageId.value = when {
                 "FairPrice" in randomReward -> R.drawable.fairprice
                 "Sheng Siong" in randomReward -> R.drawable.sheng_siong
                 "Cold Storage" in randomReward -> R.drawable.cold_storage
-                else -> R.drawable.reward // Optional default case
+                else -> R.drawable.reward
             }
-            imageId.value = imageRes
-            imageName.value = randomReward
         }
     }
 
@@ -315,17 +314,6 @@ fun BottomMachine(showGif: MutableState<Boolean>, showTaskDialog: MutableState<B
                     .padding(start = 10.dp)
                     .clickable { /* Redeem Reward */ }
             ) {
-                val rewardAll = listOf(
-                    "$5 FairPrice eVoucher",
-                    "$10 Sheng Siong eVoucher",
-                    "$11 Cold Storage eVoucher",
-                    "$12 FairPrice eVoucher",
-                    "$13 Cold Storage eVoucher",
-                    "$14 Sheng Siong eVoucher",
-                    "$15 FairPrice eVoucher",
-                    "$16 Sheng Siong eVoucher"
-                )
-
                 Icon(
                     painter = painterResource(id = R.drawable.gashaponbutton),
                     contentDescription = "Redeem",
@@ -346,7 +334,7 @@ fun BottomMachine(showGif: MutableState<Boolean>, showTaskDialog: MutableState<B
                     .height(70.dp)
             ) {
                 Text(
-                    text = "100\nPoints",
+                    text = stringResource(R.string.gashapon_points_text),
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold,
                     modifier = Modifier

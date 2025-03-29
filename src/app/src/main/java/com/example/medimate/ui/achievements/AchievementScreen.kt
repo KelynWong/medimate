@@ -13,39 +13,30 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.layout.wrapContentHeight
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -55,12 +46,6 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import com.example.medimate.R
-import com.example.medimate.model.Frequency
-import com.example.medimate.model.MedicationTask
-import com.example.medimate.model.TimeOfDay
-import com.example.medimate.ui.home.DialogTaskItem
-import com.example.medimate.ui.home.HomeViewModel
-import java.time.LocalDate
 
 @Composable
 fun AchievementScreen(
@@ -149,7 +134,7 @@ fun HeaderSection() {
         verticalAlignment = Alignment.CenterVertically
     ) {
         Text(
-            text = "Achievement",
+            text = stringResource(R.string.achievement_title),
             style = MaterialTheme.typography.titleLarge,
             fontWeight = FontWeight.Bold
         )
@@ -192,7 +177,7 @@ fun ProfileSection(
                 }
                 Column {
                     Text(
-                        text = "5 Lvl",
+                        text = stringResource(R.string.achievement_level_format, 5),
                         style = MaterialTheme.typography.bodySmall,
                         fontWeight = FontWeight.Bold
                     )
@@ -238,7 +223,7 @@ fun ProfileSection(
                                 .weight(1f)
                         )
                         Text(
-                            text = "Healthpoints",
+                            text = stringResource(R.string.achievement_healthpoints),
                             style = MaterialTheme.typography.bodyLarge,
                             fontWeight = FontWeight.Bold,
                             textAlign = TextAlign.Center,
@@ -265,7 +250,7 @@ fun ProfileSection(
                         .padding(top = 8.dp)
                 ) {
                     Text(
-                        text = "Redeem\n Reward ",
+                        text = stringResource(R.string.achievement_redeem_reward),
                         style = MaterialTheme.typography.bodyMedium,
                         fontWeight = FontWeight.Bold
                     )
@@ -285,7 +270,7 @@ fun ProfileSection(
                         .padding(top = 8.dp)
                 ) {
                     Text(
-                        text = "Play Games",
+                        text = stringResource(R.string.achievement_play_games),
                         style = MaterialTheme.typography.bodyMedium,
                         fontWeight = FontWeight.Bold
                     )
@@ -315,7 +300,7 @@ fun BadgesSection() {
     ) {
         Column(modifier = Modifier.padding(10.dp)) {
             Text(
-                text = "Badges (12/60)",
+                text = stringResource(R.string.achievement_badges_count, 12, 60),
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.Bold
             )
@@ -324,12 +309,20 @@ fun BadgesSection() {
                 horizontalArrangement = Arrangement.SpaceEvenly
             ) {
                 listOf(
-                    Triple("Early Bird", "You're always ahead of the game! This badge is awarded for taking your medication early and staying proactive about your health", R.drawable.perfect),
-                    Triple("Punctual Pro", "Right on time, every time! This badge celebrates your commitment to taking your medication exactly when it's due", R.drawable.punctual),
                     Triple(
-                        "Consistency Champ",
-                        "Health is all about habits! You've earned this badge for consistently following your medication routine without missing a beat",
-                        R.drawable.consistent
+                        stringResource(id = R.string.achievement_badge_early_bird_name),
+                        stringResource(id = R.string.achievement_badge_early_bird_desc),
+                        R.drawable.perfect,
+                    ),
+                    Triple(
+                        stringResource(id = R.string.achievement_badge_punctual_pro_name),
+                        stringResource(id = R.string.achievement_badge_punctual_pro_desc),
+                        R.drawable.punctual,
+                    ),
+                    Triple(
+                        stringResource(id = R.string.achievement_badge_consistency_champ_name),
+                        stringResource(id = R.string.achievement_badge_consistency_champ_desc),
+                        R.drawable.consistent,
                     )
                 ).forEach { (name, description, imageRes) ->
                     Column(
@@ -356,7 +349,6 @@ fun BadgesSection() {
                                 imageDesc = imgDesc.value
                             )
                         }
-
                         Text(
                             text = name,
                             style = MaterialTheme.typography.bodyMedium,
@@ -387,7 +379,7 @@ fun StreakSection() {
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             Text(
-                text = "Weekly Streak",
+                text = stringResource(R.string.achievement_weekly_streak),
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.Bold,
                 modifier = Modifier.align(Alignment.Start)
@@ -398,9 +390,22 @@ fun StreakSection() {
                 horizontalArrangement = Arrangement.SpaceEvenly,
                 modifier = Modifier.fillMaxWidth()
             ) {
-                val days = listOf("Mon", "Tue", "Wed", "Thur", "Fri", "Sat", "Sun")
-                val completed = setOf("Mon", "Tue", "Wed")
+                val days = listOf(
+                    R.string.achievement_mon,
+                    R.string.achievement_tue,
+                    R.string.achievement_wed,
+                    R.string.achievement_thur,
+                    R.string.achievement_fri,
+                    R.string.achievement_sat,
+                    R.string.achievement_sun
+                )
+                val completed = setOf(
+                    R.string.achievement_mon,
+                    R.string.achievement_tue,
+                    R.string.achievement_wed
+                )
                 days.forEach { day ->
+                    val dayText:String = stringResource(day)
                     Column(horizontalAlignment = Alignment.CenterHorizontally) {
                         Box(
                             modifier = Modifier
@@ -418,7 +423,7 @@ fun StreakSection() {
                         }
                         Spacer(modifier = Modifier.height(4.dp))
                         Text(
-                            text = day,
+                            text = dayText,
                             style = MaterialTheme.typography.bodyMedium
                         )
                     }
@@ -439,14 +444,14 @@ fun ChallengesSection() {
     ) {
         Column(modifier = Modifier.padding(10.dp)) {
             Text(
-                text = "Daily Challenges",
+                text = stringResource(R.string.achievement_daily_challenges),
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.Bold
             )
             val challenges = listOf(
-                "Kickstart your day — take all your morning meds like a champ!" to 21,
-                "Stay on track — take your afternoon meds right on time!" to 15,
-                "Stay healthy — take all your daily meds as needed!" to 10
+                stringResource(R.string.achievement_challenge_morning) to 21,
+                stringResource(R.string.achievement_challenge_afternoon) to 15,
+                stringResource(R.string.achievement_challenge_daily) to 10
             )
             challenges.forEach { (challenge, points) ->
                 Row(

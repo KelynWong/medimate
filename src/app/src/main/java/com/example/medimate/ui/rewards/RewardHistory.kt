@@ -64,14 +64,14 @@ fun RewardHistory(navController: NavController) {
         ) {
             // Header
             Text(
-                text = "Rewards",
+                text = stringResource(R.string.reward_history_title),
                 style = MaterialTheme.typography.titleLarge,
                 fontWeight = FontWeight.Bold,
             )
 
             Spacer(Modifier.height(16.dp))
             Text(
-                text = "Latest Record",
+                text = stringResource(R.string.reward_history_latest_record),
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.Bold,
             )
@@ -93,12 +93,15 @@ fun RewardHistory(navController: NavController) {
                             .fillMaxWidth()
                     ) {
                         val pointClaimHistory = listOf(
-                            "Claim FairPrice eVoucher on 18 Dec 2025",
-                            "Claim Cold Storage eVoucher on 19 Dec 2025",
-                            "Claim Sheng Siong eVoucher on 20 Dec 2025",
-                            "Claim FairPrice eVoucher on 21 Dec 2025",
-                            "Claim FairPrice eVoucher on 22 Dec 2025",
-                            "Claim FairPrice eVoucher on 23 Dec 2025"
+                            stringResource(R.string.reward_history_claim_fairprice, "18 Dec 2025"),
+                            stringResource(
+                                R.string.reward_history_claim_coldstorage,
+                                "19 Dec 2025"
+                            ),
+                            stringResource(R.string.reward_history_claim_shengsiong, "20 Dec 2025"),
+                            stringResource(R.string.reward_history_claim_fairprice, "21 Dec 2025"),
+                            stringResource(R.string.reward_history_claim_fairprice, "22 Dec 2025"),
+                            stringResource(R.string.reward_history_claim_fairprice, "23 Dec 2025")
                         )
                         Column(
                             modifier = Modifier
@@ -127,18 +130,19 @@ fun RewardHistory(navController: NavController) {
             ) {
                 Spacer(Modifier.height(16.dp))
                 Text(
-                    text = "Expiring Soon",
+                    text = stringResource(R.string.reward_history_expiring_soon),
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold,
                 )
 
                 // Rewards List
                 val rewardExpiring = mapOf(
-                    "$5 FairPrice eVoucher" to 750,
-                    "$10 Cold Storage eVoucher" to 1500,
-                    "$5 FairPrice eVoucher" to 750,
-                    "$10 Sheng Siong eVoucher" to 1500
+                    "$5 FairPrice ${stringResource(R.string.evoucher)}" to 750,
+                    "$10 Cold Storage ${stringResource(R.string.evoucher)}" to 1500,
+                    "$5 FairPrice ${stringResource(R.string.evoucher)}" to 750,
+                    "$10 Sheng Siong ${stringResource(R.string.evoucher)}" to 1500
                 )
+
                 Column(
                     modifier = Modifier
                         .verticalScroll(rememberScrollState())
@@ -162,16 +166,16 @@ fun RewardHistory(navController: NavController) {
             ) {
                 Spacer(Modifier.height(16.dp))
                 Text(
-                    text = "Active",
+                    text = stringResource(R.string.reward_history_active),
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold,
                 )
                 // Rewards List
                 val rewardActive = mapOf(
-                    "$5 FairPrice eVoucher" to 750,
-                    "$10 Sheng Siong eVoucher" to 1500,
-                    "$52 FairPrice eVoucher" to 750,
-                    "$11 Sheng Siong eVoucher" to 1500
+                    "$5 FairPrice ${stringResource(R.string.evoucher)}" to 750,
+                    "$10 Sheng Siong ${stringResource(R.string.evoucher)}" to 1500,
+                    "$52 FairPrice ${stringResource(R.string.evoucher)}" to 750,
+                    "$11 Sheng Siong ${stringResource(R.string.evoucher)}" to 1500
                 )
                 Column(
                     modifier = Modifier
@@ -235,7 +239,7 @@ fun RewardHistoryButton(color: Color, modifier: Modifier) {
                     .height(50.dp),
             )
             Text(
-                text = "View History",
+                text = stringResource(R.string.reward_history_view_history),
                 style = MaterialTheme.typography.bodyMedium,
                 lineHeight = 14.sp,
                 color = Color.Black,
@@ -271,7 +275,10 @@ fun RewardItemHistory(voucher: String, points: Int, logo: Int) {
                     fontWeight = FontWeight.Bold
                 )
                 Spacer(modifier = Modifier.height(4.dp))
-                Text(text = "$points Healthpoints", style = MaterialTheme.typography.titleSmall)
+                Text(
+                    text = stringResource(R.string.reward_history_points_format, points),
+                    style = MaterialTheme.typography.titleSmall
+                )
             }
         }
     }

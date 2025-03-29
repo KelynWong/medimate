@@ -129,6 +129,85 @@
     <string name="auth_privacy_policy">Política de privacidad</string>
     <string name="auth_and">y</string>
 
+    <!-- Achievements screen -->
+    <string name="achievement_title">Logros</string>
+    <string name="achievement_level_format">Nivel %1$d</string>
+    <string name="achievement_healthpoints">Puntos de salud</string>
+    <string name="achievement_redeem_reward">Canjear\nRecompensa</string>
+    <string name="achievement_play_games">Jugar juegos</string>
+    <string name="achievement_badges_count">Insignias (%1$d/%2$d)</string>
+    <string name="achievement_badge_early_bird_name">Madrugador</string>
+    <string name="achievement_badge_early_bird_desc">¡Siempre estás un paso adelante! Esta insignia se otorga por tomar tu medicación temprano y ser proactivo con tu salud.</string>
+    <string name="achievement_badge_punctual_pro_name">Profesional Puntual</string>
+    <string name="achievement_badge_punctual_pro_desc">¡Siempre a tiempo! Esta insignia celebra tu compromiso de tomar la medicación exactamente cuando corresponde.</string>
+    <string name="achievement_badge_consistency_champ_name">Campeón de la Constancia</string>
+    <string name="achievement_badge_consistency_champ_desc">¡La salud se trata de hábitos! Has ganado esta insignia por seguir tu rutina de medicación consistentemente sin faltar una vez.</string>
+    <string name="achievement_weekly_streak">Racha Semanal</string>
+    <string name="achievement_mon">Lun</string>
+    <string name="achievement_tue">Mar</string>
+    <string name="achievement_wed">Mié</string>
+    <string name="achievement_thur">Jue</string>
+    <string name="achievement_fri">Vie</string>
+    <string name="achievement_sat">Sáb</string>
+    <string name="achievement_sun">Dom</string>
+    <string name="achievement_daily_challenges">Desafíos Diarios</string>
+    <string name="achievement_challenge_morning">Comienza tu día — ¡toma todas tus medicinas matutinas como un campeón!</string>
+    <string name="achievement_challenge_afternoon">Mantente en camino — ¡toma tus medicinas de la tarde a tiempo!</string>
+    <string name="achievement_challenge_daily">Mantente saludable — ¡toma todas tus medicinas diarias según sea necesario!</string>
+    <string name="achievement_points_format">+%1$d</string>
+    <string name="achievement_progress_format">%1$d/%2$d</string>
+    <string name="achievement_home_close">Cerrar</string>
+    <string name="achievement_badge_content_description">Insignia</string>
+
+    <!-- Avatar screen -->
+    <string name="avatar_title">Mi Avatar</string>
+    <string name="avatar_back_button">Atrás</string>
+    <string name="avatar_pet_name">Dino</string>
+    <string name="avatar_exp_text">EXP %1$d/%2$d</string>
+    <string name="avatar_weight_value">0.89 kg</string>
+    <string name="avatar_weight_label">PESO</string>
+    <string name="avatar_height_value">0.18 m</string>
+    <string name="avatar_height_label">ALTURA</string>
+    <string name="avatar_state_value">Bebé</string>
+    <string name="avatar_state_label">ESTADO</string>
+    <string name="avatar_pet_message">¡Por favor toma tu medicación a tiempo y evolucionaré!</string>
+    <string name="avatar_pet_image_desc">Imagen de mascota</string>
+    <string name="avatar_evolve_image_desc">Imagen de evolución</string>
+
+    <!-- Gashapon screen -->
+    <string name="gashapon_promo_text">¡Prueba tu suerte para ganar premios increíbles!</string>
+    <string name="gashapon_machine_title">Máquina Gashapon</string>
+    <string name="gashapon_button_desc">Girar el gashapon</string>
+    <string name="gashapon_points_text">100\nPuntos</string>
+    <string name="gashapon_voucher_image_desc">Premio de vale</string>
+    <string name="gashapon_celebration_gif">Animación de celebración</string>
+    <string name="evoucher">vale electrónico</string>
+
+    <!-- Reward History screen -->
+    <string name="reward_history_back_button">Atrás</string>
+    <string name="reward_history_title">Recompensas</string>
+    <string name="reward_history_latest_record">Último registro</string>
+    <string name="reward_history_expiring_soon">Por expirar</string>
+    <string name="reward_history_active">Activo</string>
+    <string name="reward_history_view_history">Ver historial</string>
+    <string name="reward_history_view_history_desc">Ver historial</string>
+    <string name="reward_history_voucher_logo_desc">Logo del vale</string>
+    <string name="reward_history_points_format">%1$d Puntos de salud</string>
+
+    <string name="store_fairprice">FairPrice</string>
+    <string name="store_shengsiong">Sheng Siong</string>
+    <string name="store_coldstorage">Cold Storage</string>
+
+    <string name="reward_history_claim_fairprice">Canjeó vale electrónico FairPrice el %1$s</string>
+    <string name="reward_history_claim_shengsiong">Canjeó vale electrónico Sheng Siong el %1$s</string>
+    <string name="reward_history_claim_coldstorage">Canjeó vale electrónico Cold Storage el %1$s</string>
+
+    <!-- Reward screen -->
+    <string name="rewards_title">Recompensas</string>
+    <string name="rewards_my_healthpoints">Mis puntos de salud</string>
+    <string name="rewards_my_rewards">Mis recompensas</string>
+    <string name="rewards_catalogue">Catálogo</string>
+
     <!-- common -->
     <string name="terms_content">
         1. Aceptación de los Términos

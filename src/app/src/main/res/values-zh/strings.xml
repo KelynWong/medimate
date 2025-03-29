@@ -129,6 +129,85 @@
     <string name="auth_privacy_policy">隐私政策</string>
     <string name="auth_and">和</string>
 
+    <!-- Achievements screen -->
+    <string name="achievement_title">成就</string>
+    <string name="achievement_level_format">等级 %1$d</string>
+    <string name="achievement_healthpoints">健康点</string>
+    <string name="achievement_redeem_reward">兑换\n奖励</string>
+    <string name="achievement_play_games">玩游戏</string>
+    <string name="achievement_badges_count">徽章 (%1$d/%2$d)</string>
+    <string name="achievement_badge_early_bird_name">早起的鸟儿</string>
+    <string name="achievement_badge_early_bird_desc">您总是领先一步！此徽章授予那些提前服药并积极保持健康的人。</string>
+    <string name="achievement_badge_punctual_pro_name">准时达人</string>
+    <string name="achievement_badge_punctual_pro_desc">每次都很准时！此徽章表彰您坚持按时服药。</string>
+    <string name="achievement_badge_consistency_champ_name">坚持冠军</string>
+    <string name="achievement_badge_consistency_champ_desc">健康源于习惯！您因坚持服药而获得此徽章。</string>
+    <string name="achievement_weekly_streak">每周连续记录</string>
+    <string name="achievement_mon">周一</string>
+    <string name="achievement_tue">周二</string>
+    <string name="achievement_wed">周三</string>
+    <string name="achievement_thur">周四</string>
+    <string name="achievement_fri">周五</string>
+    <string name="achievement_sat">周六</string>
+    <string name="achievement_sun">周日</string>
+    <string name="achievement_daily_challenges">每日挑战</string>
+    <string name="achievement_challenge_morning">开启新的一天——像冠军一样服用所有早晨的药物！</string>
+    <string name="achievement_challenge_afternoon">保持正轨——准时服用下午的药物！</string>
+    <string name="achievement_challenge_daily">保持健康——根据需要服用每日药物！</string>
+    <string name="achievement_points_format">+%1$d</string>
+    <string name="achievement_progress_format">%1$d/%2$d</string>
+    <string name="achievement_home_close">关闭</string>
+    <string name="achievement_badge_content_description">徽章</string>
+
+    <!-- Avatar screen -->
+    <string name="avatar_title">我的虚拟形象</string>
+    <string name="avatar_back_button">返回</string>
+    <string name="avatar_pet_name">迪诺</string>
+    <string name="avatar_exp_text">经验值 %1$d/%2$d</string>
+    <string name="avatar_weight_value">0.89 公斤</string>
+    <string name="avatar_weight_label">体重</string>
+    <string name="avatar_height_value">0.18 米</string>
+    <string name="avatar_height_label">身高</string>
+    <string name="avatar_state_value">幼年</string>
+    <string name="avatar_state_label">状态</string>
+    <string name="avatar_pet_message">请按时服药，我会进化哦！！</string>
+    <string name="avatar_pet_image_desc">宠物图片</string>
+    <string name="avatar_evolve_image_desc">进化图片</string>
+
+    <!-- Gashapon screen -->
+    <string name="gashapon_promo_text">试试你的运气，赢取丰厚奖品！</string>
+    <string name="gashapon_machine_title">扭蛋机</string>
+    <string name="gashapon_button_desc">转动扭蛋</string>
+    <string name="gashapon_points_text">100\n积分</string>
+    <string name="gashapon_voucher_image_desc">优惠券奖品</string>
+    <string name="gashapon_celebration_gif">庆祝动画</string>
+    <string name="evoucher">电子券</string>
+
+    <!-- Reward History screen -->
+    <string name="reward_history_back_button">返回</string>
+    <string name="reward_history_title">奖励</string>
+    <string name="reward_history_latest_record">最新记录</string>
+    <string name="reward_history_expiring_soon">即将到期</string>
+    <string name="reward_history_active">有效</string>
+    <string name="reward_history_view_history">查看历史</string>
+    <string name="reward_history_view_history_desc">查看历史</string>
+    <string name="reward_history_voucher_logo_desc">优惠券标志</string>
+    <string name="reward_history_points_format">%1$d 健康点</string>
+
+    <string name="store_fairprice">FairPrice</string>
+    <string name="store_shengsiong">昇菘</string>
+    <string name="store_coldstorage">Cold Storage</string>
+
+    <string name="reward_history_claim_fairprice">于%1$s领取FairPrice电子券</string>
+    <string name="reward_history_claim_shengsiong">于%1$s领取昇菘电子券</string>
+    <string name="reward_history_claim_coldstorage">于%1$s领取Cold Storage电子券</string>
+
+    <!-- Reward screen -->
+    <string name="rewards_title">奖励</string>
+    <string name="rewards_my_healthpoints">我的健康点</string>
+    <string name="rewards_my_rewards">我的奖励</string>
+    <string name="rewards_catalogue">目录</string>
+
     <!-- common -->
     <string name="terms_content">
         1. 接受条款

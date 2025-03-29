@@ -128,6 +128,85 @@
     <string name="auth_privacy_policy">Privacy Policy</string>
     <string name="auth_and">and</string>
 
+    <!-- Achievements screen -->
+    <string name="achievement_title">Achievement</string>
+    <string name="achievement_level_format">%1$d Lvl</string>
+    <string name="achievement_healthpoints">Healthpoints</string>
+    <string name="achievement_redeem_reward">Redeem\nReward</string>
+    <string name="achievement_play_games">Play Games</string>
+    <string name="achievement_badges_count">Badges (%1$d/%2$d)</string>
+    <string name="achievement_badge_early_bird_name">Early Bird</string>
+    <string name="achievement_badge_early_bird_desc">You\'re always ahead of the game! This badge is awarded for taking your medication early and staying proactive about your health.</string>
+    <string name="achievement_badge_punctual_pro_name">Punctual Pro</string>
+    <string name="achievement_badge_punctual_pro_desc">Right on time, every time! This badge celebrates your commitment to taking your medication exactly when it\'s due.</string>
+    <string name="achievement_badge_consistency_champ_name">Consistency Champ</string>
+    <string name="achievement_badge_consistency_champ_desc">Health is all about habits! You\'ve earned this badge for consistently following your medication routine without missing a beat.</string>
+    <string name="achievement_weekly_streak">Weekly Streak</string>
+    <string name="achievement_mon">Mon</string>
+    <string name="achievement_tue">Tue</string>
+    <string name="achievement_wed">Wed</string>
+    <string name="achievement_thur">Thur</string>
+    <string name="achievement_fri">Fri</string>
+    <string name="achievement_sat">Sat</string>
+    <string name="achievement_sun">Sun</string>
+    <string name="achievement_daily_challenges">Daily Challenges</string>
+    <string name="achievement_challenge_morning">Kickstart your day — take all your morning meds like a champ!</string>
+    <string name="achievement_challenge_afternoon">Stay on track — take your afternoon meds right on time!</string>
+    <string name="achievement_challenge_daily">Stay healthy — take all your daily meds as needed!</string>
+    <string name="achievement_points_format">+%1$d</string>
+    <string name="achievement_progress_format">%1$d/%2$d</string>
+    <string name="achievement_home_close">Close</string>
+    <string name="achievement_badge_content_description">Badge</string>
+
+    <!-- Avatar screen -->
+    <string name="avatar_title">My Avatar</string>
+    <string name="avatar_back_button">Back</string>
+    <string name="avatar_pet_name">Dino</string>
+    <string name="avatar_exp_text">EXP %1$d/%2$d</string>
+    <string name="avatar_weight_value">0.89 kg</string>
+    <string name="avatar_weight_label">WEIGHT</string>
+    <string name="avatar_height_value">0.18 m</string>
+    <string name="avatar_height_label">HEIGHT</string>
+    <string name="avatar_state_value">Baby</string>
+    <string name="avatar_state_label">STATE</string>
+    <string name="avatar_pet_message">Please eat your medication on time and I will evolve!!</string>
+    <string name="avatar_pet_image_desc">Pet Image</string>
+    <string name="avatar_evolve_image_desc">Evolve Image</string>
+
+    <!-- Gashapon screen -->
+    <string name="gashapon_promo_text">Try your luck to win incredible prizes!</string>
+    <string name="gashapon_machine_title">Gashapon Machine</string>
+    <string name="gashapon_button_desc">Spin the gashapon</string>
+    <string name="gashapon_points_text">100\nPoints</string>
+    <string name="gashapon_voucher_image_desc">Voucher prize</string>
+    <string name="gashapon_celebration_gif">Celebration animation</string>
+    <string name="evoucher">eVoucher</string>
+
+    <!-- Reward History screen -->
+    <string name="reward_history_back_button">Back</string>
+    <string name="reward_history_title">Rewards</string>
+    <string name="reward_history_latest_record">Latest Record</string>
+    <string name="reward_history_expiring_soon">Expiring Soon</string>
+    <string name="reward_history_active">Active</string>
+    <string name="reward_history_view_history">View History</string>
+    <string name="reward_history_view_history_desc">View history</string>
+    <string name="reward_history_voucher_logo_desc">Voucher logo</string>
+    <string name="reward_history_points_format">%1$d Healthpoints</string>
+
+    <string name="store_fairprice">FairPrice</string>
+    <string name="store_shengsiong">Sheng Siong</string>
+    <string name="store_coldstorage">Cold Storage</string>
+
+    <string name="reward_history_claim_fairprice">Claim FairPrice eVoucher on %1$s</string>
+    <string name="reward_history_claim_shengsiong">Claim Sheng Siong eVoucher on %1$s</string>
+    <string name="reward_history_claim_coldstorage">Claim Cold Storage eVoucher on %1$s</string>
+
+    <!-- Reward screen -->
+    <string name="rewards_title">Rewards</string>
+    <string name="rewards_my_healthpoints">My Healthpoints</string>
+    <string name="rewards_my_rewards">My Rewards</string>
+    <string name="rewards_catalogue">Catalogue</string>
+
     <!-- common -->
     <string name="terms_content">
         1. Acceptance of Terms

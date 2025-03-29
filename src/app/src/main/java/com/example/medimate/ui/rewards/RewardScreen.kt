@@ -65,7 +65,7 @@ fun RewardsScreen(navController: NavController, onRewardHistoryClick: () -> Unit
 
         // Header
         Text(
-            text = "Rewards",
+            text = stringResource(R.string.rewards_title),
             style = MaterialTheme.typography.titleLarge,
             fontWeight = FontWeight.Bold,
             modifier = Modifier.padding(16.dp, 0.dp, 16.dp, 8.dp)
@@ -80,14 +80,14 @@ fun RewardsScreen(navController: NavController, onRewardHistoryClick: () -> Unit
         ) {
             PointsCard(
                 "2150",
-                "My Healthpoints",
+                stringResource(R.string.rewards_my_healthpoints),
                 R.drawable.heart,
                 MaterialTheme.colorScheme.primaryContainer,
                 Modifier.weight(1f),
                 {})
             PointsCard(
                 "5",
-                "My Rewards",
+                stringResource(R.string.rewards_my_rewards),
                 R.drawable.reward,
                 MaterialTheme.colorScheme.primaryContainer,
                 Modifier.weight(1f),
@@ -97,7 +97,7 @@ fun RewardsScreen(navController: NavController, onRewardHistoryClick: () -> Unit
 
         // Catalogue
         Text(
-            text = "Catalogue",
+            text = stringResource(R.string.rewards_catalogue),
             style = MaterialTheme.typography.titleLarge,
             fontWeight = FontWeight.Bold,
             modifier = Modifier.padding(16.dp, 16.dp, 16.dp, 8.dp)
@@ -105,14 +105,14 @@ fun RewardsScreen(navController: NavController, onRewardHistoryClick: () -> Unit
 
         // Rewards List
         val rewardAll = mapOf(
-            "$5 FairPrice eVoucher" to 750,
-            "$10 Sheng Siong eVoucher" to 1500,
-            "$11 Cold Storage eVoucher" to 1600,
-            "$12 FairPrice eVoucher" to 1700,
-            "$13 Cold Storage eVoucher" to 1800,
-            "$14 Sheng Siong eVoucher" to 1900,
-            "$15 FairPrice eVoucher" to 2000,
-            "$16 Sheng Siong eVoucher" to 2100,
+            "$5 FairPrice ${stringResource(R.string.evoucher)}" to 750,
+            "$10 Sheng Siong ${stringResource(R.string.evoucher)}" to 1500,
+            "$11 Cold Storage ${stringResource(R.string.evoucher)}" to 1600,
+            "$12 FairPrice ${stringResource(R.string.evoucher)}" to 1700,
+            "$13 Cold Storage ${stringResource(R.string.evoucher)}" to 1800,
+            "$14 Sheng Siong ${stringResource(R.string.evoucher)}" to 1900,
+            "$15 FairPrice ${stringResource(R.string.evoucher)}" to 2000,
+            "$16 Sheng Siong ${stringResource(R.string.evoucher)}" to 2100,
         )
         Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
             for ((voucher, points) in rewardAll) {
@@ -177,7 +177,8 @@ fun RewardItem(voucher: String, points: Int, logo: Int) {
     var showTaskDialog = remember { mutableStateOf(false) }
     val imageId = remember { mutableStateOf(logo) }
     val imageName = remember { mutableStateOf(voucher) }
-    val imgDesc = remember { mutableStateOf("$points Healthpoints") }
+    val formattedPoints = stringResource(R.string.reward_history_points_format, points)
+    val imgDesc = remember { mutableStateOf(formattedPoints) }
 
     Card(
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer),
@@ -207,7 +208,7 @@ fun RewardItem(voucher: String, points: Int, logo: Int) {
                     fontWeight = FontWeight.Bold
                 )
                 Spacer(modifier = Modifier.height(5.dp))
-                Text(text = "$points Healthpoints", style = MaterialTheme.typography.bodyMedium)
+                Text(text = stringResource(R.string.reward_history_points_format, points), style = MaterialTheme.typography.bodyMedium)
             }
         }
     }

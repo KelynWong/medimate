@@ -66,7 +66,7 @@ fun AvatarBody(navController: NavController) {
         modifier = Modifier
             .fillMaxSize()
             .background(MaterialTheme.colorScheme.primaryContainer)
-            .padding(16.dp,0.dp,16.dp,16.dp),
+            .padding(16.dp, 0.dp, 16.dp, 16.dp),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         HeaderSection()
@@ -107,7 +107,11 @@ fun HeaderSection() {
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Text(text = "My Avatar", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+        Text(
+            text = stringResource(R.string.avatar_title),
+            style = MaterialTheme.typography.titleLarge,
+            fontWeight = FontWeight.Bold
+        )
     }
 }
 
@@ -142,12 +146,14 @@ fun PetStatus() {
 
 @Composable
 fun PetExperience(progress: Float) {
-    Column(modifier = Modifier
-        .fillMaxWidth()
-        .padding(top = 80.dp)
-        .padding(bottom = 10.dp)) {
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(top = 80.dp)
+            .padding(bottom = 10.dp)
+    ) {
         Text(
-            "Dino",
+            stringResource(R.string.avatar_pet_name),
             style = MaterialTheme.typography.displaySmall,
             fontWeight = FontWeight.Bold,
             textAlign = TextAlign.Center,
@@ -170,7 +176,7 @@ fun PetExperience(progress: Float) {
             )
         }
         Text(
-            "EXP 400/10000",
+            stringResource(R.string.avatar_exp_text, 400, 10000),
             style = MaterialTheme.typography.labelSmall,
             textAlign = TextAlign.Center,
             modifier = Modifier.fillMaxWidth()
@@ -187,18 +193,18 @@ fun PetWeightHeightState() {
         horizontalArrangement = Arrangement.SpaceEvenly
     ) {
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
-            Text("0.89 kg", fontWeight = FontWeight.Bold)
-            Text("WEIGHT")
+            Text(stringResource(R.string.avatar_weight_value), fontWeight = FontWeight.Bold)
+            Text(stringResource(R.string.avatar_weight_label))
         }
         VerticalDivider(Modifier.height(35.dp), color = Color.Gray)
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
-            Text("0.18 m", fontWeight = FontWeight.Bold)
-            Text("HEIGHT")
+            Text(stringResource(R.string.avatar_height_value), fontWeight = FontWeight.Bold)
+            Text(stringResource(R.string.avatar_height_label))
         }
         VerticalDivider(Modifier.height(35.dp), color = Color.Gray)
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
-            Text("Baby", fontWeight = FontWeight.Bold)
-            Text("STATE")
+            Text(stringResource(R.string.avatar_state_value), fontWeight = FontWeight.Bold)
+            Text(stringResource(R.string.avatar_state_label))
         }
     }
 }
@@ -235,8 +241,7 @@ fun PetLevel() {
 @Composable
 fun PetWord() {
     Text(
-        "Please eat your medication on time and I will evolve!!",
-
+        stringResource(R.string.avatar_pet_message),
         fontWeight = FontWeight.Bold,
         modifier = Modifier.padding(16.dp)
     )
