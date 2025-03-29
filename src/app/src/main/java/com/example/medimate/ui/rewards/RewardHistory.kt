@@ -8,7 +8,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
@@ -46,7 +46,8 @@ import com.example.medimate.R
 fun RewardHistory(navController: NavController) {
     Column(
         modifier = Modifier
-            .fillMaxSize()
+            .fillMaxWidth()
+            .fillMaxHeight()
             .background(MaterialTheme.colorScheme.surfaceContainerLow)
     ) {
         // Top Bar
@@ -58,7 +59,7 @@ fun RewardHistory(navController: NavController) {
         }
         Column(
             modifier = Modifier
-                .fillMaxSize()
+                .fillMaxHeight()
                 .padding(16.dp, 0.dp, 16.dp, 16.dp)
         ) {
             // Header
@@ -93,113 +94,98 @@ fun RewardHistory(navController: NavController) {
                     ) {
                         val pointClaimHistory = listOf(
                             "Claim FairPrice eVoucher on 18 Dec 2025",
-                            "Claim FairPrice eVoucher on 18 Dec 2025",
-                            "Claim FairPrice eVoucher on 18 Dec 2025",
-                            "Claim FairPrice eVoucher on 18 Dec 2025"
+                            "Claim Cold Storage eVoucher on 19 Dec 2025",
+                            "Claim Sheng Siong eVoucher on 20 Dec 2025",
+                            "Claim FairPrice eVoucher on 21 Dec 2025",
+                            "Claim FairPrice eVoucher on 22 Dec 2025",
+                            "Claim FairPrice eVoucher on 23 Dec 2025"
                         )
-
-
-
-
                         Column(
                             modifier = Modifier
                                 .background(MaterialTheme.colorScheme.primaryContainer)
                                 .weight(0.8f)
                         ) {
-//                            Row(
-//                                modifier = Modifier
-//                                    .fillMaxWidth()
-//                                    .padding(start = 10.dp, top = 5.dp, bottom = 5.dp),
-//                            ) {
-////                                Icon(
-////                                    painter = painterResource(id = R.drawable.ic_trophy_black_24), // Replace with your icon resource
-////                                    contentDescription = "Points Icon",
-////                                    modifier = Modifier.size(20.dp)
-////                                )
-////                                Spacer(modifier = Modifier.width(5.dp))
-////                                Text(
-////                                    text = "Latest Record",
-////                                    fontSize = 18.sp,
-////                                    fontWeight = FontWeight.Bold,
-////                                )
-//                            }
-////                            HorizontalDivider(
-////                                thickness = 2.dp,
-////                                color = Color.Black,
-////                                modifier = Modifier.fillMaxWidth()
-////                            )
-
                             Column(
                                 modifier = Modifier
                                     .padding(5.dp, 5.dp, 5.dp, 5.dp)
                                     .verticalScroll(rememberScrollState()),
                                 verticalArrangement = Arrangement.spacedBy(4.dp) // Add vertical spacing
-
                             ) {
                                 for (claim in pointClaimHistory) {
                                     RecordHistory(claim)
-//                                    Spacer(modifier = Modifier.height(2.dp)) // Add vertical spacing
                                 }
                             }
                         }
-
                     }
                 }
                 RewardHistoryButton(Color(0xFFA8DADC), Modifier.weight(0.20f))
             }
-            Spacer(Modifier.height(16.dp))
-            // Catalogue
-            Text(
-                text = "Expiring Soon",
-                style = MaterialTheme.typography.titleMedium,
-                fontWeight = FontWeight.Bold,
-            )
 
-            // Rewards List
-            val rewardExpiring = mapOf(
-                "$5 FairPrice eVoucher" to 750,
-                "$10 Cold Storage eVoucher" to 1500
-            )
             Column(
                 modifier = Modifier
-                    .verticalScroll(rememberScrollState())
-                    .heightIn(max = 300.dp)
+                    .height(300.dp)
             ) {
-                for ((voucher, points) in rewardExpiring) {
-                    val imageRes = when {
-                        "FairPrice" in voucher -> R.drawable.fairprice
-                        "Sheng Siong" in voucher -> R.drawable.sheng_siong
-                        "Cold Storage" in voucher -> R.drawable.cold_storage
-                        else -> R.drawable.reward // Optional default case
+                Spacer(Modifier.height(16.dp))
+                Text(
+                    text = "Expiring Soon",
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.Bold,
+                )
+
+                // Rewards List
+                val rewardExpiring = mapOf(
+                    "$5 FairPrice eVoucher" to 750,
+                    "$10 Cold Storage eVoucher" to 1500,
+                    "$5 FairPrice eVoucher" to 750,
+                    "$10 Sheng Siong eVoucher" to 1500
+                )
+                Column(
+                    modifier = Modifier
+                        .verticalScroll(rememberScrollState())
+                ) {
+                    for ((voucher, points) in rewardExpiring) {
+                        val imageRes = when {
+                            "FairPrice" in voucher -> R.drawable.fairprice
+                            "Sheng Siong" in voucher -> R.drawable.sheng_siong
+                            "Cold Storage" in voucher -> R.drawable.cold_storage
+                            else -> R.drawable.reward // Optional default case
+                        }
+                        RewardItemHistory(voucher, points, imageRes)
                     }
-                    RewardItemHistory(voucher, points, imageRes)
                 }
+
             }
 
-            Spacer(Modifier.height(16.dp))
-            Text(
-                text = "Active",
-                style = MaterialTheme.typography.titleMedium,
-                fontWeight = FontWeight.Bold,
-            )
-            // Rewards List
-            val rewardActive = mapOf(
-                "$5 FairPrice eVoucher" to 750,
-                "$10 Sheng Siong eVoucher" to 1500
-            )
             Column(
                 modifier = Modifier
-                    .verticalScroll(rememberScrollState())
-                    .heightIn(max = 300.dp)
+                    .height(300.dp)
             ) {
-                for ((voucher, points) in rewardActive) {
-                    val imageRes = when {
-                        "FairPrice" in voucher -> R.drawable.fairprice
-                        "Sheng Siong" in voucher -> R.drawable.sheng_siong
-                        "Cold Storage" in voucher -> R.drawable.cold_storage
-                        else -> R.drawable.reward // Optional default case
+                Spacer(Modifier.height(16.dp))
+                Text(
+                    text = "Active",
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.Bold,
+                )
+                // Rewards List
+                val rewardActive = mapOf(
+                    "$5 FairPrice eVoucher" to 750,
+                    "$10 Sheng Siong eVoucher" to 1500,
+                    "$52 FairPrice eVoucher" to 750,
+                    "$11 Sheng Siong eVoucher" to 1500
+                )
+                Column(
+                    modifier = Modifier
+                        .verticalScroll(rememberScrollState())
+                ) {
+                    for ((voucher, points) in rewardActive) {
+                        val imageRes = when {
+                            "FairPrice" in voucher -> R.drawable.fairprice
+                            "Sheng Siong" in voucher -> R.drawable.sheng_siong
+                            "Cold Storage" in voucher -> R.drawable.cold_storage
+                            else -> R.drawable.reward // Optional default case
+                        }
+                        RewardItemHistory(voucher, points, imageRes)
                     }
-                    RewardItemHistory(voucher, points, imageRes)
                 }
             }
         }
@@ -210,7 +196,7 @@ fun RewardHistory(navController: NavController) {
 fun RecordHistory(pointClaim: String) {
     Box(
         modifier = Modifier
-            .height(30.dp)
+            .heightIn(min = 30.dp)
             .fillMaxWidth()
             .clip(RoundedCornerShape(8.dp))
             .background(MaterialTheme.colorScheme.onPrimary),

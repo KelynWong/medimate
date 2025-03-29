@@ -44,6 +44,9 @@ android {
 }
 
 dependencies {
+    implementation(libs.coil.compose)
+    implementation(libs.coil.gif)
+
     implementation(libs.androidx.ui.viewbinding)
     implementation(libs.androidx.navigation.compose)
     implementation(libs.places)

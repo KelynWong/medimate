@@ -2,6 +2,7 @@ package com.example.medimate.ui.rewards
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -19,13 +20,18 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.filled.Close
+import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -36,6 +42,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.window.Dialog
 import androidx.navigation.NavController
 import androidx.navigation.compose.rememberNavController
 import com.example.medimate.R
@@ -50,7 +57,10 @@ fun RewardsScreen(navController: NavController, onRewardHistoryClick: () -> Unit
     ) {
         // Top Bar
         IconButton(onClick = { navController.popBackStack() }) {
-            Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(id = R.string.home_back))
+            Icon(
+                Icons.AutoMirrored.Filled.ArrowBack,
+                contentDescription = stringResource(id = R.string.home_back)
+            )
         }
 
         // Header
@@ -68,7 +78,13 @@ fun RewardsScreen(navController: NavController, onRewardHistoryClick: () -> Unit
                 .padding(8.dp),
             horizontalArrangement = Arrangement.SpaceEvenly
         ) {
-            PointsCard("2150", "My Healthpoints",R.drawable.heart, MaterialTheme.colorScheme.primaryContainer, Modifier.weight(1f), {})
+            PointsCard(
+                "2150",
+                "My Healthpoints",
+                R.drawable.heart,
+                MaterialTheme.colorScheme.primaryContainer,
+                Modifier.weight(1f),
+                {})
             PointsCard(
                 "5",
                 "My Rewards",
@@ -139,7 +155,11 @@ fun PointsCard(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.Center
             ) {
-                Text(text = points, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+                Text(
+                    text = points,
+                    style = MaterialTheme.typography.titleLarge,
+                    fontWeight = FontWeight.Bold
+                )
                 Spacer(modifier = Modifier.width(8.dp))
                 Image(
                     painter = painterResource(icon), // Replace with your icon resource
@@ -154,16 +174,26 @@ fun PointsCard(
 
 @Composable
 fun RewardItem(voucher: String, points: Int, logo: Int) {
+    var showTaskDialog = remember { mutableStateOf(false) }
+    val imageId = remember { mutableStateOf(logo) }
+    val imageName = remember { mutableStateOf(voucher) }
+    val imgDesc = remember { mutableStateOf("$points Healthpoints") }
+
     Card(
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer),
         modifier = Modifier
             .fillMaxWidth()
-            .padding(8.dp),
+            .padding(8.dp)
+            .clickable {
+                showTaskDialog.value = true
+            },
         elevation = CardDefaults.cardElevation(defaultElevation = 4.dp)
     ) {
-        Row(modifier = Modifier
-            .padding(16.dp)
-            .height(55.dp)) {
+        Row(
+            modifier = Modifier
+                .padding(16.dp)
+                .height(55.dp)
+        ) {
             Image(
                 painter = painterResource(id = logo), // Replace with actual image resource
                 contentDescription = "Logo",
@@ -171,9 +201,82 @@ fun RewardItem(voucher: String, points: Int, logo: Int) {
             )
             Spacer(modifier = Modifier.width(16.dp))
             Column(modifier = Modifier.fillMaxSize()) {
-                Text(text = voucher, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                Text(
+                    text = voucher,
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.Bold
+                )
                 Spacer(modifier = Modifier.height(5.dp))
                 Text(text = "$points Healthpoints", style = MaterialTheme.typography.bodyMedium)
+            }
+        }
+    }
+    if (showTaskDialog.value) {
+        TaskDialog(
+            onDismiss = { showTaskDialog.value = false },
+            imageId = imageId.value,
+            imageName = imageName.value,
+            imageDesc = imgDesc.value
+        )
+    }
+}
+
+@Composable
+fun TaskDialog(
+    onDismiss: () -> Unit,
+    imageId: Int,
+    imageName: String,
+    imageDesc: String
+) {
+
+    Dialog(onDismissRequest = onDismiss) {
+        Surface(
+            shape = RoundedCornerShape(8.dp),
+            color = MaterialTheme.colorScheme.surface,
+            modifier = Modifier
+                .border(1.dp, MaterialTheme.colorScheme.primary, RoundedCornerShape(8.dp)),
+            shadowElevation = 8.dp
+        ) {
+            Column(modifier = Modifier.padding(16.dp)) {
+                // Header
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.End,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    IconButton(onClick = onDismiss) {
+                        Icon(
+                            Icons.Default.Close,
+                            contentDescription = stringResource(id = R.string.home_close)
+                        )
+                    }
+                }
+//                HorizontalDivider(modifier = Modifier.padding(vertical = 8.dp))
+                Column(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.Center
+                ) {
+                    // Clickable Image
+                    Image(
+                        painter = painterResource(id = imageId), // Replace with your badge image
+                        contentDescription = "Badge",
+                        modifier = Modifier
+                            .size(300.dp)
+                    )
+                    Text(imageName, style = MaterialTheme.typography.titleLarge)
+                    Spacer(modifier = Modifier.height(4.dp))
+                    Text(imageDesc, style = MaterialTheme.typography.titleMedium)
+                    Spacer(modifier = Modifier.height(4.dp))
+
+                    Row{
+                        Column{
+                            Button(onClick = { onDismiss() }) {
+                                Text("Redeem", style = MaterialTheme.typography.titleSmall)
+                            }
+                        }
+                    }
+                }
             }
         }
     }

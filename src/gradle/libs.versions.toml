@@ -1,6 +1,7 @@
 [versions]
 activityCompose = "1.10.0"
 agp = "8.8.1"
+coilGif = "2.5.0"
 kotlin = "2.1.0"
 coreKtx = "1.15.0"
 junit = "4.13.2"
@@ -19,6 +20,7 @@ composeBom = "2025.02.00"
 uiViewbinding = "1.7.8"
 navigationCompose = "2.8.7"
 places = "4.1.0"
+coil = "2.4.0" # Use the latest version
 
 [libraries]
 activity-compose = { module = "androidx.activity:activity-compose" }
@@ -61,6 +63,8 @@ ui-tooling = { module = "androidx.compose.ui:ui-tooling" }
 ui-tooling-preview = { module = "androidx.compose.ui:ui-tooling-preview" }
 androidx-navigation-compose = { group = "androidx.navigation", name = "navigation-compose", version.ref = "navigationCompose" }
 places = { group = "com.google.android.libraries.places", name = "places", version.ref = "places" }
+coil-compose = { group = "io.coil-kt", name = "coil-compose", version.ref = "coil" }
+coil-gif = { module = "io.coil-kt:coil-gif", version.ref = "coilGif" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
