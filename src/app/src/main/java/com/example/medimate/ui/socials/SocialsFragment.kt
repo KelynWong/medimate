@@ -8,6 +8,9 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.ui.platform.ComposeView
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModelProvider
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.rememberNavController
 
 class SocialsFragment : Fragment() {
     private lateinit var socialsViewModel: SocialsViewModel
@@ -16,7 +19,20 @@ class SocialsFragment : Fragment() {
         return ComposeView(requireContext()).apply {
             setContent {
                 MaterialTheme {
-                    FamilyScheduleScreen(socialsViewModel)
+                    val navController = rememberNavController()
+                    NavHost(navController = navController, startDestination = "socials") {
+                        composable("socials") {
+                            FamilyScheduleScreen(
+                                viewModel = socialsViewModel,
+                                onCommunityClick = { navController.navigate("community") }
+                            )
+                        }
+                        composable("community") {
+                            CommunityScreen(
+                                onBackClick = { navController.popBackStack() }
+                            )
+                        }
+                    }
                 }
             }
         }
