@@ -25,7 +25,7 @@ Imagine juggling multiple medications with different dosages and schedules. Morn
 
 <img src="images/medication proportion.png" width="150">
 
-Medication mismanagement can have serious consequences—missed doses, incorrect usage, and increased health risks. Traditional solutions like simple reminders or paper prescriptions often fall short. Patients forget doses, struggle to understand instructions, or lack motivation to stay consistent. 
+Medication mismanagement can have serious consequences such as missed doses, incorrect usage, and increased health risks. Traditional solutions like simple reminders or paper prescriptions often fall short. Patients forget doses, struggle to understand instructions, or lack motivation to stay consistent. 
 
 This is where **MediMate** steps in. 
 
@@ -52,12 +52,12 @@ Margaret and Jason’s struggles highlight common challenges in medication manag
 
 - **Forgetfulness & Inconsistency:** Users need a reliable way to track and remember medications.
 - **Complicated Instructions:** Users need medication details to be easier to read and understand.
-- **Manual Entry Hassle:** Users need to reducing the effort required to input medication reminders to save time.
-- **Overwhelming Reminders:** Users need notifications that helpful, not intrusive and overwhelming.
-- **Lack of Motivation & Support:** Users would benefit from gamification and a sense of community.
+- **Manual Entry Hassle:** Users need to reduce the effort required to input medication reminders to save time.
+- **Overwhelming Reminders:** Users need notifications that helpful and not too intrusive/overwhelming.
+- **Lack of Motivation & Support:** Users need encouragement and a sense of connection to stay engaged with their medication routine.
 
 This led us to our challenge statement:  
-> **How can we make medication management simpler, more engaging, and stress-free for individuals on short/long term medication?**
+> **How can we simplify medication management while making it more intuitive, engaging, and supportive for individuals on short or long-term medication?**
 
 <img src="images/medication.jpg" width="350">
 
@@ -67,7 +67,7 @@ This led us to our challenge statement:
 
 MediMate is an AI-powered mobile application designed to simplify and enhance medication management. By integrating smart reminders, AI-driven automation, and gamification, it ensures users stay on track with their prescriptions effortlessly.
 
-Designed with accessibility, ease of use, and engagement in mind, MediMate provides a seamless experience for users of all ages. With an intuitive UI, it enables users to track medications, scan labels for automated entry, and receive AI-powered guidance—all within a few taps.
+Designed with accessibility, ease of use, and engagement in mind, MediMate provides a seamless experience for users of all ages. With an intuitive UI, it enables users to track medications, take picture of medication labels for automated entry, and receive AI-powered guidance all within a few taps.
 
 MediMate also prioritizes inclusivity with multi-language support (English, Chinese, and Spanish) and dark mode for enhanced readability in different lighting conditions.
 
@@ -101,9 +101,9 @@ Upon launching the app, users are greeted with a simple and intuitive welcome sc
 
 After logging/signing up, the users are greeted with the home screen. The home screen presents a clear and organized medication schedule. Users can view their daily tasks categorized into morning, afternoon, and night, reflecting the most common medication routines. They can also switch between weekly, monthly, and yearly views, making it easier to track long-term adherence and plan ahead.
 
-🔹 For Margaret, this means that she can instantly check if she has taken her pills for the day, preventing accidental double doses
+🔹 For Margaret: She can instantly check if she has taken her pills for the day, preventing accidental double doses and ensuring she stays on track.
 
-🔹 For Jason, he can quickly see upcoming medication tasks without overwhelming his already busy schedule.
+🔹 For Jason: He can quickly see his upcoming medication tasks without cluttering his busy schedule, allowing him to manage his health more efficiently.
 
 <div style="display: flex; flex-wrap: wrap; gap: 5px;">
    <img src="screens/home - create task.jpg" width="100">
@@ -115,7 +115,7 @@ MediMate offers two ways to add medications...
 - Manual Entry – For users who prefer to input details themselves.
 - AI-Powered – Users can take a picture of their medication label, and MediMate’s AI will extract key details like dosage, frequency, and time of day, then suggest recommended medication tasks. Additionally, a summary of type of medication.
 
-🔹 For Margaret: No more struggling with small print—she can simply take a picture, and MediMate will summarize her medication details in an easy-to-read format.
+🔹 For Margaret: She no longer has to struggle with small print—she can simply take a picture, and MediMate will summarize her medication details in an easy-to-read format.
 
 🔹 For Jason: This eliminates the tedious manual input process, saving him time and reducing frustration.
 
@@ -129,9 +129,9 @@ Users can check off medications once taken. The calendar colors visually indicat
 
 Additionally, MediMate introduces a streak counter when users consistently take medications for three or more consecutive days, adding an element of motivation.
 
-🔹 For Margaret: She gets an easy visual cue to confirm her medication intake for the day.
+🔹 For Margaret: She gets an easy visual cue to confirm her medication intake for the day, reducing the chances of missing or doubling a dose.
 
-🔹 For Jason: The streak feature keeps him engaged and accountable.
+🔹 For Jason: The streak feature helps him stay engaged and accountable, making it easier to stick to his routine.
 
 ##### 🔔 Smart Reminders
 <img src="screens/settings.jpg" width="100">
@@ -150,9 +150,9 @@ Unlike generic alarms, MediMate’s reminders are customized and consolidated. U
 - ✔ Set specific times for notifications.
 - ✔ Avoid alert overload by grouping medications into fewer, well-timed reminders.
 
-🔹 For Margaret: She receives structured, easy-to-manage reminders rather than an overwhelming number of notifications.
+🔹 For Margaret: She receives structured, easy-to-manage reminders rather than an overwhelming number of notifications, making it simpler to remember her medications.
 
-🔹 For Jason: The reminders integrate smoothly into his routine without becoming a distraction.
+🔹 For Jason: The reminders integrate smoothly into his schedule without becoming distracting or intrusive, ensuring he gets notified at optimal times.
 
 ##### Health analysis & medication adherance history
 
@@ -185,9 +185,9 @@ Our other features of MediMate ensures accessibility for all users by offering..
 - Dark mode for better readability in different lighting conditions.
 - Customizable profiles for a personalized experience.
 
-🔹 For Margaret: She can read instructions in her preferred language and adjust the app’s appearance for better visibility.
+🔹 For Margaret: She can change the language to one she’s most comfortable with, ensuring medication instructions are clear. Additionally, dark mode helps with visibility, making the app easier to read.
 
-🔹 For Jason: He can personalize his settings for an efficient and distraction-free experience.
+🔹 For Jason: He can personalize his profile settings for a seamless, distraction-free experience that fits his lifestyle.
 
 Through these well-integrated features, MediMate transforms medication management into a stress-free and engaging experience, perfectly addressing the needs of Margaret, Jason, and many others like them! Now, how does our app work in real life? Watch our story video that walks through a typical day using MediMate. 
 - Follow Margaret as she navigates through the app, setting her preferred language, adjusting settings for better visibility, and ensuring she never misses a dose.
