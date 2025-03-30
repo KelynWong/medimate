@@ -1,9 +1,14 @@
 package com.example.medimate.ui.chat
 
+import android.util.Log  // ############################# Added import for logging #############################
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import com.example.medimate.BuildConfig
+import com.example.medimate.network.OpenAiApi
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.launch
 
 data class ChatMessage(
     val content: String,
@@ -32,7 +37,7 @@ class ChatViewModel : ViewModel() {
     val isLoading: StateFlow<Boolean> = _isLoading.asStateFlow()
 
     init {
-        // Initial bot greeting
+        // Initial greeting from "system" or "assistant" role
         val initialMessage = ChatMessage(
             content = "Hello, I'm Medibot! 👋 I'm your personal health assistant. How can I help you?",
             isFromUser = false
@@ -62,38 +67,68 @@ class ChatViewModel : ViewModel() {
         _inputText.value = ""
         _quickReplies.value = emptyList()
 
-        // Decide how to respond (for now, no OpenAI calls)
-        if (content.contains("pharmacy", ignoreCase = true)) {
-            handlePharmacyQuery()
-        } else {
-            handleDefaultResponse()
+        // Call OpenAI to respond
+        viewModelScope.launch {
+            _isLoading.value = true
+            val botResponse = callOpenAiApi()
+            _isLoading.value = false
+
+            if (botResponse != null) {
+                // Add assistant message
+                val assistantMessage = ChatMessage(
+                    content = botResponse,
+                    isFromUser = false
+                )
+                _messages.value = _messages.value + assistantMessage
+            } else {
+                // Fallback if error
+                val errorMessage = ChatMessage(
+                    content = "Sorry, I'm having trouble right now. Please try again later.",
+                    isFromUser = false
+                )
+                _messages.value = _messages.value + errorMessage
+            }
         }
     }
 
-    private fun handlePharmacyQuery() {
-        _isLoading.value = true
-        // Simulate a bot response
-        val botResponse = ChatMessage(
-            content = "I've got you covered! Here it is:",
-            isFromUser = false,
-            pharmacyInfo = PharmacyInfo(
-                name = "Guardian Health & Beauty, ION Orchard",
-                phone = "6884 5956",
-                closingTime = "10:00pm"
+    /**
+     * Convert the conversation into OpenAI's format and call the API.
+     */
+    private suspend fun callOpenAiApi(): String? {
+        // Build a list of messages in OpenAI’s required format
+        val openAiMessages = mutableListOf<OpenAiMessage>()
+
+        // Optionally, add a system message at the start
+        openAiMessages.add(
+            OpenAiMessage(
+                role = "system",
+                content = "You are a helpful medical assistant named Medibot. Answer user questions helpfully but concisely."
             )
         )
-        _messages.value = _messages.value + botResponse
-        _isLoading.value = false
-    }
 
-    private fun handleDefaultResponse() {
-        _isLoading.value = true
-        // Generic fallback
-        val botResponse = ChatMessage(
-            content = "Thanks for your message! I'm here to help.",
-            isFromUser = false
+        // Convert each ChatMessage to OpenAI's message format
+        for (msg in _messages.value) {
+            val role = if (msg.isFromUser) "user" else "assistant"
+            openAiMessages.add(OpenAiMessage(role, msg.content))
+        }
+
+        // Build the request body
+        val requestBody = OpenAiChatRequest(
+            model = "gpt-3.5-turbo",
+            messages = openAiMessages,
+            temperature = 0.7
         )
-        _messages.value = _messages.value + botResponse
-        _isLoading.value = false
+
+        // ############## READ YOUR KEY FROM BuildConfig ##############
+        // Example: val apiKey = BuildConfig.OPENAI_API_KEY
+        // ############## DO NOT HARD-CODE KEYS IN SOURCE! ##############
+        val apiKey = BuildConfig.OPENAI_API_KEY
+
+        // Call the API
+        val response = OpenAiApi.getChatCompletion(requestBody, apiKey)
+        if (response == null) {
+            Log.e("ChatViewModel", "OpenAiApi returned null response")
+        }
+        return response?.choices?.firstOrNull()?.message?.content
     }
 }
