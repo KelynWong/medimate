@@ -1,7 +1,22 @@
+// We need these imports for localProps usage
+import java.util.Properties
+import java.io.FileInputStream
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
     alias(libs.plugins.compose.compiler)
+    // Added Kotlin Serialization plugin (ensure version matches your Kotlin version)
+    id("org.jetbrains.kotlin.plugin.serialization") version "2.1.0"
+}
+
+// Load local.properties for sensitive keys (e.g., OpenAI API key)
+// Make sure to add a line like OPENAI_API_KEY="sk-..." in your local.properties file
+val localProps = Properties().apply {
+    val localPropertiesFile = rootProject.file("local.properties")
+    if (localPropertiesFile.exists()) {
+        load(FileInputStream(localPropertiesFile))
+    }
 }
 
 android {
@@ -16,6 +31,8 @@ android {
         versionName = "1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+
+        buildConfigField("String", "OPENAI_API_KEY", "\"${localProps.getProperty("OPENAI_API_KEY", "")}\"")
     }
 
     buildTypes {
@@ -37,6 +54,8 @@ android {
     buildFeatures {
         viewBinding = true
         compose = true
+        // Enabled BuildConfig generation for custom buildConfig fields
+        buildConfig = true
     }
     composeOptions {
         kotlinCompilerExtensionVersion = "1.5.14"
@@ -104,11 +123,14 @@ dependencies {
     implementation(libs.androidx.lifecycle.runtime.ktx)
     implementation(libs.androidx.compose.material.material.icons.extended)
 
+    // this is for OpenAIAPI.kt
+    implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.5.0")
+
+
     debugImplementation(libs.ui.test.manifest)
     debugImplementation(libs.ui.tooling)
 
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)
-
 }
