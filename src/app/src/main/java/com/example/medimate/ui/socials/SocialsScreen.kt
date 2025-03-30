@@ -1,10 +1,15 @@
 package com.example.medimate.ui.socials
 
+import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -23,18 +28,36 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import LocalExtendedColorScheme
+import com.example.medimate.ui.socials.FeedPost
+import com.example.medimate.ui.theme.MediMateTheme
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import java.time.LocalDate
+import kotlin.random.Random
 
+// ─────────────────────────────────────────────────────────────────────────────
+// Enums for Medication History view and Person toggle
+// ─────────────────────────────────────────────────────────────────────────────
+enum class MedHistoryView { WEEK, MONTH, YEAR }
+enum class Person { ME, MOM, DAD }
+
+// ─────────────────────────────────────────────────────────────────────────────
+// FamilyScheduleScreen: Main composable for the Socials screen.
+// ─────────────────────────────────────────────────────────────────────────────
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun FamilyScheduleScreen(viewModel: SocialsViewModel) {
+    val context = LocalContext.current
+    var isDarkMode by remember { mutableStateOf(false) }
+
     val medicationTasks by viewModel.medicationTasks.collectAsState()
     val feedPosts by viewModel.feed.collectAsState()
-    var isDarkMode by remember { mutableStateOf(false) }
+
     val streakCount = 3
     val tips = listOf(
         "Stay hydrated while taking meds.",
@@ -48,47 +71,82 @@ fun FamilyScheduleScreen(viewModel: SocialsViewModel) {
     val scope = rememberCoroutineScope()
     var newPost by remember { mutableStateOf("") }
 
-    Scaffold(
-        snackbarHost = { SnackbarHost(snackbarHostState) },
-        topBar = {
-            Row(
-                modifier = Modifier.fillMaxWidth().padding(16.dp),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                ProfileCard("Kelyn")
-                IconButton(onClick = { isDarkMode = !isDarkMode }) {
-                    Icon(
-                        imageVector = if (isDarkMode) Icons.Default.LightMode else Icons.Default.DarkMode,
-                        contentDescription = ""
-                    )
+    // Use your custom theme; dynamicColor is false so API 31 code is not reached.
+    MediMateTheme(
+        context = context,
+        darkTheme = isDarkMode,
+        dynamicColor = false
+    ) {
+        Scaffold(
+            snackbarHost = { SnackbarHost(snackbarHostState) },
+            topBar = {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(16.dp),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    ProfileCard(name = "Kelyn")
+                    IconButton(onClick = { isDarkMode = !isDarkMode }) {
+                        Icon(
+                            imageVector = if (isDarkMode) Icons.Default.LightMode else Icons.Default.DarkMode,
+                            contentDescription = "Toggle dark/light mode"
+                        )
+                    }
+                }
+            },
+            bottomBar = {
+                NavigationBar {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceEvenly
+                    ) {
+                        NavigationBarItem(
+                            icon = { Icon(Icons.Default.Chat, contentDescription = null) },
+                            selected = false,
+                            onClick = {}
+                        )
+                        NavigationBarItem(
+                            icon = { Icon(Icons.Default.Notifications, contentDescription = null) },
+                            selected = false,
+                            onClick = {}
+                        )
+                        NavigationBarItem(
+                            icon = { Icon(Icons.Default.Home, contentDescription = null) },
+                            selected = true,
+                            onClick = {}
+                        )
+                        NavigationBarItem(
+                            icon = { Icon(Icons.Default.EmojiEvents, contentDescription = null) },
+                            selected = false,
+                            onClick = {}
+                        )
+                        NavigationBarItem(
+                            icon = { Icon(Icons.Default.Group, contentDescription = null) },
+                            selected = false,
+                            onClick = {}
+                        )
+                    }
                 }
             }
-        },
-        bottomBar = {
-            NavigationBar {
-                Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
-                    NavigationBarItem(icon = { Icon(Icons.Default.Chat, "") }, selected = false, onClick = { })
-                    NavigationBarItem(icon = { Icon(Icons.Default.Notifications, "") }, selected = false, onClick = { })
-                    NavigationBarItem(icon = { Icon(Icons.Default.Home, "") }, selected = true, onClick = { })
-                    NavigationBarItem(icon = { Icon(Icons.Default.EmojiEvents, "") }, selected = false, onClick = { })
-                    NavigationBarItem(icon = { Icon(Icons.Default.Group, "") }, selected = false, onClick = { })
-                }
-            }
-        }
-    ) { paddingValues ->
-        MaterialTheme(colorScheme = if (isDarkMode) darkColorScheme() else lightColorScheme()) {
+        ) { paddingValues ->
             Column(
                 modifier = Modifier
                     .fillMaxSize()
                     .padding(paddingValues)
             ) {
-                LazyColumn(modifier = Modifier.weight(1f).padding(horizontal = 16.dp)) {
+                LazyColumn(
+                    modifier = Modifier
+                        .weight(1f)
+                        .padding(horizontal = 16.dp)
+                ) {
+                    // Streak and Progress
                     item {
                         StreakTracker(streakCount)
                         if (streakCount >= 3) {
                             Text(
-                                "🎉 Amazing! You're on fire!",
+                                text = "🎉 Amazing! You're on fire!",
                                 modifier = Modifier.padding(vertical = 8.dp),
                                 fontWeight = FontWeight.Bold
                             )
@@ -100,14 +158,16 @@ fun FamilyScheduleScreen(viewModel: SocialsViewModel) {
                     item {
                         FamilyDashboard()
                     }
+                    // Enhanced Medication History with triple-user and view toggles
                     item {
-                        MedicationHistory("Mum")
+                        EnhancedMedicationHistory()
                     }
+                    // Time Sections for tasks
                     item {
                         TimeSection(
-                            "Morning",
-                            "Mum",
-                            medicationTasks.filter { it.timeOfDay == "Morning" },
+                            title = "Morning",
+                            person = "Mum",
+                            tasks = medicationTasks.filter { it.timeOfDay == "Morning" },
                             onTaskToggle = {},
                             onSendReminder = {
                                 scope.launch {
@@ -118,9 +178,9 @@ fun FamilyScheduleScreen(viewModel: SocialsViewModel) {
                     }
                     item {
                         TimeSection(
-                            "Afternoon",
-                            "Dad",
-                            medicationTasks.filter { it.timeOfDay == "Afternoon" },
+                            title = "Afternoon",
+                            person = "Dad",
+                            tasks = medicationTasks.filter { it.timeOfDay == "Afternoon" },
                             onTaskToggle = {},
                             onSendReminder = {
                                 scope.launch {
@@ -131,9 +191,9 @@ fun FamilyScheduleScreen(viewModel: SocialsViewModel) {
                     }
                     item {
                         TimeSection(
-                            "Night",
-                            "Mum",
-                            medicationTasks.filter { it.timeOfDay == "Night" },
+                            title = "Night",
+                            person = "Mum",
+                            tasks = medicationTasks.filter { it.timeOfDay == "Night" },
                             onTaskToggle = {},
                             onSendReminder = {
                                 scope.launch {
@@ -142,16 +202,24 @@ fun FamilyScheduleScreen(viewModel: SocialsViewModel) {
                             }
                         )
                     }
+                    // Modern Tip Section
                     item {
-                        TipSection(dailyTip)
+                        ModernTipSection(tip = dailyTip)
                     }
+                    // Family Feed as chat messages
                     item {
-                        Text("Family Feed", fontSize = 18.sp, fontWeight = FontWeight.Bold, modifier = Modifier.padding(top = 16.dp))
+                        Text(
+                            text = "Family Feed",
+                            fontSize = 18.sp,
+                            fontWeight = FontWeight.Bold,
+                            modifier = Modifier.padding(top = 16.dp)
+                        )
                     }
-                    items(feedPosts) { post ->
-                        Text("${post.author}: ${post.content}", fontSize = 14.sp, modifier = Modifier.padding(vertical = 4.dp))
+                    items(feedPosts) { post: FeedPost ->
+                        ChatMessage(post = post)
                     }
                 }
+                // Post Row
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -165,12 +233,18 @@ fun FamilyScheduleScreen(viewModel: SocialsViewModel) {
                         placeholder = { Text("Write a post...") }
                     )
                     Spacer(modifier = Modifier.width(8.dp))
-                    Button(onClick = {
-                        if (newPost.isNotBlank()) {
-                            viewModel.addPost("Susy", newPost)
-                            newPost = ""
-                        }
-                    }) {
+                    Button(
+                        onClick = {
+                            if (newPost.isNotBlank()) {
+                                viewModel.addPost("Kelyn", newPost)
+                                newPost = ""
+                            }
+                        },
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = MaterialTheme.colorScheme.primary,
+                            contentColor = MaterialTheme.colorScheme.onPrimary
+                        )
+                    ) {
                         Text("Post")
                     }
                 }
@@ -179,85 +253,349 @@ fun FamilyScheduleScreen(viewModel: SocialsViewModel) {
     }
 }
 
+// ─────────────────────────────────────────────────────────────────────────────
+// ProfileCard, StreakTracker, ProgressSection, FamilyDashboard remain unchanged
+// ─────────────────────────────────────────────────────────────────────────────
 @Composable
 fun ProfileCard(name: String) {
     Row(verticalAlignment = Alignment.CenterVertically) {
-        Surface(modifier = Modifier.size(48.dp), shape = CircleShape, color = Color(0xFFB39DDB)) {
-            Icon(Icons.Default.Person, "", tint = Color.White, modifier = Modifier.padding(8.dp))
+        Surface(
+            modifier = Modifier.size(48.dp),
+            shape = CircleShape,
+            color = MaterialTheme.colorScheme.secondaryContainer
+        ) {
+            Icon(
+                imageVector = Icons.Default.Person,
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.onSecondaryContainer,
+                modifier = Modifier.padding(8.dp)
+            )
         }
         Spacer(modifier = Modifier.width(12.dp))
         Column {
-            Text("Welcome back,", fontSize = 14.sp, color = Color.Gray)
-            Text(name, fontSize = 20.sp, fontWeight = FontWeight.Bold)
+            Text(
+                text = "Welcome back,",
+                fontSize = 14.sp,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+            Text(
+                text = name,
+                fontSize = 20.sp,
+                fontWeight = FontWeight.Bold,
+                color = MaterialTheme.colorScheme.onSurface
+            )
         }
     }
 }
 
 @Composable
 fun StreakTracker(streakCount: Int) {
-    Card(modifier = Modifier.fillMaxWidth().padding(vertical = 16.dp), shape = RoundedCornerShape(12.dp)) {
-        Column(modifier = Modifier.padding(16.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-            Text("🔥 You're on a $streakCount-day streak!", fontSize = 16.sp, fontWeight = FontWeight.Medium)
+    Card(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(vertical = 16.dp),
+        shape = RoundedCornerShape(12.dp),
+        colors = CardDefaults.cardColors(
+            containerColor = MaterialTheme.colorScheme.surfaceVariant
+        )
+    ) {
+        Column(
+            modifier = Modifier.padding(16.dp),
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+            Text(
+                text = "🔥 You're on a $streakCount-day streak!",
+                fontSize = 16.sp,
+                fontWeight = FontWeight.Medium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
         }
     }
 }
 
 @Composable
 fun ProgressSection(percentage: Float) {
-    Column(modifier = Modifier.fillMaxWidth().padding(vertical = 16.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-        Text("Daily Progress: ${(percentage * 100).toInt()}%", fontSize = 16.sp, fontWeight = FontWeight.Bold)
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(vertical = 16.dp),
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
+        Text(
+            text = "Daily Progress: ${(percentage * 100).toInt()}%",
+            fontSize = 16.sp,
+            fontWeight = FontWeight.Bold,
+            color = MaterialTheme.colorScheme.onSurface
+        )
         LinearProgressIndicator(
             progress = percentage,
-            modifier = Modifier.fillMaxWidth().padding(horizontal = 32.dp)
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 32.dp),
+            color = MaterialTheme.colorScheme.primary
         )
     }
 }
 
 @Composable
 fun FamilyDashboard() {
-    Card(modifier = Modifier.fillMaxWidth().padding(vertical = 12.dp), shape = RoundedCornerShape(12.dp)) {
+    Card(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(vertical = 12.dp),
+        shape = RoundedCornerShape(12.dp),
+        colors = CardDefaults.cardColors(
+            containerColor = MaterialTheme.colorScheme.surfaceVariant
+        )
+    ) {
         Column(modifier = Modifier.padding(16.dp)) {
-            Text("📊 Family Overview", fontSize = 18.sp, fontWeight = FontWeight.Bold, modifier = Modifier.padding(bottom = 8.dp))
-            Row(horizontalArrangement = Arrangement.SpaceBetween, modifier = Modifier.fillMaxWidth()) {
+            Text(
+                text = "📊 Family Overview",
+                fontSize = 18.sp,
+                fontWeight = FontWeight.Bold,
+                modifier = Modifier.padding(bottom = 8.dp),
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+            Row(
+                horizontalArrangement = Arrangement.SpaceBetween,
+                modifier = Modifier.fillMaxWidth()
+            ) {
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                    Text("Mum")
-                    Text("66%", fontWeight = FontWeight.SemiBold)
+                    Text("Mum", color = MaterialTheme.colorScheme.onSurface)
+                    Text("66%", fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.primary)
                 }
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                    Text("Dad")
-                    Text("33%", fontWeight = FontWeight.SemiBold)
-                }
-            }
-        }
-    }
-}
-
-@Composable
-fun MedicationHistory(person: String) {
-    val days = listOf("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun")
-    val completion = listOf(true, true, false, true, true, true, false)
-    Column(modifier = Modifier.padding(vertical = 8.dp)) {
-        Text("$person's Medication History", fontSize = 16.sp, fontWeight = FontWeight.Medium)
-        Row(modifier = Modifier.padding(top = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            days.zip(completion).forEach { (day, done) ->
-                Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                    Surface(modifier = Modifier.size(32.dp), shape = CircleShape, color = if (done) Color(0xFF81C784) else Color(0xFFE57373)) {}
-                    Text(day, fontSize = 12.sp)
+                    Text("Dad", color = MaterialTheme.colorScheme.onSurface)
+                    Text("33%", fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.error)
                 }
             }
         }
     }
 }
 
+// ─────────────────────────────────────────────────────────────────────────────
+// Enhanced Medication History Section with triple-user toggle
+// ─────────────────────────────────────────────────────────────────────────────
 @Composable
-fun TipSection(tip: String) {
-    Card(modifier = Modifier.fillMaxWidth().padding(16.dp), shape = RoundedCornerShape(12.dp)) {
-        Box(modifier = Modifier.padding(16.dp)) {
-            Text(tip, fontSize = 16.sp)
+fun EnhancedMedicationHistory() {
+    var selectedUser by remember { mutableStateOf(Person.ME) }
+    var selectedView by remember { mutableStateOf(MedHistoryView.WEEK) }
+
+    // User toggle row: Me, Mom, Dad
+    MedicationHistoryUserSelector(
+        currentUser = selectedUser,
+        onUserSelected = { selectedUser = it }
+    )
+
+    // Display dynamic title based on selected user
+    val userLabel = when (selectedUser) {
+        Person.ME -> "Me"
+        Person.MOM -> "Mom"
+        Person.DAD -> "Dad"
+    }
+    Text(
+        text = "$userLabel's Medication History",
+        fontSize = 16.sp,
+        fontWeight = FontWeight.Medium,
+        color = MaterialTheme.colorScheme.onSurface
+    )
+
+    // Toggle row for history view (Week, Month, Year)
+    HistoryViewSelector(
+        currentView = selectedView,
+        onViewSelected = { selectedView = it }
+    )
+
+    // Determine total days based on view
+    val totalDays = when (selectedView) {
+        MedHistoryView.WEEK -> 7
+        MedHistoryView.MONTH -> 30
+        MedHistoryView.YEAR -> 90  // Or 365 if desired
+    }
+
+    // For demo: generate random Boolean status for each day
+    val dayStatus = remember(selectedUser, selectedView) {
+        List(totalDays) { Random.nextBoolean() }
+    }
+
+    Spacer(modifier = Modifier.height(8.dp))
+    LazyVerticalGrid(
+        columns = GridCells.Fixed(7),
+        modifier = Modifier.heightIn(max = 200.dp)
+    ) {
+        items(dayStatus.size) { index ->
+            val done = dayStatus[index]
+            DayIndicator(dayIndex = index + 1, isDone = done)
         }
     }
 }
 
+@Composable
+fun MedicationHistoryUserSelector(
+    currentUser: Person,
+    onUserSelected: (Person) -> Unit
+) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(vertical = 8.dp)
+            .clip(RoundedCornerShape(24.dp))
+            .background(MaterialTheme.colorScheme.secondaryContainer)
+            .padding(4.dp),
+        horizontalArrangement = Arrangement.SpaceBetween
+    ) {
+        HistoryOption("Me", currentUser == Person.ME) { onUserSelected(Person.ME) }
+        HistoryOption("Mom", currentUser == Person.MOM) { onUserSelected(Person.MOM) }
+        HistoryOption("Dad", currentUser == Person.DAD) { onUserSelected(Person.DAD) }
+    }
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// History view selector (Week/Month/Year) & helper functions
+// ─────────────────────────────────────────────────────────────────────────────
+@Composable
+fun HistoryViewSelector(
+    currentView: MedHistoryView,
+    onViewSelected: (MedHistoryView) -> Unit
+) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(vertical = 8.dp)
+            .clip(RoundedCornerShape(24.dp))
+            .background(MaterialTheme.colorScheme.secondaryContainer)
+            .padding(4.dp),
+        horizontalArrangement = Arrangement.SpaceBetween
+    ) {
+        HistoryOption("Week", currentView == MedHistoryView.WEEK) { onViewSelected(MedHistoryView.WEEK) }
+        HistoryOption("Month", currentView == MedHistoryView.MONTH) { onViewSelected(MedHistoryView.MONTH) }
+        HistoryOption("Year", currentView == MedHistoryView.YEAR) { onViewSelected(MedHistoryView.YEAR) }
+    }
+}
+
+@Composable
+fun HistoryOption(label: String, isSelected: Boolean, onClick: () -> Unit) {
+    Box(
+        modifier = Modifier
+            .clip(RoundedCornerShape(20.dp))
+            .background(
+                if (isSelected) MaterialTheme.colorScheme.inversePrimary else Color.Transparent
+            )
+            .clickable(onClick = onClick)
+            .padding(vertical = 8.dp, horizontal = 12.dp),
+        contentAlignment = Alignment.Center
+    ) {
+        Text(
+            text = label,
+            color = if (isSelected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outline
+        )
+    }
+}
+
+@Composable
+fun DayIndicator(dayIndex: Int, isDone: Boolean) {
+    Column(
+        horizontalAlignment = Alignment.CenterHorizontally,
+        modifier = Modifier.padding(4.dp)
+    ) {
+        Surface(
+            modifier = Modifier.size(32.dp),
+            shape = CircleShape,
+            color = if (isDone)
+                LocalExtendedColorScheme.current.taskCompleted
+            else
+                LocalExtendedColorScheme.current.taskNone
+        ) {}
+        Text(
+            text = dayIndex.toString(),
+            fontSize = 12.sp,
+            color = MaterialTheme.colorScheme.onSurface
+        )
+    }
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Modern Tip Section for a sleek tip card
+// ─────────────────────────────────────────────────────────────────────────────
+@Composable
+fun ModernTipSection(tip: String) {
+    Card(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(vertical = 16.dp),
+        shape = RoundedCornerShape(16.dp),
+        elevation = CardDefaults.cardElevation(defaultElevation = 4.dp),
+        colors = CardDefaults.cardColors(
+            containerColor = MaterialTheme.colorScheme.secondaryContainer
+        )
+    ) {
+        Row(
+            modifier = Modifier.padding(16.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Icon(
+                imageVector = Icons.Default.EmojiEvents,
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.primary,
+                modifier = Modifier.size(28.dp)
+            )
+            Spacer(modifier = Modifier.width(12.dp))
+            Text(
+                text = tip,
+                style = MaterialTheme.typography.bodyLarge,
+                color = MaterialTheme.colorScheme.onSecondaryContainer
+            )
+        }
+    }
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// ChatMessage: Render feed posts as chat bubbles
+// ─────────────────────────────────────────────────────────────────────────────
+@Composable
+fun ChatMessage(post: FeedPost) {
+    val isCurrentUser = post.author == "Kelyn"
+    val bubbleColor = if (isCurrentUser)
+        MaterialTheme.colorScheme.primaryContainer
+    else
+        MaterialTheme.colorScheme.surfaceVariant
+
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(vertical = 4.dp),
+        horizontalArrangement = if (isCurrentUser) Arrangement.End else Arrangement.Start
+    ) {
+        Card(
+            shape = RoundedCornerShape(16.dp),
+            colors = CardDefaults.cardColors(containerColor = bubbleColor),
+            modifier = Modifier
+                .widthIn(max = 280.dp)
+                .animateContentSize()
+        ) {
+            Column(modifier = Modifier.padding(12.dp)) {
+                if (!isCurrentUser) {
+                    Text(
+                        text = post.author,
+                        style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.primary
+                    )
+                    Spacer(modifier = Modifier.height(4.dp))
+                }
+                Text(
+                    text = post.content,
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
+        }
+    }
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// TimeSection with 6-hour cooldown for Send Reminder
+// ─────────────────────────────────────────────────────────────────────────────
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun TimeSection(
     title: String,
@@ -266,42 +604,134 @@ fun TimeSection(
     onTaskToggle: (MedicationTask) -> Unit,
     onSendReminder: () -> Unit
 ) {
-    Card(modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp).border(1.dp, Color(0xFFE0E0E0), RoundedCornerShape(12.dp)), shape = RoundedCornerShape(12.dp)) {
+    var isReminderEnabled by remember { mutableStateOf(true) }
+    var remainingTime by remember { mutableStateOf(0L) }
+
+    if (!isReminderEnabled) {
+        LaunchedEffect(remainingTime) {
+            if (remainingTime > 0) {
+                delay(1000L)
+                remainingTime--
+            } else {
+                isReminderEnabled = true
+            }
+        }
+    }
+
+    Card(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(vertical = 8.dp)
+            .border(
+                width = 1.dp,
+                color = MaterialTheme.colorScheme.outline,
+                shape = RoundedCornerShape(12.dp)
+            ),
+        shape = RoundedCornerShape(12.dp),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
+    ) {
         Column(modifier = Modifier.padding(16.dp)) {
-            Text(title, fontSize = 16.sp, fontWeight = FontWeight.Medium, modifier = Modifier.padding(bottom = 12.dp))
-            Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(bottom = 12.dp)) {
-                Surface(modifier = Modifier.size(40.dp), shape = CircleShape, color = Color(0xFFFF9999)) {
-                    Icon(Icons.Default.Person, "", tint = Color.White, modifier = Modifier.padding(8.dp).size(24.dp))
+            Text(
+                text = title,
+                fontSize = 16.sp,
+                fontWeight = FontWeight.Medium,
+                modifier = Modifier.padding(bottom = 12.dp),
+                color = MaterialTheme.colorScheme.onSurface
+            )
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                modifier = Modifier.padding(bottom = 12.dp)
+            ) {
+                Surface(
+                    modifier = Modifier.size(40.dp),
+                    shape = CircleShape,
+                    color = MaterialTheme.colorScheme.secondaryContainer
+                ) {
+                    Icon(
+                        imageVector = Icons.Default.Person,
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.onSecondaryContainer,
+                        modifier = Modifier
+                            .padding(8.dp)
+                            .size(24.dp)
+                    )
                 }
                 Spacer(modifier = Modifier.width(8.dp))
-                Text(person, fontSize = 16.sp, fontWeight = FontWeight.Medium)
+                Text(
+                    text = person,
+                    fontSize = 16.sp,
+                    fontWeight = FontWeight.Medium,
+                    color = MaterialTheme.colorScheme.onSurface
+                )
             }
-            tasks.forEach {
+            tasks.forEach { task ->
                 Row(
-                    modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp).background(Color(0xFFA8E1F0), RoundedCornerShape(8.dp)).padding(8.dp),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(vertical = 4.dp)
+                        .background(
+                            color = MaterialTheme.colorScheme.surfaceVariant,
+                            shape = RoundedCornerShape(8.dp)
+                        )
+                        .padding(8.dp),
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Checkbox(
-                            checked = it.isCompleted,
-                            onCheckedChange = {},
-                            enabled = false,
-                            colors = CheckboxDefaults.colors(checkedColor = Color.White, checkmarkColor = Color(0xFF4A6EE0))
+                            checked = task.isCompleted,
+                            onCheckedChange = { onTaskToggle(task) },
+                            colors = CheckboxDefaults.colors(
+                                checkedColor = MaterialTheme.colorScheme.primary,
+                                checkmarkColor = MaterialTheme.colorScheme.onPrimary,
+                                uncheckedColor = MaterialTheme.colorScheme.onSurface
+                            )
                         )
-                        Text(it.medicationName)
+                        Text(
+                            text = task.medicationName,
+                            color = MaterialTheme.colorScheme.onSurface
+                        )
                     }
-                    IconButton(onClick = {}) {
-                        Icon(Icons.Default.MoreVert, "")
+                    IconButton(onClick = { /* More options if needed */ }) {
+                        Icon(
+                            imageVector = Icons.Default.MoreVert,
+                            contentDescription = null,
+                            tint = MaterialTheme.colorScheme.onSurface
+                        )
                     }
                 }
             }
             Button(
-                onClick = { onSendReminder() },
-                modifier = Modifier.align(Alignment.End).padding(top = 8.dp),
-                colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFD8FFD8), contentColor = Color(0xFF008000))
+                onClick = {
+                    if (isReminderEnabled) {
+                        onSendReminder()
+                        isReminderEnabled = false
+                        remainingTime = 21600L // 6 hours in seconds
+                    }
+                },
+                enabled = isReminderEnabled,
+                modifier = Modifier
+                    .align(Alignment.End)
+                    .padding(top = 8.dp),
+                colors = if (isReminderEnabled)
+                    ButtonDefaults.buttonColors(
+                        containerColor = MaterialTheme.colorScheme.primary,
+                        contentColor = MaterialTheme.colorScheme.onPrimary
+                    )
+                else
+                    ButtonDefaults.buttonColors(
+                        containerColor = Color.Gray,
+                        contentColor = Color.LightGray
+                    )
             ) {
-                Text("Send Reminder")
+                if (isReminderEnabled) {
+                    Text("Send Reminder")
+                } else {
+                    val hours = remainingTime / 3600
+                    val minutes = (remainingTime % 3600) / 60
+                    val seconds = remainingTime % 60
+                    Text(String.format("%02d:%02d:%02d", hours, minutes, seconds))
+                }
             }
         }
     }
