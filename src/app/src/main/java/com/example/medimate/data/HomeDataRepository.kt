@@ -225,6 +225,46 @@ class HomeDataRepository {
         userProfile = profile
     }
 
+    fun recognizeMedicationsFromImage(): List<MedicationTask> {
+        // In a real app, this would use ML or OCR to analyze the image
+        // For now, we'll return mock data
+        return listOf(
+            MedicationTask(
+                id = "",
+                title = "Take 1 Enalapril 20 mg",
+                description = "Enalapril 20 mg is an angiotensin-converting enzyme (ACE) inhibitor used primarily to treat high blood pressure (hypertension) and heart failure. It works by relaxing blood vessels, allowing blood to flow more easily and reducing the heart's workload. Enalapril is also prescribed to improve survival and reduce hospitalizations in patients with heart failure and to prevent kidney damage in individuals with diabetes or other conditions affecting kidney function. It is typically taken once or twice daily, with or without food. Common side effects include dizziness, fatigue, cough, and increased potassium levels. Severe but rare side effects include angioedema (swelling of the face, lips, or throat) and kidney dysfunction. Regular monitoring of blood pressure, kidney function, and electrolytes is recommended during treatment.",
+                timeOfDay = TimeOfDay.Morning,
+                date = LocalDate.now(),
+                isRepeating = true,
+                startDate = LocalDate.now(),
+                endDate = LocalDate.now().plusDays(30),
+                frequency = Frequency.Daily
+            ),
+            MedicationTask(
+                id = "",
+                title = "Take 2 Enalapril 20 mg",
+                description = "Enalapril 20 mg is an angiotensin-converting enzyme (ACE) inhibitor used primarily to treat high blood pressure (hypertension) and heart failure. It works by relaxing blood vessels, allowing blood to flow more easily and reducing the heart's workload. Enalapril is also prescribed to improve survival and reduce hospitalizations in patients with heart failure and to prevent kidney damage in individuals with diabetes or other conditions affecting kidney function. It is typically taken once or twice daily, with or without food. Common side effects include dizziness, fatigue, cough, and increased potassium levels. Severe but rare side effects include angioedema (swelling of the face, lips, or throat) and kidney dysfunction. Regular monitoring of blood pressure, kidney function, and electrolytes is recommended during treatment.",
+                timeOfDay = TimeOfDay.Afternoon,
+                date = LocalDate.now(),
+                isRepeating = true,
+                startDate = LocalDate.now(),
+                endDate = LocalDate.now().plusDays(30),
+                frequency = Frequency.Daily
+            ),
+            MedicationTask(
+                id = "",
+                title = "Take 1 Enalapril 20 mg",
+                description = "Enalapril 20 mg is an angiotensin-converting enzyme (ACE) inhibitor used primarily to treat high blood pressure (hypertension) and heart failure. It works by relaxing blood vessels, allowing blood to flow more easily and reducing the heart's workload. Enalapril is also prescribed to improve survival and reduce hospitalizations in patients with heart failure and to prevent kidney damage in individuals with diabetes or other conditions affecting kidney function. It is typically taken once or twice daily, with or without food. Common side effects include dizziness, fatigue, cough, and increased potassium levels. Severe but rare side effects include angioedema (swelling of the face, lips, or throat) and kidney dysfunction. Regular monitoring of blood pressure, kidney function, and electrolytes is recommended during treatment.",
+                timeOfDay = TimeOfDay.Night,
+                date = LocalDate.now(),
+                isRepeating = true,
+                startDate = LocalDate.now(),
+                endDate = LocalDate.now().plusDays(30),
+                frequency = Frequency.Daily
+            )
+        )
+    }
+
     fun getMorningReminders(): Reminder = morningReminders
     fun getAfternoonReminders(): Reminder = afternoonReminders
     fun getNightReminders(): Reminder = nightReminders
