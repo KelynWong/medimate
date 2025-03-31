@@ -27,7 +27,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
@@ -216,17 +215,9 @@ fun HistoryButton(onHistoryClick: () -> Unit) {
     Button(
         modifier = Modifier
             .fillMaxWidth()
-            .background(
-                brush = Brush.horizontalGradient(
-                    colors = listOf(
-                        MaterialTheme.colorScheme.primary,
-                        Color.White,
-                    )
-                ), shape = ButtonDefaults.shape
-            )
             .height(ButtonDefaults.MinHeight),
         onClick = onHistoryClick,
-        colors = ButtonDefaults.buttonColors(containerColor = Color.Transparent)
+        colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.inversePrimary)
     ) {
         Text(stringResource(R.string.view_history_button), fontSize = 18.sp, color = Color.White)
     }
