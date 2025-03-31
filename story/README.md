@@ -119,6 +119,18 @@ MediMate offers two ways to add medications...
 
 🔹 For Jason: This eliminates the tedious manual input process, saving him time and reducing frustration.
 
+<div style="display: flex; flex-wrap: wrap; gap: 5px;">
+   <img src="screens/home - expand description.jpg" width="100">
+   <img src="screens/home - edit task.jpg" width="100">
+   <img src="screens/home - delete task.jpg" width="100">
+</div>
+
+Once tasks are added, users can tap to expand medication descriptions, allowing them to review the AI-generated details. If any adjustments are needed, they can easily edit or delete tasks with a simple tap, ensuring their schedule stays accurate and up to date.
+
+🔹 For Margaret: She can quickly double-check her medication details in a clear, readable format without the need to navigate complicated menus.
+
+🔹 For Jason: He has full control over his schedule, making it easy to update or remove tasks as his medication plan changes.
+
 <img src="screens/home - complete tasks.jpg" width="100">
 
 Users can check off medications once taken. The calendar colors visually indicate progress:
