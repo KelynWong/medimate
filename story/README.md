@@ -313,21 +313,35 @@ This collaborative development process—coupled with iterative refinement and t
 </div>
 
 #### Growth Journey
-Throughout the development of MediMate, I applied several key concepts learned in class. Utilizing Jetpack Compose allowed me to create a modular, reusable UI, which ensured the design was smooth and maintainable. Implementing LazyColumn and LazyRow allowed me to efficiently manage dynamic data like medication tracking lists, improving performance with large datasets. By following Material Design principles, I maintained a cohesive and visually appealing layout with consistent color themes and typography. I integrated a bottom navigation bar for seamless transitions between features and organized the app using a data-model-UI architecture. This structure made the app clear and scalable. The UI also dynamically updated based on real-time data, enhancing interactivity through LiveData and State management. To ensure inclusivity, I added multi-language support and accessibility features like dark mode and screen reader compatibility. This project strengthened my practical knowledge of Android development and gave me hands-on experience in building user-friendly, interactive applications.
+Throughout the development of MediMate, I applied key concepts learned in class, particularly from [Unit 2 Pathway 3: UI and State](https://cs461.rizzy.lol/index-unit2-pathway3.html), [Unit 3 Pathway 2: Build a Scrollable List](https://cs461.rizzy.lol/index-unit3-pathway2.html), [Unit 3 Pathway 3: Build Beautiful Apps](https://cs461.rizzy.lol/index-unit3-pathway3.html), [Unit 4 Pathway 1: Architecture Components](https://cs461.rizzy.lol/index-unit4-pathway1.html), and [Unit 4 Pathway 2: Navigation in Jetpack Compose](https://cs461.rizzy.lol/index-unit4-pathway2.html). These lessons guided my approach to creating an intuitive, maintainable, and scalable application.
 
-The most challenging and rewarding aspect of my contribution to MediMate was implementing the calendar view for the "This Week," "This Month," and "This Year" sections on the homepage. Here's a summary of the work involved...
+Using Jetpack Compose, I developed modular, reusable UI, ensuring smooth design flexibility. Concepts from the UI and State module helped me efficiently manage UI updates in features like adding/editing/deleting medication tasks and editing profiles. I also applied state management techniques for dynamic data handling such as medication tracking lists, enabling real-time UI updates. By following Material Design principles, I crafted a cohesive, visually appealing interface with consistent color themes and typography, reinforcing lessons from the Build Beautiful Apps module. I also prioritized accessibility and inclusivity by incorporating multi-language support, dark mode, and screen reader compatibility, making MediMate more user-friendly for a diverse audience.
 
-- **Complex UI Logic with Nested Composables**: I used nested composables to dynamically render the calendar view based on the selected time range (week, month, or year). This required thoughtful organization of UI components, with each calendar view utilizing different layouts such as LazyVerticalGrid and HorizontalPager to display the relevant date range.
-- **Dynamic Date Alignment & Conditional UI**: I implemented logic to align the calendar view with the current day of the week, ensuring an accurate display of the date grid. Days that didn't belong to the selected month were visually greyed out, providing clear separation from the active days.
+For the screens I worked on, I the data-model-UI architecture from the Architecture Components module is used, ensuring scalability and maintainability while maintaining separation of concerns. Insights from the Navigation in Jetpack Compose module helped me structure seamless transitions between settings and home screens.
 
-- **Color-coded Task Indicators**: Each calendar day was color-coded based on task completion status which made it easy for users to track their medication adherence at a glance. The streak count was also displayed to show progress in a fun and engaging way.
-   - 🟢 Green for fully completed tasks.
-   - 🟡 Yellow for partially completed tasks.
-   - 🔴 Red for no tasks completed.
+One of the most rewarding yet challenging aspects of my work was developing the calendar view for the "This Week," "This Month," and "This Year" sections in the home screen. This feature required careful UI logic, state management, and user interaction. Below are the challenges I faced and how I overcame them...
 
-- **UI Refinement & State Management**: The calendar view leverages Jetpack Compose's powerful state management to create a dynamic, responsive user interface. Using remember and mutableStateOf, the calendar view can reactively update its display based on user interactions in real-time making it highly interactive. Users could click on any day to view detailed information about their medication tasks. The selected day was highlighted, enhancing user engagement.
+- **Complex UI Logic with Nested Composables**  
+  Implementing a dynamic calendar view required nested composables to switch between different time ranges. I used LazyVerticalGrid and HorizontalPager to ensure the layout adapted smoothly, but managing UI complexity was initially overwhelming. I tackled this by breaking down the components into smaller, reusable composables, making the structure more maintainable.  
 
-Implementing this feature was a technically challenging task, but it was incredibly fulfilling to see it come to life. It significantly improved the user experience by providing an intuitive way to track medication adherence, and it showcased my growth in Jetpack Compose development.
+- **Aligning Dates Dynamically & Handling Edge Cases**  
+  A major challenge was ensuring date alignment. For instance, making sure the calendar always highlighted the correct current day while graying out inactive days. Handling months with different numbers of days led to unexpected UI bugs, requiring me to refine my date logic to ensure accurate rendering.  
+
+- **Color-Coded Task Indicators for Better Visualization**  
+  To improve usability, I implemented a color-coded system for medication adherence:  
+
+  - 🟢 **Green** for fully completed tasks  
+  - 🟡 **Yellow** for partially completed tasks  
+  - 🔴 **Red** for missed tasks  
+
+  This feature made it easy for users to track their medication adherence at a glance. However, implementing this logic dynamically while ensuring performance efficiency was tricky. After experimenting with different approaches, I optimized state updates to prevent unnecessary recompositions.  
+
+- **State Management & User Interaction**  
+  Making the calendar interactive allowing users to click on a day to view medication details was another challenge. I used Jetpack Compose's state management (`remember` and `mutableStateOf`) to ensure seamless updates. Initially, the state didn't always update as expected, leading to UI inconsistencies. Debugging this issue helped me gain a deeper understanding of recomposition behavior in Jetpack Compose.  
+
+This feature pushed me to think critically about UI complexity, performance optimization, and state management. Initially, I underestimated how challenging a seemingly simple calendar UI could be. Debugging state issues and refining date logic taught me patience and problem-solving skills, and I became more comfortable working with Jetpack Compose's state handling and layout composition. Most importantly, this experience reinforced the value of breaking down problems into smaller, manageable tasks. Seeing the calendar feature come to life was incredibly fulfilling as it significantly enhanced the user experience, making medication tracking more intuitive and engaging.  
+
+Overall, working on this project has strengthened my practical Android development skills, giving me hands-on experience in building user-friendly, interactive applications.  
 
 ### Gaberiel Wong
 #### Contributions
