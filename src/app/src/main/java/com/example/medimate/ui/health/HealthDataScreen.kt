@@ -32,6 +32,9 @@ import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
+import androidx.compose.ui.graphics.nativeCanvas
+import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -68,7 +71,7 @@ fun HealthDataScreen(onBackClick: () -> Unit, onHistoryClick: () -> Unit) {
             icon = R.drawable.ic_graph, // Replace with actual resource ID
             lineColor = MaterialTheme.colorScheme.primary,
             fillColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.2f),
-            dataPoints = listOf(3, 6, 5, 8, 7, 9, 10),
+            dataPoints = listOf(30, 60, 50, 80, 70, 90, 100),
             infoBoxText = stringResource(R.string.medication_adherence_format, 100, 5)
         )
 
@@ -80,7 +83,7 @@ fun HealthDataScreen(onBackClick: () -> Unit, onHistoryClick: () -> Unit) {
             icon = R.drawable.ic_heart, // Replace with actual resource ID
             lineColor = MaterialTheme.colorScheme.primary,
             fillColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.2f),
-            dataPoints = listOf(4, 7, 6, 9, 8, 10, 11),
+            dataPoints = listOf(40, 45, 51, 45, 52, 58, 60),
             infoBoxText = stringResource(R.string.heart_rate_format, 60)
         )
 
@@ -146,7 +149,7 @@ fun LineChart(dataPoints: List<Int>, lineColor: Color, fillColor: Color) {
     Canvas(
         modifier = Modifier
             .fillMaxWidth()
-            .height(100.dp)
+            .height(150.dp)
             .padding(horizontal = 8.dp)
     ) {
         val maxValue = dataPoints.maxOrNull()?.toFloat() ?: 1f
@@ -182,7 +185,7 @@ fun LineChart(dataPoints: List<Int>, lineColor: Color, fillColor: Color) {
         drawPath(
             path = path,
             color = lineColor,
-            style = Stroke(width = 4.dp.toPx(), cap = StrokeCap.Round, join = StrokeJoin.Round)
+            style = Stroke(width = 3.dp.toPx(), cap = StrokeCap.Round, join = StrokeJoin.Round)
         )
 
         // Draw points at each data value
@@ -191,9 +194,34 @@ fun LineChart(dataPoints: List<Int>, lineColor: Color, fillColor: Color) {
             val y = size.height - ((value - minValue) / range * size.height)
             drawCircle(
                 color = lineColor,
-                radius = 6.dp.toPx(),
+                radius = 4.dp.toPx(),
                 center = androidx.compose.ui.geometry.Offset(x, y)
             )
+
+
+            // Skip label for the last point
+            if (index != dataPoints.lastIndex) {  // <-- This condition excludes the last point
+                drawIntoCanvas {
+                    val textPaint = android.graphics.Paint().apply {
+                        color = lineColor.toArgb()
+                        textSize = 12.sp.toPx()
+                        textAlign = android.graphics.Paint.Align.CENTER
+                    }
+
+                    // Position label above the point
+                    val labelY = y - 10.dp.toPx()
+
+                    // Ensure label stays within canvas bounds
+                    val adjustedY = if (labelY < 0) y + 20.dp.toPx() else labelY
+
+                    it.nativeCanvas.drawText(
+                        value.toString(),
+                        x,
+                        adjustedY,
+                        textPaint
+                    )
+                }
+            }
         }
     }
 }
