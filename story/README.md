@@ -21,17 +21,27 @@
 
 
 ## The Struggles of Medication Management
-Imagine juggling multiple medications with different dosages and schedules. Morning pills, afternoon doses, evening supplements—each with its own set of instructions. Now, add tiny print on medication labels and a busy lifestyle. These are the few struggles that **74% of individuals on long-term prescriptions** struggle with. ([Source](https://hpi.georgetown.edu/rxdrugs/))
+Managing medications isn’t just a challenge for patients, it’s also a major burden for caregivers. Nearly 1 in 5 adults provide unpaid assistance to an older adult relative or friend. For many caregivers, medication management is the most common medical task, with **78% responsible for preparing pill boxes, administering injections, and handling prescriptions**. Over half manage five or more medications daily, and nearly **20% juggle ten or more**. This complexity can be overwhelming, particularly when new prescriptions are added or after a hospital discharge. Many caregivers feel unprepared and ill-equipped, with two-thirds reporting issues such as medication supply problems, confusion over administration, and difficulty communicating with healthcare providers. ([National Library of Medicine](https://pmc.ncbi.nlm.nih.gov/articles/PMC5690891/))
+
+Now, imagine juggling these responsibilities yourself, juggling multiple medications with different dosages and schedules. Morning pills, afternoon doses, evening supplements—each with its own set of instructions. Add tiny print on medication labels and a busy lifestyle, and the complexity grows. These are the few struggles that **74% of individuals on long-term prescriptions** struggle with. ([Health Policy Institute](https://hpi.georgetown.edu/rxdrugs/))
 
 <img src="images/medication proportion.png" width="150">
 
-Medication mismanagement can have serious consequences such as missed doses, incorrect usage, and increased health risks. Traditional solutions like simple reminders or paper prescriptions often fall short. Patients forget doses, struggle to understand instructions, or lack motivation to stay consistent. 
+Medication mismanagement is a growing concern, especially for individuals on multiple prescriptions. Older adults, in particular, often take several medications to manage chronic conditions, increasing the risk of drug interactions, side effects, and missed doses. The more medications involved, the harder it becomes to track them accurately, leading to potentially serious health consequences. ([Road To Recovery](https://www.roadtorecovery.com/provider-content/senior-services-articles/medication-management-and-mismanagement…/))
+
+### The Impact of Medication Mismanagement...
+- **More doctor visits & higher medical costs** – When medications are not taken correctly, health conditions can worsen, requiring more frequent medical attention.
+- **Increased risk of hospital readmissions** – Studies show that medication noncompliance contributes to a significant portion of hospital readmissions, with some estimates as high as 60%.
+- **Overmedication and unnecessary prescriptions** – When doctors believe a medication isn’t working as intended, they may increase the dosage or add new prescriptions, sometimes unknowingly worsening the issue.
+- **Loss of independence** – Difficulty in managing medications can lead to greater reliance on caregivers or, in some cases, the need for assisted living or nursing home care. In fact, an estimated 23% of nursing home admissions are linked to difficulties with self-administering medications.
+
+While tools like alarms, pill organizers, and paper prescriptions aim to help, they often fall short. Many individuals still forget doses, struggle to read instructions, or feel overwhelmed by the complexity of their medication schedules. 
 
 This is where **MediMate** steps in. 
 
-### Meet Margaret & Jason
+### Meet Margaret, Jason & Daniel
 
-To truly understand the problem, let’s meet **Margaret** and **Jason**, two individuals facing different yet equally frustrating medication challenges.
+To truly understand the problem, let’s meet **Margaret**, **Jason** and **Daniel**, three individuals facing different yet equally frustrating medication challenges.
 
 #### 👵 *Margaret, 68 – Retired Teacher*  
 <img src="images/margaret.jpg" width="150">
@@ -47,43 +57,68 @@ Margaret has **hypertension and type 2 diabetes**. She has to take multiple pill
 
 Jason has a **demanding job** and works late hours. He was recently prescribed cholesterol medication but struggles to integrate it into his daily routine. **Work stress makes him forget doses**, and he lacks the motivation to keep up with his prescriptions. He has tried setting reminders on his Google Calendar, but with multiple medications and varying schedules, he finds the sheer number of reminders overwhelming and often overlooks them. Manually keying in the medication information from labels is also time-consuming. 
 
+####  🤝 *Daniel, 50 – Caretaker for His Father*
+<img src="images/daniel.jpg" width="350">
+
+> “Managing my father’s medications is stressful.”
+
+Daniel is a caretaker for his 80-year-old father, who has Parkinson’s disease and heart complications, requiring over six different medications daily with varying dosages and schedules. He constantly worries about missing doses, administering the wrong medication, and ensuring prescriptions are refilled on time. Managing such a complex routine while balancing his own life can be overwhelming. Like many caretakers, Daniel faces challenges such as tracking multiple medications, ensuring adherence without constant reminders, and preventing supply shortages. The emotional and mental strain of overseeing a loved one’s health can be exhausting, often leading to stress and burnout.
+
 ## Challenge Statement
-Margaret and Jason’s struggles highlight common challenges in medication management...
+Margaret, Jason and Daniel’s struggles highlight common challenges in medication management...
 
 - **Forgetfulness & Inconsistency:** Users need a reliable way to track and remember medications.
 - **Complicated Instructions:** Users need medication details to be easier to read and understand.
 - **Manual Entry Hassle:** Users need to reduce the effort required to input medication reminders to save time.
 - **Overwhelming Reminders:** Users need notifications that helpful and not too intrusive/overwhelming.
 - **Lack of Motivation & Support:** Users need encouragement and a sense of connection to stay engaged with their medication routine.
+- **Caregiver Burden & Stress:** Caretakers need tools to simplify medication tracking, monitor adherence remotely, and manage prescriptions without feeling overwhelmed.
+- **Refill & Supply Management:** Running out of medication can have serious health consequences, so users and caretakers need an easy way to track supplies and receive timely reminders for refills.
 
 This led us to our challenge statement:  
-> **How can we simplify medication management while making it more intuitive, engaging, and supportive for individuals on short or long-term medication?**
+> **How can we simplify medication management to make it more intuitive, engaging, and supportive for individuals on short or long-term medication, while also alleviating the burden on caretakers and family caregivers?**
 
 <img src="images/medication.jpg" width="350">
 
 ## Our solution: MediMate
 ### Product Design  
-<img src="images/logo.png" width="150">
+<p align="center">
+  <img src="images/logo.png" width="200">
+</p>
 
-MediMate is an AI-powered mobile application designed to simplify and enhance medication management. By integrating smart reminders, AI-driven automation, and gamification, it ensures users stay on track with their prescriptions effortlessly.
+MediMate is an AI-powered mobile application designed to simplify and enhance medication management for individuals and caregivers. By combining smart reminders, automation, and user-friendly tracking, it helps users stay on top of their prescriptions effortlessly.
 
-Designed with accessibility, ease of use, and engagement in mind, MediMate provides a seamless experience for users of all ages. With an intuitive UI, it enables users to track medications, take picture of medication labels for automated entry, and receive AI-powered guidance all within a few taps.
+With an intuitive and accessible interface, MediMate reduces the hassle of manual entry, ensures timely medication intake, and provides intelligent insights to improve adherence. It adapts to user habits, consolidates reminders to prevent notification overload, and offers seamless medication tracking—all within a few taps.
 
-MediMate also prioritizes inclusivity with multi-language support (English, Chinese, and Spanish) and dark mode for enhanced readability in different lighting conditions.
+Beyond just reminders, MediMate fosters motivation and support through engaging interactions and community-driven encouragement. Caregivers can monitor adherence remotely, ensuring peace of mind, while users benefit from a personalized, stress-free approach to medication management.
+
+Designed with inclusivity and ease of use in mind, MediMate supports multiple languages and accessibility features, making it a versatile and reliable companion for anyone managing short or long-term medication.
+
+### System Design
+<img src="diagram/system diagram - product.jpg" width="400">
 
 #### How MediMate Addresses Our User Needs  
 | Feature | Benefits |
 |---------|-------------|
-| **Smart Reminders** | Timely, structured and consolidated alerts prevent missed doses while avoiding notification overload |
-| **Medication Tracking** | A clear schedule and visual progress indicators help users monitor adherence and avoid double-dosing |
-| **Health Tracking & medication adherance history** | Logs past medication intake, tracks adherence trends, and provides insights to help users and caregivers optimize health routines |
-| **AI-Powered Label Scanning** | Reduces manual input by extracting key details from medication labels, making medication task entry seemless and summarizes medicine information for knowledge |
-| **AI Chatbot** | Provides instant answers to medication-related queries, reducing the hassle to scour through the internet to find information |
-| **Gamification & Rewards** | Encourages consistency with streak tracking and rewards for maintaining adherence |
-| **Community Support** | Offers peer interaction, motivation, and shared accountability through a support network |
+| **Smart Reminders** | Timely, structured, and consolidated alerts prevent missed doses while avoiding notification overload. Personalized reminders adjust based on habits and response patterns. |
+| **Medication Tracking** | A clear schedule and visual progress indicators help users monitor adherence, avoid double-dosing, and track when medication was last taken. |
+| **Health Tracking & medication adherance history** | Logs past medication intake, tracks adherence trends, and provides insights to help users and caregivers optimize health routines. Can generate reports for healthcare professionals. |
+| **AI-Powered Label Scanning** | Reduces manual input by extracting key details from medication labels, making medication task entry seamless. Summarizes medicine information, including potential drug interactions and food restrictions. |
+| **AI Chatbot** | Provides instant answers to medication-related queries, reducing the hassle of scouring the internet for information. Can offer real-time advice based on symptoms, potential side effects, and interactions. |
+| **Gamification & Rewards** | Encourages consistency with streak tracking, achievement badges, and rewards for maintaining adherence. Users can set personal goals and track progress. |
+| **Community Support** | Offers peer interaction, motivation, and shared accountability through a support network. Caregivers can connect with others facing similar challenges. |
+| **Refill & Supply Management** | Automatically tracks medication supply and sends refill alerts before running out. Can integrate with pharmacy services for easy prescription refills. |
+| **Caretaker Dashboard** | Allows family members or caregivers to remotely monitor medication adherence, check supply levels, and receive emergency alerts if medications are repeatedly missed. |
+| **Emergency SOS & Critical Warnings** | Alerts users and caregivers if critical medication is missed multiple times. Option to notify emergency contacts if severe non-adherence occurs. |
+| **Doctor & Pharmacist Integration** | Securely shares adherence reports with healthcare providers for better medication adjustments and monitoring. |
 
-#### Screens and features
-##### 📷 Welcome to our app
+## Prototype Development  
+### System Design
+<img src="diagram/system diagram - prototype.jpg" width="400">
+
+
+### Screens and features
+#### 📷 Welcome to our app
 <div style="display: flex; flex-wrap: wrap; gap: 5px;">
    <img src="screens/welcome.jpg" width="100">
    <img src="screens/login.jpg" width="100">
@@ -92,7 +127,7 @@ MediMate also prioritizes inclusivity with multi-language support (English, Chin
 
 Upon launching the app, users are greeted with a simple and intuitive welcome screen. They can log in or create an account to begin managing their medications. This streamlined onboarding ensures that even less tech-savvy users, like Margaret, can easily navigate the setup process without frustration.
 
-##### 📷 Medication Tracking
+#### 📷 Medication Tracking
 <div style="display: flex; flex-wrap: wrap; gap: 5px;">
    <img src="screens/home - this week view.jpg" width="100">
    <img src="screens/home - this month view.jpg" width="100">
@@ -145,7 +180,7 @@ Additionally, MediMate introduces a streak counter when users consistently take 
 
 🔹 For Jason: The streak feature helps him stay engaged and accountable, making it easier to stick to his routine.
 
-##### 🔔 Smart Reminders
+#### 🔔 Smart Reminders
 <img src="screens/settings.jpg" width="100">
 
 The setting of reminders is accessed through the settings screen which is accecesed from the home screen top right icon.  
@@ -166,19 +201,19 @@ Unlike generic alarms, MediMate’s reminders are customized and consolidated. U
 
 🔹 For Jason: The reminders integrate smoothly into his schedule without becoming distracting or intrusive, ensuring he gets notified at optimal times.
 
-##### Health analysis & medication adherance history
+#### Health analysis & medication adherance history
 
 
-##### 🤖 AI Chatbot Support
+#### 🤖 AI Chatbot Support
 
 
-##### Community support
+#### Community support
 
 
-##### 🎯 Gamification & rewards
+#### 🎯 Gamification & rewards
 
 
-##### Others
+#### Others
 <div style="display: flex; flex-wrap: wrap; gap: 5px;">
    <img src="screens/settings - set language.jpg" width="100">
    <img src="screens/change language - example 1.jpg" width="100">
@@ -210,7 +245,6 @@ Through these well-integrated features, MediMate transforms medication managemen
   Your browser does not support the video tag.
 </video>
 
-## Prototype Development  
 ### **Implementation process**  
 When we first set out to prototype MediMate, we knew we wanted to create an app that was not just functional but also intuitive, engaging, and accessible. To achieve this, we looked to some of the best existing health and medication management apps for inspiration. We studied their strengths, identified common pain points, and handpicked the most effective features then refined and integrated them into MediMate to create an experience tailored to our users’ needs.
 
@@ -302,9 +336,12 @@ This collaborative development process—coupled with iterative refinement and t
    <img src="screens/home - this month view.jpg" width="100">
    <img src="screens/home - this year view.jpg" width="100">
    <img src="screens/home - create task.jpg" width="100">
+   <img src="screens/home - edit task.jpg" width="100">
+   <img src="screens/home - delete task.jpg" width="100">
    <img src="screens/home - taking picture.jpg" width="100">
    <img src="screens/home - recommended tasks.jpg" width="100">
    <img src="screens/home - complete tasks.jpg" width="100">
+   <img src="screens/home - expand description.jpg" width="100">
 </div>
 
 - Settings screens
