@@ -2,13 +2,15 @@
 
 ## 📖 Table of Contents
 1. [💊 The Struggles of Medication Management](#the-struggles-of-medication-management)
-2. [🤝🏻 Meet Margaret & Jason](#meet-margaret--jason)
+2. [🤝🏻 Meet Margaret, Jason & Daniel](#meet-margaret-jason--daniel)
 3. [🏥 Challenge Statement](#challenge-statement)
 4. [💡 Our Solution: MediMate](#our-solution-medimate)
    - [🎨 Product Design](#product-design)
    - [⚡ How MediMate addresses our user needs](#how-medimate-addresses-our-user-needs)
-   - [📷 Screens & Features](#screens-and-features)
+   - [📌 Product System Diagram](#product-system-diagram)
 6. [🛠️ Prototype Development](#prototype-development)
+   - [📌 Prototype System Diagram](#prototype-system-diagram)
+   - [📷 Screens & Features](#screens-and-features)
    - [👨🏻‍💻 Implementation Process](#implementation-process)
    - [🔧 Software Components](#software-components)
    - [📂 Code Organization](#code-organization)
@@ -94,7 +96,7 @@ Beyond just reminders, MediMate fosters motivation and support through engaging 
 
 Designed with inclusivity and ease of use in mind, MediMate supports multiple languages and accessibility features, making it a versatile and reliable companion for anyone managing short or long-term medication.
 
-### System Design
+### Product System Diagram
 <img src="diagram/system diagram - product.jpg" width="400">
 
 #### How MediMate Addresses Our User Needs  
@@ -113,9 +115,8 @@ Designed with inclusivity and ease of use in mind, MediMate supports multiple la
 | **Doctor & Pharmacist Integration** | Securely shares adherence reports with healthcare providers for better medication adjustments and monitoring. |
 
 ## Prototype Development  
-### System Design
+### Prototype System Diagram
 <img src="diagram/system diagram - prototype.jpg" width="400">
-
 
 ### Screens and features
 #### 📷 Welcome to our app
