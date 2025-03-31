@@ -32,6 +32,9 @@ import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
+import androidx.compose.ui.graphics.nativeCanvas
+import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -146,7 +149,7 @@ fun LineChart(dataPoints: List<Int>, lineColor: Color, fillColor: Color) {
     Canvas(
         modifier = Modifier
             .fillMaxWidth()
-            .height(100.dp)
+            .height(150.dp)
             .padding(horizontal = 8.dp)
     ) {
         val maxValue = dataPoints.maxOrNull()?.toFloat() ?: 1f
@@ -194,6 +197,31 @@ fun LineChart(dataPoints: List<Int>, lineColor: Color, fillColor: Color) {
                 radius = 4.dp.toPx(),
                 center = androidx.compose.ui.geometry.Offset(x, y)
             )
+
+
+            // Skip label for the last point
+            if (index != dataPoints.lastIndex) {  // <-- This condition excludes the last point
+                drawIntoCanvas {
+                    val textPaint = android.graphics.Paint().apply {
+                        color = lineColor.toArgb()
+                        textSize = 12.sp.toPx()
+                        textAlign = android.graphics.Paint.Align.CENTER
+                    }
+
+                    // Position label above the point
+                    val labelY = y - 10.dp.toPx()
+
+                    // Ensure label stays within canvas bounds
+                    val adjustedY = if (labelY < 0) y + 20.dp.toPx() else labelY
+
+                    it.nativeCanvas.drawText(
+                        value.toString(),
+                        x,
+                        adjustedY,
+                        textPaint
+                    )
+                }
+            }
         }
     }
 }
