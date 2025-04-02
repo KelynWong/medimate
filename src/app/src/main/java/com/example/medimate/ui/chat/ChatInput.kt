@@ -27,7 +27,8 @@ fun ChatInput(
     value: String,
     onValueChange: (String) -> Unit,
     onSendClick: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    enabled: Boolean = true
 ) {
     var isFocused by remember { mutableStateOf(false) }
     val elevation by animateDpAsState(
@@ -51,12 +52,13 @@ fun ChatInput(
                 onClick = { /* TODO: Implement voice input */ },
                 modifier = Modifier
                     .padding(4.dp)
-                    .size(40.dp)
+                    .size(40.dp),
+                enabled = enabled
             ) {
                 Icon(
                     imageVector = Icons.Outlined.Mic,
                     contentDescription = "Voice input",
-                    tint = MaterialTheme.colorScheme.primary
+                    tint = if (enabled) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f)
                 )
             }
 
@@ -77,18 +79,20 @@ fun ChatInput(
                     imeAction = ImeAction.Send
                 ),
                 keyboardActions = KeyboardActions(
-                    onSend = { onSendClick() }
+                    onSend = { if (enabled) onSendClick() }
                 ),
                 colors = OutlinedTextFieldDefaults.colors(
                     unfocusedBorderColor = Color.Transparent,
-                    focusedBorderColor = Color.Transparent
+                    focusedBorderColor = Color.Transparent,
+                    disabledTextColor = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f)
                 ),
                 textStyle = MaterialTheme.typography.bodyLarge,
-                maxLines = 4
+                maxLines = 4,
+                enabled = enabled
             )
 
             AnimatedVisibility(
-                visible = value.isNotBlank(),
+                visible = value.isNotBlank() && enabled,
                 enter = fadeIn() + scaleIn(),
                 exit = fadeOut() + scaleOut()
             ) {
@@ -98,14 +102,17 @@ fun ChatInput(
                         .padding(4.dp)
                         .size(40.dp)
                         .background(
-                            MaterialTheme.colorScheme.primary,
+                            if (enabled) MaterialTheme.colorScheme.primary 
+                            else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.12f),
                             CircleShape
-                        )
+                        ),
+                    enabled = enabled
                 ) {
                     Icon(
                         imageVector = Icons.Default.Send,
                         contentDescription = "Send message",
-                        tint = MaterialTheme.colorScheme.onPrimary
+                        tint = if (enabled) MaterialTheme.colorScheme.onPrimary 
+                              else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f)
                     )
                 }
             }

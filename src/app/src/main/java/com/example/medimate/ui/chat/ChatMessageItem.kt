@@ -13,6 +13,10 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.delay
@@ -22,12 +26,12 @@ import kotlinx.coroutines.launch
 fun ChatMessageItem(message: ChatMessage) {
     val isUser = message.isFromUser
     val bubbleColor = when {
-        isUser -> MaterialTheme.colorScheme.primary
-        else -> MaterialTheme.colorScheme.secondaryContainer
+        isUser -> MaterialTheme.colorScheme.primaryContainer
+        else -> MaterialTheme.colorScheme.surfaceVariant
     }
     val textColor = when {
-        isUser -> MaterialTheme.colorScheme.onPrimary
-        else -> MaterialTheme.colorScheme.onSecondaryContainer
+        isUser -> MaterialTheme.colorScheme.onPrimaryContainer
+        else -> MaterialTheme.colorScheme.onSurfaceVariant
     }
 
     var showTypingAnimation by remember { mutableStateOf(!isUser && message.isTyping) }
@@ -58,9 +62,9 @@ fun ChatMessageItem(message: ChatMessage) {
                     modifier = Modifier
                         .size(32.dp)
                         .clip(CircleShape)
-                        .background(MaterialTheme.colorScheme.primary)
+                        .background(MaterialTheme.colorScheme.primaryContainer)
                         .padding(6.dp),
-                    tint = MaterialTheme.colorScheme.onPrimary
+                    tint = MaterialTheme.colorScheme.onPrimaryContainer
                 )
                 Spacer(modifier = Modifier.width(8.dp))
             }
@@ -85,7 +89,7 @@ fun ChatMessageItem(message: ChatMessage) {
                         TypingIndicator()
                     } else {
                         Text(
-                            text = message.content,
+                            text = parseMarkdown(message.content),
                             color = textColor,
                             style = MaterialTheme.typography.bodyLarge,
                             modifier = Modifier.padding(4.dp)
@@ -100,12 +104,12 @@ fun ChatMessageItem(message: ChatMessage) {
                     modifier = Modifier
                         .size(32.dp)
                         .clip(CircleShape)
-                        .background(MaterialTheme.colorScheme.primary)
+                        .background(MaterialTheme.colorScheme.primaryContainer)
                         .padding(6.dp)
                 ) {
                     Text(
                         text = "You",
-                        color = MaterialTheme.colorScheme.onPrimary,
+                        color = MaterialTheme.colorScheme.onPrimaryContainer,
                         style = MaterialTheme.typography.labelSmall,
                         textAlign = TextAlign.Center,
                         modifier = Modifier.align(Alignment.Center)
@@ -156,6 +160,27 @@ fun TypingIndicator() {
                         )
                     )
             )
+        }
+    }
+}
+
+private fun parseMarkdown(text: String): AnnotatedString {
+    return buildAnnotatedString {
+        val parts = text.split("**", "*")
+        var isBold = false
+        
+        parts.forEachIndexed { index, part ->
+            if (text.substring(0, text.indexOf(part)).count { it == '*' } % 2 == 1) {
+                isBold = !isBold
+            }
+            
+            if (isBold) {
+                pushStyle(SpanStyle(fontWeight = FontWeight.Bold))
+            }
+            append(part)
+            if (isBold) {
+                pop()
+            }
         }
     }
 } 

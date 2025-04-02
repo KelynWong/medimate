@@ -12,6 +12,7 @@ import java.time.LocalDateTime
 import java.time.format.DateTimeFormatter
 
 data class ChatMessage(
+    val id: String = java.util.UUID.randomUUID().toString(),
     val content: String,
     val isFromUser: Boolean,
     val pharmacyInfo: PharmacyInfo? = null,
@@ -119,6 +120,7 @@ class ChatViewModel : ViewModel() {
     fun sendMessage(content: String) {
         if (content.isBlank()) return
 
+        _isLoading.value = true
         val currentTime = getCurrentTimestamp()
         val userMessage = ChatMessage(
             content = content,
@@ -131,91 +133,99 @@ class ChatViewModel : ViewModel() {
         // Show typing indicator
         showTypingIndicator()
 
-        when {
-            content.lowercase().contains("pharmacy") -> {
-                handlePharmacyQuery()
+        // Process all messages through OpenAI with appropriate context
+        viewModelScope.launch {
+            val messageType = when {
+                content.lowercase().contains("pharmacy") -> MessageType.PHARMACY_INFO
+                content.lowercase().contains("schedule") || content.lowercase().contains("reminder") -> MessageType.SCHEDULE
+                containsMedicalAdviceQuery(content) -> MessageType.MEDICAL_ADVICE
+                else -> MessageType.TEXT
             }
-            content.lowercase().contains("schedule") || content.lowercase().contains("reminder") -> {
-                handleScheduleQuery(content)
+
+            val systemPrompt = when (messageType) {
+                MessageType.PHARMACY_INFO -> """
+                    You are Medibot, a healthcare assistant. For pharmacy-related queries:
+                    1. Provide information about nearby pharmacies and their services
+                    2. Help users locate pharmacies based on their needs
+                    3. Provide information about opening hours and prescription requirements
+                    4. Be friendly and helpful while providing accurate information
+                """.trimIndent()
+
+                MessageType.SCHEDULE -> """
+                    You are Medibot, a healthcare assistant. For medication schedules and reminders:
+                    1. Help users set up and manage their medication schedules
+                    2. Provide personalized medication adherence strategies
+                    3. Offer practical tips for medication management
+                    4. Guide users through the reminder setup process
+                    5. Be friendly and helpful while ensuring medication safety
+                """.trimIndent()
+
+                MessageType.MEDICAL_ADVICE -> """
+                    You are Medibot, a healthcare assistant. For medical queries:
+                    1. Provide evidence-based health information
+                    2. Guide users to appropriate healthcare resources
+                    3. Share reliable wellness information from WHO, CDC, and other reputable sources
+                    4. Recommend consulting healthcare professionals when needed
+                    5. Be empathetic while maintaining professional standards
+                """.trimIndent()
+
+                else -> """
+                    You are Medibot, a friendly and helpful healthcare assistant. Your responses should be:
+                    1. Clear and actionable
+                    2. Empathetic and supportive
+                    3. Focused on personalized health management
+                    4. Professional and evidence-based
+                    5. Use appropriate formatting for emphasis (*bold* for important points)
+                    6. Use emojis occasionally to be engaging
+                """.trimIndent()
             }
-            containsMedicalAdviceQuery(content) -> {
-                handleMedicalAdviceQuery()
-            }
-            else -> {
-                // Call OpenAI for other queries
-                viewModelScope.launch {
-                    val botResponse = callOpenAiApi()
-                    removeTypingIndicator()
-                    
-                    if (botResponse != null) {
-                        val assistantMessage = ChatMessage(
-                            content = botResponse,
-                            isFromUser = false,
-                            timestamp = getCurrentTimestamp()
-                        )
-                        _messages.value = _messages.value + assistantMessage
-                    }
-                }
+
+            val botResponse = callOpenAiApi(systemPrompt)
+            removeTypingIndicator()
+            _isLoading.value = false
+            
+            if (botResponse != null) {
+                val assistantMessage = ChatMessage(
+                    content = botResponse,
+                    isFromUser = false,
+                    timestamp = getCurrentTimestamp(),
+                    type = messageType
+                )
+                _messages.value = _messages.value + assistantMessage
+
+                // Update quick replies based on context
+                updateQuickReplies(messageType)
             }
         }
     }
 
-    private fun handleMedicalAdviceQuery() {
-        removeTypingIndicator()
-        val responseMessage = ChatMessage(
-            content = healthResources,
-            isFromUser = false,
-            type = MessageType.MEDICAL_ADVICE,
-            timestamp = getCurrentTimestamp()
-        )
-        _messages.value = _messages.value + responseMessage
-    }
-
-    private fun handleScheduleQuery(query: String) {
-        removeTypingIndicator()
-        val response = """
-            I can help you manage your medication schedule. Would you like to:
-            
-            1. Set up a new medication reminder
-            2. View your current schedule
-            3. Get medication adherence tips
-            
-            Just tap one of the options or type your preference.
-        """.trimIndent()
-
-        val scheduleMessage = ChatMessage(
-            content = response,
-            isFromUser = false,
-            type = MessageType.SCHEDULE,
-            timestamp = getCurrentTimestamp()
-        )
-        _messages.value = _messages.value + scheduleMessage
-
-        _quickReplies.value = listOf(
-            "Set up new reminder",
-            "View schedule",
-            "Get adherence tips"
-        )
-    }
-
-    private fun handlePharmacyQuery() {
-        removeTypingIndicator()
-        val pharmacyInfo = PharmacyInfo(
-            name = "Guardian Health & Beauty, ION Orchard",
-            phone = "6884 5956",
-            closingTime = "10:00pm",
-            categories = listOf("Health", "Nutrition")
-        )
-
-        val responseMessage = ChatMessage(
-            content = "I've got you covered! Here it is:",
-            isFromUser = false,
-            pharmacyInfo = pharmacyInfo,
-            type = MessageType.PHARMACY_INFO,
-            timestamp = getCurrentTimestamp()
-        )
-
-        _messages.value = _messages.value + responseMessage
+    private fun updateQuickReplies(messageType: MessageType) {
+        _quickReplies.value = when (messageType) {
+            MessageType.PHARMACY_INFO -> listOf(
+                "What are pharmacy opening hours?",
+                "Do I need a prescription?",
+                "Find 24-hour pharmacies",
+                "Back to main menu"
+            )
+            MessageType.SCHEDULE -> listOf(
+                "How to track medications?",
+                "Tips for medication adherence",
+                "Set up medication alerts",
+                "Back to main menu"
+            )
+            MessageType.MEDICAL_ADVICE -> listOf(
+                "Find health resources",
+                "Contact healthcare provider",
+                "General wellness tips",
+                "Back to main menu"
+            )
+            else -> listOf(
+                "Track my medication schedule",
+                "Where is the nearest pharmacy?",
+                "Set a medication reminder",
+                "Find health tips"
+            )
+        }
     }
 
     private fun containsMedicalAdviceQuery(text: String): Boolean {
@@ -224,30 +234,20 @@ class ChatViewModel : ViewModel() {
         }
     }
 
-    private suspend fun callOpenAiApi(): String? {
+    private suspend fun callOpenAiApi(systemPrompt: String): String? {
         val openAiMessages = mutableListOf<OpenAiMessage>()
 
-        openAiMessages.add(
-            OpenAiMessage(
-                role = "system",
-                content = """
-                    You are Medibot, a friendly and helpful healthcare assistant. Your responses should be:
-                    1. Concise and clear
-                    2. Empathetic and supportive
-                    3. Focused on general wellness and lifestyle
-                    4. Always defer medical questions to healthcare professionals
-                    5. Use emojis occasionally to be more engaging
-                """.trimIndent()
-            )
-        )
+        // Add system prompt
+        openAiMessages.add(OpenAiMessage(role = "system", content = systemPrompt))
 
+        // Add conversation history
         for (msg in _messages.value.filterNot { it.isTyping }) {
             val role = if (msg.isFromUser) "user" else "assistant"
             openAiMessages.add(OpenAiMessage(role, msg.content))
         }
 
         val requestBody = OpenAiChatRequest(
-            model = "gpt-4-mini",
+            model = "gpt-4o-mini",
             messages = openAiMessages,
             temperature = 0.7
         )
