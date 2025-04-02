@@ -124,19 +124,20 @@ class ChatViewModel : ViewModel() {
         
         if (apiKey.isEmpty()) {
             Log.e("ChatViewModel", "OpenAI API key is empty!")
-            return null
+            return "Configuration error: API key is not set."
         }
 
         if (!apiKey.startsWith("sk-")) {
             Log.e("ChatViewModel", "OpenAI API key does not start with 'sk-'")
-            return null
+            return "Configuration error: Invalid API key format."
         }
 
         // Call the API
-        val response = OpenAiApi.getChatCompletion(requestBody, apiKey)
-        if (response == null) {
-            Log.e("ChatViewModel", "OpenAiApi returned null response")
+        val result = OpenAiApi.getChatCompletion(requestBody, apiKey)
+        return when {
+            result.data != null -> result.data.choices.firstOrNull()?.message?.content
+            result.error != null -> result.error
+            else -> "An unexpected error occurred."
         }
-        return response?.choices?.firstOrNull()?.message?.content
     }
 }
