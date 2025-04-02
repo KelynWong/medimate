@@ -276,4 +276,8 @@ class HomeViewModel(private val repository: HomeDataRepository, context: Context
         refreshTasks()
         loadStreakData()
     }
+
+    fun recognizeMedicationsFromImage(): List<MedicationTask> {
+        return repository.recognizeMedicationsFromImage()
+    }
 }

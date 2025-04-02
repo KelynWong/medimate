@@ -626,7 +626,8 @@ fun DateHeader(selectedDate: LocalDate, homeViewModel: HomeViewModel) {
             onDismiss = { showRecommendedDialog.value = false },
             onTaskSaved = { showRecommendedDialog.value = false },
             homeViewModel = homeViewModel,
-            isRecommendationsMode = true
+            isRecommendationsMode = true,
+            prefillData = homeViewModel.recognizeMedicationsFromImage()
         )
     }
 }
@@ -637,7 +638,8 @@ fun TaskDialog(
     onTaskSaved: () -> Unit,
     homeViewModel: HomeViewModel,
     existingTask: MedicationTask? = null,
-    isRecommendationsMode: Boolean = false
+    isRecommendationsMode: Boolean = false,
+    prefillData: List<MedicationTask>? = null
 ) {
     // For single task mode
     val initialTask = existingTask ?: MedicationTask(
@@ -650,8 +652,14 @@ fun TaskDialog(
     val currentTask = remember { mutableStateOf(initialTask) }
 
     // For recommendations mode
-    val tasks = remember { mutableStateListOf<MedicationTask>() }
-    val description = remember { mutableStateOf("") }
+    val tasks = remember {
+        mutableStateListOf<MedicationTask>().apply {
+            if (prefillData != null && prefillData.isNotEmpty()) {
+                addAll(prefillData)
+            }
+        }
+    }
+    val description = remember { mutableStateOf(prefillData?.firstOrNull()?.description ?: "") }
 
     Dialog(onDismissRequest = onDismiss) {
         Surface(
