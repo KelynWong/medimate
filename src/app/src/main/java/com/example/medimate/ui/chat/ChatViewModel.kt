@@ -1,6 +1,6 @@
 package com.example.medimate.ui.chat
 
-import android.util.Log  // ############################# Added import for logging #############################
+import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.medimate.BuildConfig
@@ -12,13 +12,26 @@ import kotlinx.coroutines.launch
 data class ChatMessage(
     val content: String,
     val isFromUser: Boolean,
-    val pharmacyInfo: PharmacyInfo? = null
+    val pharmacyInfo: PharmacyInfo? = null,
+    val type: MessageType = MessageType.TEXT,
+    val timestamp: String? = null
 )
+
+enum class MessageType {
+    TEXT,
+    LOCATION,
+    MEDICAL_ADVICE,
+    ERROR,
+    PHARMACY_INFO
+}
 
 data class PharmacyInfo(
     val name: String,
     val phone: String,
-    val closingTime: String
+    val closingTime: String,
+    val latitude: Double? = null,
+    val longitude: Double? = null,
+    val categories: List<String> = listOf()
 )
 
 class ChatViewModel : ViewModel() {
@@ -35,15 +48,33 @@ class ChatViewModel : ViewModel() {
     private val _isLoading = MutableStateFlow(false)
     val isLoading: StateFlow<Boolean> = _isLoading.asStateFlow()
 
+    private val medicalKeywords = listOf(
+        "symptoms", "diagnosis", "treatment", "medicine", "prescription", "disease",
+        "pain", "doctor", "medical", "health", "condition", "sick", "illness",
+        "medication", "drug", "cure", "therapy", "healing", "remedy"
+    )
+
+    private val healthResources = """
+        Please consult a healthcare professional for medical advice. Here are some reliable resources:
+        
+        1. WHO Health Topics: https://www.who.int/health-topics
+        2. MedlinePlus: https://medlineplus.gov
+        3. CDC Health Information: https://www.cdc.gov/health
+        4. NHS Health A-Z: https://www.nhs.uk/conditions
+        
+        Remember: Online information is not a substitute for professional medical advice.
+    """.trimIndent()
+
     init {
         // Initial greeting from "system" or "assistant" role
         val initialMessage = ChatMessage(
             content = "Hello, I'm Medibot! 👋 I'm your personal health assistant. How can I help you?",
-            isFromUser = false
+            isFromUser = false,
+            timestamp = "Wed 8:21 AM"
         )
         _messages.value = listOf(initialMessage)
 
-        // Example quick replies
+        // Initial quick replies
         _quickReplies.value = listOf(
             "Track my medication schedule",
             "Where is the nearest pharmacy?"
@@ -54,50 +85,69 @@ class ChatViewModel : ViewModel() {
         _inputText.value = text
     }
 
+    private fun containsMedicalAdviceQuery(text: String): Boolean {
+        return medicalKeywords.any { keyword ->
+            text.lowercase().contains(keyword.lowercase())
+        }
+    }
+
     fun sendMessage(content: String) {
         // Add user message
         val userMessage = ChatMessage(
             content = content,
-            isFromUser = true
+            isFromUser = true,
+            timestamp = "Wed 8:21 AM"  // You should implement proper timestamp generation
         )
         _messages.value = _messages.value + userMessage
 
-        // Clear input and any quick replies
+        // Clear input
         _inputText.value = ""
-        _quickReplies.value = emptyList()
 
-        // Call OpenAI to respond
+        // Handle pharmacy-related queries
+        if (content.lowercase().contains("pharmacy")) {
+            handlePharmacyQuery()
+            return
+        }
+
+        // Call OpenAI for other queries
         viewModelScope.launch {
             _isLoading.value = true
             val botResponse = callOpenAiApi()
             _isLoading.value = false
 
             if (botResponse != null) {
-                // Add assistant message
                 val assistantMessage = ChatMessage(
                     content = botResponse,
-                    isFromUser = false
+                    isFromUser = false,
+                    timestamp = "Wed 8:21 AM"  // You should implement proper timestamp generation
                 )
                 _messages.value = _messages.value + assistantMessage
-            } else {
-                // Fallback if error
-                val errorMessage = ChatMessage(
-                    content = "Sorry, I'm having trouble right now. Please try again later.",
-                    isFromUser = false
-                )
-                _messages.value = _messages.value + errorMessage
             }
         }
     }
 
-    /**
-     * Convert the conversation into OpenAI's format and call the API.
-     */
+    private fun handlePharmacyQuery() {
+        val pharmacyInfo = PharmacyInfo(
+            name = "Guardian Health & Beauty, ION Orchard",
+            phone = "6884 5956",
+            closingTime = "10:00pm",
+            categories = listOf("Health", "Nutrition")
+        )
+
+        val responseMessage = ChatMessage(
+            content = "I've got you covered! Here it is:",
+            isFromUser = false,
+            pharmacyInfo = pharmacyInfo,
+            type = MessageType.PHARMACY_INFO,
+            timestamp = "Wed 8:21 AM"
+        )
+
+        _messages.value = _messages.value + responseMessage
+    }
+
     private suspend fun callOpenAiApi(): String? {
-        // Build a list of messages in OpenAI's required format
         val openAiMessages = mutableListOf<OpenAiMessage>()
 
-        // Optionally, add a system message at the start
         openAiMessages.add(
             OpenAiMessage(
                 role = "system",
@@ -105,34 +155,22 @@ class ChatViewModel : ViewModel() {
             )
         )
 
-        // Convert each ChatMessage to OpenAI's message format
         for (msg in _messages.value) {
             val role = if (msg.isFromUser) "user" else "assistant"
             openAiMessages.add(OpenAiMessage(role, msg.content))
         }
 
-        // Build the request body
         val requestBody = OpenAiChatRequest(
-            model = "gpt-3.5-turbo",
+            model = "gpt-4",  // Updated to GPT-4
             messages = openAiMessages,
             temperature = 0.7
         )
 
         val apiKey = BuildConfig.OPENAI_API_KEY
-        Log.d("ChatViewModel", "API Key length: ${apiKey.length}")
-        Log.d("ChatViewModel", "API Key starts with: ${apiKey.take(4)}...")
-        
-        if (apiKey.isEmpty()) {
-            Log.e("ChatViewModel", "OpenAI API key is empty!")
-            return "Configuration error: API key is not set."
+        if (apiKey.isEmpty() || !apiKey.startsWith("sk-")) {
+            return "Configuration error: Invalid API key"
         }
 
-        if (!apiKey.startsWith("sk-")) {
-            Log.e("ChatViewModel", "OpenAI API key does not start with 'sk-'")
-            return "Configuration error: Invalid API key format."
-        }
-
-        // Call the API
         val result = OpenAiApi.getChatCompletion(requestBody, apiKey)
         return when {
             result.data != null -> result.data.choices.firstOrNull()?.message?.content

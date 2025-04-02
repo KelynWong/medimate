@@ -10,7 +10,10 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.ArrowBack
+import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.filled.Send
+import androidx.compose.material.icons.outlined.Mic
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -20,169 +23,150 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.google.android.gms.maps.model.CameraPosition
 import com.google.android.gms.maps.model.LatLng
 import com.google.maps.android.compose.*
 import kotlinx.coroutines.launch
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ChatScreen(
     modifier: Modifier = Modifier,
-    viewModel: ChatViewModel = viewModel()
+    viewModel: ChatViewModel = viewModel(),
+    onBackClick: () -> Unit = {}
 ) {
     val messages by viewModel.messages.collectAsState()
     val inputText by viewModel.inputText.collectAsState()
     val quickReplies by viewModel.quickReplies.collectAsState()
     val isLoading by viewModel.isLoading.collectAsState()
     val listState = rememberLazyListState()
-    val coroutineScope = rememberCoroutineScope()
-    val context = LocalContext.current
 
-    Column(
-        modifier = modifier
-            .fillMaxSize()
-            .background(MaterialTheme.colorScheme.background)
-    ) {
-        // Messages list
-        LazyColumn(
-            modifier = Modifier
-                .weight(1f)
-                .fillMaxWidth()
-                .padding(horizontal = 16.dp),
-            state = listState,
-            contentPadding = PaddingValues(vertical = 8.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp)
-        ) {
-            items(messages) { message ->
-                ChatMessageItem(message)
-            }
-        }
-
-        // Quick replies
-        if (quickReplies.isNotEmpty()) {
-            LazyColumn(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 16.dp, vertical = 8.dp),
-                horizontalAlignment = Alignment.Start
-            ) {
-                items(quickReplies) { reply ->
-                    TextButton(
-                        onClick = { viewModel.sendMessage(reply) },
-                        modifier = Modifier.padding(vertical = 4.dp)
-                    ) {
-                        Text(reply)
+    Scaffold(
+        topBar = {
+            TopAppBar(
+                title = {
+                    Column {
+                        Text(
+                            text = "Medibot",
+                            style = MaterialTheme.typography.titleMedium
+                        )
+                        Text(
+                            text = "Always active",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = Color.Green
+                        )
+                    }
+                },
+                navigationIcon = {
+                    IconButton(onClick = onBackClick) {
+                        Icon(Icons.Default.ArrowBack, contentDescription = "Back")
+                    }
+                },
+                actions = {
+                    IconButton(onClick = { /* TODO */ }) {
+                        Icon(Icons.Default.MoreVert, contentDescription = "More")
                     }
                 }
-            }
-        }
-
-        // Loading indicator
-        if (isLoading) {
-            LinearProgressIndicator(
-                modifier = Modifier.fillMaxWidth()
             )
         }
-
-        // Message input
-        ChatInput(
-            value = inputText,
-            onValueChange = viewModel::updateInputText,
-            onSendClick = {
-                if (inputText.isNotBlank()) {
-                    viewModel.sendMessage(inputText)
-                    coroutineScope.launch {
-                        listState.animateScrollToItem(messages.size)
+    ) { paddingValues ->
+        Column(
+            modifier = modifier
+                .fillMaxSize()
+                .padding(paddingValues)
+                .background(MaterialTheme.colorScheme.background)
+        ) {
+            LazyColumn(
+                modifier = Modifier
+                    .weight(1f)
+                    .fillMaxWidth()
+                    .padding(horizontal = 16.dp),
+                state = listState,
+                contentPadding = PaddingValues(vertical = 8.dp)
+            ) {
+                items(messages) { message ->
+                    ChatMessageItem(message)
+                    if (message.type == MessageType.PHARMACY_INFO) {
+                        message.pharmacyInfo?.let { info ->
+                            PharmacyInfoCard(info)
+                        }
                     }
                 }
-            },
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(16.dp)
-        )
+            }
+
+            // Quick replies
+            if (quickReplies.isNotEmpty()) {
+                LazyColumn(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 16.dp, vertical = 8.dp),
+                    horizontalAlignment = Alignment.Start
+                ) {
+                    items(quickReplies) { reply ->
+                        OutlinedButton(
+                            onClick = { viewModel.sendMessage(reply) },
+                            modifier = Modifier.padding(vertical = 4.dp),
+                            shape = RoundedCornerShape(16.dp)
+                        ) {
+                            Text(reply, color = MaterialTheme.colorScheme.primary)
+                        }
+                    }
+                }
+            }
+
+            ChatInput(
+                value = inputText,
+                onValueChange = viewModel::updateInputText,
+                onSendClick = {
+                    if (inputText.isNotBlank()) {
+                        viewModel.sendMessage(inputText)
+                    }
+                },
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(16.dp)
+            )
+        }
     }
 }
 
 @Composable
 fun ChatMessageItem(message: ChatMessage) {
-    val context = LocalContext.current
     val alignment = if (message.isFromUser) Alignment.End else Alignment.Start
     val backgroundColor = if (message.isFromUser)
         MaterialTheme.colorScheme.primary
     else
-        MaterialTheme.colorScheme.secondaryContainer
+        MaterialTheme.colorScheme.surfaceVariant
     val textColor = if (message.isFromUser)
         MaterialTheme.colorScheme.onPrimary
     else
-        MaterialTheme.colorScheme.onSecondaryContainer
+        MaterialTheme.colorScheme.onSurfaceVariant
 
     Column(
-        modifier = Modifier.fillMaxWidth(),
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(vertical = 4.dp),
         horizontalAlignment = alignment
     ) {
         Surface(
-            shape = RoundedCornerShape(12.dp),
+            shape = RoundedCornerShape(16.dp),
             color = backgroundColor,
-            modifier = Modifier.padding(vertical = 4.dp)
+            modifier = Modifier.padding(vertical = 2.dp)
         ) {
-            when (message.type) {
-                MessageType.LOCATION -> {
-                    Column {
-                        Text(
-                            text = message.content,
-                            modifier = Modifier.padding(8.dp),
-                            color = textColor
-                        )
-                        message.pharmacyInfo?.let { info ->
-                            if (info.latitude != null && info.longitude != null) {
-                                GoogleMap(
-                                    modifier = Modifier
-                                        .height(200.dp)
-                                        .fillMaxWidth(),
-                                    cameraPositionState = rememberCameraPositionState {
-                                        position = CameraPosition.fromLatLngZoom(
-                                            LatLng(info.latitude, info.longitude),
-                                            15f
-                                        )
-                                    }
-                                ) {
-                                    Marker(
-                                        state = MarkerState(
-                                            position = LatLng(info.latitude, info.longitude)
-                                        ),
-                                        title = info.name
-                                    )
-                                }
-                            }
-                        }
-                    }
-                }
-                MessageType.MEDICAL_ADVICE -> {
-                    Column(
-                        modifier = Modifier.padding(8.dp)
-                    ) {
-                        Text(
-                            text = message.content,
-                            color = textColor,
-                            style = MaterialTheme.typography.bodyMedium
-                        )
-                        Spacer(modifier = Modifier.height(8.dp))
-                        TextButton(
-                            onClick = {
-                                val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://www.who.int/health-topics"))
-                                context.startActivity(intent)
-                            }
-                        ) {
-                            Text("Visit WHO Website")
-                        }
-                    }
-                }
-                else -> {
+            Column(modifier = Modifier.padding(12.dp)) {
+                Text(
+                    text = message.content,
+                    color = textColor,
+                    style = MaterialTheme.typography.bodyLarge
+                )
+                message.timestamp?.let { timestamp ->
                     Text(
-                        text = message.content,
-                        modifier = Modifier.padding(8.dp),
-                        color = textColor
+                        text = timestamp,
+                        color = textColor.copy(alpha = 0.7f),
+                        style = MaterialTheme.typography.bodySmall,
+                        fontSize = 10.sp
                     )
                 }
             }
@@ -190,6 +174,51 @@ fun ChatMessageItem(message: ChatMessage) {
     }
 }
 
+@Composable
+fun PharmacyInfoCard(info: PharmacyInfo) {
+    Card(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(vertical = 4.dp),
+        shape = RoundedCornerShape(16.dp)
+    ) {
+        Column(
+            modifier = Modifier.padding(16.dp)
+        ) {
+            Text(
+                text = info.name,
+                style = MaterialTheme.typography.titleMedium
+            )
+            Row(
+                modifier = Modifier.padding(vertical = 8.dp)
+            ) {
+                Text(
+                    text = "Phone: ${info.phone}",
+                    style = MaterialTheme.typography.bodyMedium
+                )
+                Text(
+                    text = " • Closes ${info.closingTime}",
+                    style = MaterialTheme.typography.bodyMedium
+                )
+            }
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                info.categories.forEach { category ->
+                    OutlinedButton(
+                        onClick = { /* TODO */ },
+                        shape = RoundedCornerShape(8.dp)
+                    ) {
+                        Text(category)
+                    }
+                }
+            }
+        }
+    }
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ChatInput(
     value: String,
@@ -207,12 +236,21 @@ fun ChatInput(
             modifier = Modifier
                 .weight(1f)
                 .padding(end = 8.dp),
-            placeholder = { Text("Type a message") },
+            placeholder = { Text("Type a message...") },
             shape = RoundedCornerShape(24.dp),
             colors = TextFieldDefaults.colors(
                 unfocusedContainerColor = MaterialTheme.colorScheme.surface,
                 focusedContainerColor = MaterialTheme.colorScheme.surface
-            )
+            ),
+            trailingIcon = {
+                IconButton(onClick = { /* TODO: Implement voice input */ }) {
+                    Icon(
+                        imageVector = Icons.Outlined.Mic,
+                        contentDescription = "Voice input",
+                        tint = MaterialTheme.colorScheme.primary
+                    )
+                }
+            }
         )
         
         IconButton(
