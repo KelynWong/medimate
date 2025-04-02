@@ -2,6 +2,8 @@ package com.example.medimate.ui.chat
 
 import android.content.Intent
 import android.net.Uri
+import androidx.compose.animation.*
+import androidx.compose.animation.core.*
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -10,17 +12,19 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.*
 import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.material.icons.filled.MoreVert
-import androidx.compose.material.icons.filled.Send
-import androidx.compose.material.icons.outlined.Mic
+import androidx.compose.material.icons.outlined.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -42,21 +46,33 @@ fun ChatScreen(
     val quickReplies by viewModel.quickReplies.collectAsState()
     val isLoading by viewModel.isLoading.collectAsState()
     val listState = rememberLazyListState()
+    val coroutineScope = rememberCoroutineScope()
+    val keyboardController = LocalSoftwareKeyboardController.current
 
     Scaffold(
         topBar = {
             TopAppBar(
                 title = {
-                    Column {
-                        Text(
-                            text = "Medibot",
-                            style = MaterialTheme.typography.titleMedium
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(12.dp)
+                    ) {
+                        Icon(
+                            imageVector = Icons.Filled.SmartToy,
+                            contentDescription = null,
+                            tint = MaterialTheme.colorScheme.primary
                         )
-                        Text(
-                            text = "Always active",
-                            style = MaterialTheme.typography.bodySmall,
-                            color = Color.Green
-                        )
+                        Column {
+                            Text(
+                                text = "Medibot",
+                                style = MaterialTheme.typography.titleMedium
+                            )
+                            Text(
+                                text = "Always active",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = Color.Green
+                            )
+                        }
                     }
                 },
                 navigationIcon = {
@@ -68,7 +84,10 @@ fun ChatScreen(
                     IconButton(onClick = { /* TODO */ }) {
                         Icon(Icons.Default.MoreVert, contentDescription = "More")
                     }
-                }
+                },
+                colors = TopAppBarDefaults.topAppBarColors(
+                    containerColor = MaterialTheme.colorScheme.surface
+                )
             )
         }
     ) { paddingValues ->
@@ -86,18 +105,25 @@ fun ChatScreen(
                 state = listState,
                 contentPadding = PaddingValues(vertical = 8.dp)
             ) {
-                items(messages) { message ->
-                    ChatMessageItem(message)
-                    if (message.type == MessageType.PHARMACY_INFO) {
-                        message.pharmacyInfo?.let { info ->
-                            PharmacyInfoCard(info)
-                        }
+                items(
+                    items = messages,
+                    key = { message -> message.hashCode() }
+                ) { message ->
+                    AnimatedVisibility(
+                        visible = true,
+                        enter = fadeIn() + slideInVertically(),
+                        modifier = Modifier.animateItemPlacement()
+                    ) {
+                        ChatMessageItem(message)
                     }
                 }
             }
 
-            // Quick replies
-            if (quickReplies.isNotEmpty()) {
+            AnimatedVisibility(
+                visible = quickReplies.isNotEmpty(),
+                enter = fadeIn() + expandVertically(),
+                exit = fadeOut() + shrinkVertically()
+            ) {
                 LazyColumn(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -106,11 +132,25 @@ fun ChatScreen(
                 ) {
                     items(quickReplies) { reply ->
                         OutlinedButton(
-                            onClick = { viewModel.sendMessage(reply) },
-                            modifier = Modifier.padding(vertical = 4.dp),
-                            shape = RoundedCornerShape(16.dp)
+                            onClick = { 
+                                viewModel.sendMessage(reply)
+                                coroutineScope.launch {
+                                    listState.animateScrollToItem(messages.size)
+                                }
+                            },
+                            modifier = Modifier
+                                .padding(vertical = 4.dp)
+                                .fillMaxWidth(),
+                            shape = RoundedCornerShape(16.dp),
+                            colors = ButtonDefaults.outlinedButtonColors(
+                                containerColor = MaterialTheme.colorScheme.surface
+                            )
                         ) {
-                            Text(reply, color = MaterialTheme.colorScheme.primary)
+                            Text(
+                                reply,
+                                color = MaterialTheme.colorScheme.primary,
+                                modifier = Modifier.padding(8.dp)
+                            )
                         }
                     }
                 }
@@ -122,6 +162,10 @@ fun ChatScreen(
                 onSendClick = {
                     if (inputText.isNotBlank()) {
                         viewModel.sendMessage(inputText)
+                        keyboardController?.hide()
+                        coroutineScope.launch {
+                            listState.animateScrollToItem(messages.size)
+                        }
                     }
                 },
                 modifier = Modifier
