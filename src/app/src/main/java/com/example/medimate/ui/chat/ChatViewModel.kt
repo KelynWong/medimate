@@ -95,7 +95,7 @@ class ChatViewModel : ViewModel() {
      * Convert the conversation into OpenAI's format and call the API.
      */
     private suspend fun callOpenAiApi(): String? {
-        // Build a list of messages in OpenAI’s required format
+        // Build a list of messages in OpenAI's required format
         val openAiMessages = mutableListOf<OpenAiMessage>()
 
         // Optionally, add a system message at the start
@@ -119,10 +119,12 @@ class ChatViewModel : ViewModel() {
             temperature = 0.7
         )
 
-        // ############## READ YOUR KEY FROM BuildConfig ##############
-        // Example: val apiKey = BuildConfig.OPENAI_API_KEY
-        // ############## DO NOT HARD-CODE KEYS IN SOURCE! ##############
         val apiKey = BuildConfig.OPENAI_API_KEY
+        Log.d("ChatViewModel", "API Key length: ${apiKey.length}")
+        if (apiKey.isEmpty()) {
+            Log.e("ChatViewModel", "OpenAI API key is empty!")
+            return null
+        }
 
         // Call the API
         val response = OpenAiApi.getChatCompletion(requestBody, apiKey)
