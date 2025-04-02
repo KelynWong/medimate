@@ -121,8 +121,15 @@ class ChatViewModel : ViewModel() {
 
         val apiKey = BuildConfig.OPENAI_API_KEY
         Log.d("ChatViewModel", "API Key length: ${apiKey.length}")
+        Log.d("ChatViewModel", "API Key starts with: ${apiKey.take(4)}...")
+        
         if (apiKey.isEmpty()) {
             Log.e("ChatViewModel", "OpenAI API key is empty!")
+            return null
+        }
+
+        if (!apiKey.startsWith("sk-")) {
+            Log.e("ChatViewModel", "OpenAI API key does not start with 'sk-'")
             return null
         }
 

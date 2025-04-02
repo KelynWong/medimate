@@ -1,4 +1,4 @@
-package com.example.medimate.network
+package com.example.medimate.ui.chat
 
 import android.util.Log
 import kotlinx.coroutines.Dispatchers
@@ -6,8 +6,6 @@ import kotlinx.coroutines.withContext
 import kotlinx.serialization.decodeFromString
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
-import com.example.medimate.ui.chat.OpenAiChatRequest
-import com.example.medimate.ui.chat.OpenAiChatResponse
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.OkHttpClient
 import okhttp3.Request
@@ -20,6 +18,7 @@ object OpenAiApi {
     // We configure JSON to ignore unknown keys in responses
     private val json = Json {
         ignoreUnknownKeys = true
+        prettyPrint = true  // Makes the JSON more readable in logs
     }
 
     // ############## PLACE YOUR OPENAI API KEY IN local.properties ##############
@@ -43,11 +42,14 @@ object OpenAiApi {
                     .build()
 
                 Log.d(TAG, "Making API request with key length: ${apiKey.length}")
+                Log.d(TAG, "Request URL: ${request.url}")
+                Log.d(TAG, "Request headers: ${request.headers}")
+                
                 val response = client.newCall(request).execute()
                 
                 if (response.isSuccessful) {
                     response.body?.string()?.let { jsonStringResponse ->
-                        Log.d(TAG, "Received successful response")
+                        Log.d(TAG, "Received successful response: $jsonStringResponse")
                         json.decodeFromString<OpenAiChatResponse>(jsonStringResponse)
                     }?.also {
                         Log.d(TAG, "Successfully parsed response")
@@ -56,6 +58,7 @@ object OpenAiApi {
                     val errorBody = response.body?.string()
                     Log.e(TAG, "API call failed with code: ${response.code}")
                     Log.e(TAG, "Error body: $errorBody")
+                    Log.e(TAG, "Response headers: ${response.headers}")
                     null
                 }
             } catch (e: Exception) {
