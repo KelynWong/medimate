@@ -1,173 +1,231 @@
 package com.example.medimate.ui.chat
 
+import android.content.Intent
+import android.net.Uri
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.text.KeyboardActions
-import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Send
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.foundation.layout.imePadding
-import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.google.android.gms.maps.model.CameraPosition
+import com.google.android.gms.maps.model.LatLng
+import com.google.maps.android.compose.*
+import kotlinx.coroutines.launch
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun ChatScreen(viewModel: ChatViewModel = viewModel()) {
+fun ChatScreen(
+    modifier: Modifier = Modifier,
+    viewModel: ChatViewModel = viewModel()
+) {
     val messages by viewModel.messages.collectAsState()
-    val quickReplies by viewModel.quickReplies.collectAsState()
     val inputText by viewModel.inputText.collectAsState()
+    val quickReplies by viewModel.quickReplies.collectAsState()
     val isLoading by viewModel.isLoading.collectAsState()
+    val listState = rememberLazyListState()
+    val coroutineScope = rememberCoroutineScope()
+    val context = LocalContext.current
 
-    Scaffold(
-        topBar = {
-            // Changed from smallTopAppBarColors to centerAlignedTopAppBarColors
-            TopAppBar(
-                title = { Text("Medibot GPT") },
-                colors = TopAppBarDefaults.centerAlignedTopAppBarColors(
-                    containerColor = MaterialTheme.colorScheme.surfaceVariant,
-                    titleContentColor = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-            )
-        }
-    ) { paddingValues ->
-        Column(
+    Column(
+        modifier = modifier
+            .fillMaxSize()
+            .background(MaterialTheme.colorScheme.background)
+    ) {
+        // Messages list
+        LazyColumn(
             modifier = Modifier
-                .fillMaxSize()
-                .padding(paddingValues)
-                .imePadding()  // #############################
-                // Ensures the input field is visible when the keyboard appears
-                // #############################
-                .background(MaterialTheme.colorScheme.surface)
+                .weight(1f)
+                .fillMaxWidth()
+                .padding(horizontal = 16.dp),
+            state = listState,
+            contentPadding = PaddingValues(vertical = 8.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
-            // Chat messages
+            items(messages) { message ->
+                ChatMessageItem(message)
+            }
+        }
+
+        // Quick replies
+        if (quickReplies.isNotEmpty()) {
             LazyColumn(
                 modifier = Modifier
-                    .weight(1f)
                     .fillMaxWidth()
-                    .padding(horizontal = 8.dp),
-                reverseLayout = false
+                    .padding(horizontal = 16.dp, vertical = 8.dp),
+                horizontalAlignment = Alignment.Start
             ) {
-                items(messages) { message ->
-                    ChatBubble(message = message)
+                items(quickReplies) { reply ->
+                    TextButton(
+                        onClick = { viewModel.sendMessage(reply) },
+                        modifier = Modifier.padding(vertical = 4.dp)
+                    ) {
+                        Text(reply)
+                    }
                 }
             }
+        }
 
-            // Quick replies if available
-            if (quickReplies.isNotEmpty()) {
-                QuickRepliesRow(
-                    quickReplies = quickReplies,
-                    onQuickReplyClicked = { reply ->
-                        viewModel.sendMessage(reply)
-                    }
-                )
-            }
-
-            // Input row
-            ChatInputField(
-                inputText = inputText,
-                onTextChanged = viewModel::updateInputText,
-                onSendClicked = {
-                    if (inputText.isNotBlank()) {
-                        viewModel.sendMessage(inputText)
-                    }
-                },
-                isLoading = isLoading
+        // Loading indicator
+        if (isLoading) {
+            LinearProgressIndicator(
+                modifier = Modifier.fillMaxWidth()
             )
         }
-    }
-}
 
-@Composable
-fun ChatBubble(message: ChatMessage) {
-    val bubbleColor = if (message.isFromUser) {
-        MaterialTheme.colorScheme.primaryContainer
-    } else {
-        MaterialTheme.colorScheme.surfaceVariant
-    }
-    val textColor = if (message.isFromUser) {
-        MaterialTheme.colorScheme.onPrimaryContainer
-    } else {
-        MaterialTheme.colorScheme.onSurfaceVariant
-    }
-    val alignment = if (message.isFromUser) Arrangement.End else Arrangement.Start
-
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(4.dp),
-        horizontalArrangement = alignment
-    ) {
-        Box(
+        // Message input
+        ChatInput(
+            value = inputText,
+            onValueChange = viewModel::updateInputText,
+            onSendClick = {
+                if (inputText.isNotBlank()) {
+                    viewModel.sendMessage(inputText)
+                    coroutineScope.launch {
+                        listState.animateScrollToItem(messages.size)
+                    }
+                }
+            },
             modifier = Modifier
-                .clip(RoundedCornerShape(12.dp))
-                .background(bubbleColor)
-                .padding(12.dp)
-                .widthIn(max = 300.dp)
-        ) {
-            Text(
-                text = message.content,
-                style = MaterialTheme.typography.bodyMedium,
-                color = textColor
-            )
-        }
+                .fillMaxWidth()
+                .padding(16.dp)
+        )
     }
 }
 
 @Composable
-fun QuickRepliesRow(
-    quickReplies: List<String>,
-    onQuickReplyClicked: (String) -> Unit
-) {
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(8.dp),
-        horizontalArrangement = Arrangement.spacedBy(8.dp)
+fun ChatMessageItem(message: ChatMessage) {
+    val context = LocalContext.current
+    val alignment = if (message.isFromUser) Alignment.End else Alignment.Start
+    val backgroundColor = if (message.isFromUser)
+        MaterialTheme.colorScheme.primary
+    else
+        MaterialTheme.colorScheme.secondaryContainer
+    val textColor = if (message.isFromUser)
+        MaterialTheme.colorScheme.onPrimary
+    else
+        MaterialTheme.colorScheme.onSecondaryContainer
+
+    Column(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalAlignment = alignment
     ) {
-        quickReplies.forEach { reply ->
-            OutlinedButton(onClick = { onQuickReplyClicked(reply) }) {
-                Text(text = reply)
+        Surface(
+            shape = RoundedCornerShape(12.dp),
+            color = backgroundColor,
+            modifier = Modifier.padding(vertical = 4.dp)
+        ) {
+            when (message.type) {
+                MessageType.LOCATION -> {
+                    Column {
+                        Text(
+                            text = message.content,
+                            modifier = Modifier.padding(8.dp),
+                            color = textColor
+                        )
+                        message.pharmacyInfo?.let { info ->
+                            if (info.latitude != null && info.longitude != null) {
+                                GoogleMap(
+                                    modifier = Modifier
+                                        .height(200.dp)
+                                        .fillMaxWidth(),
+                                    cameraPositionState = rememberCameraPositionState {
+                                        position = CameraPosition.fromLatLngZoom(
+                                            LatLng(info.latitude, info.longitude),
+                                            15f
+                                        )
+                                    }
+                                ) {
+                                    Marker(
+                                        state = MarkerState(
+                                            position = LatLng(info.latitude, info.longitude)
+                                        ),
+                                        title = info.name
+                                    )
+                                }
+                            }
+                        }
+                    }
+                }
+                MessageType.MEDICAL_ADVICE -> {
+                    Column(
+                        modifier = Modifier.padding(8.dp)
+                    ) {
+                        Text(
+                            text = message.content,
+                            color = textColor,
+                            style = MaterialTheme.typography.bodyMedium
+                        )
+                        Spacer(modifier = Modifier.height(8.dp))
+                        TextButton(
+                            onClick = {
+                                val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://www.who.int/health-topics"))
+                                context.startActivity(intent)
+                            }
+                        ) {
+                            Text("Visit WHO Website")
+                        }
+                    }
+                }
+                else -> {
+                    Text(
+                        text = message.content,
+                        modifier = Modifier.padding(8.dp),
+                        color = textColor
+                    )
+                }
             }
         }
     }
 }
 
 @Composable
-fun ChatInputField(
-    inputText: String,
-    onTextChanged: (String) -> Unit,
-    onSendClicked: () -> Unit,
-    isLoading: Boolean
+fun ChatInput(
+    value: String,
+    onValueChange: (String) -> Unit,
+    onSendClick: () -> Unit,
+    modifier: Modifier = Modifier
 ) {
     Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(8.dp),
-        horizontalArrangement = Arrangement.spacedBy(8.dp)
+        modifier = modifier,
+        verticalAlignment = Alignment.CenterVertically
     ) {
         TextField(
-            value = inputText,
-            onValueChange = onTextChanged,
-            modifier = Modifier.weight(1f),
-            placeholder = { Text("Type a message...") },
-            keyboardOptions = KeyboardOptions.Default.copy(imeAction = ImeAction.Send),
-            keyboardActions = KeyboardActions(onSend = { onSendClicked() })
+            value = value,
+            onValueChange = onValueChange,
+            modifier = Modifier
+                .weight(1f)
+                .padding(end = 8.dp),
+            placeholder = { Text("Type a message") },
+            shape = RoundedCornerShape(24.dp),
+            colors = TextFieldDefaults.colors(
+                unfocusedContainerColor = MaterialTheme.colorScheme.surface,
+                focusedContainerColor = MaterialTheme.colorScheme.surface
+            )
         )
+        
         IconButton(
-            onClick = onSendClicked,
-            enabled = !isLoading && inputText.isNotBlank()
+            onClick = onSendClick,
+            modifier = Modifier
+                .clip(CircleShape)
+                .background(MaterialTheme.colorScheme.primary)
+                .size(48.dp)
         ) {
             Icon(
                 imageVector = Icons.Default.Send,
-                contentDescription = "Send"
+                contentDescription = "Send message",
+                tint = MaterialTheme.colorScheme.onPrimary
             )
         }
     }
