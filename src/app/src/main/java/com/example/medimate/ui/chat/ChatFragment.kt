@@ -7,6 +7,7 @@ import android.view.ViewGroup
 import androidx.compose.ui.platform.ComposeView
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModelProvider
+import com.example.medimate.ui.theme.MediMateTheme
 
 class ChatFragment : Fragment() {
 
@@ -21,7 +22,12 @@ class ChatFragment : Fragment() {
 
         return ComposeView(requireContext()).apply {
             setContent {
-                ChatScreen(viewModel = chatViewModel)
+                MediMateTheme(
+                    context = requireContext(),
+                    dynamicColor = false // Ensure we use our custom color scheme
+                ) {
+                    ChatScreen(viewModel = chatViewModel)
+                }
             }
         }
     }

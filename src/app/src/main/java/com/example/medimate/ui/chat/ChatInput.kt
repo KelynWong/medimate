@@ -102,7 +102,7 @@ fun ChatInput(
                         .padding(4.dp)
                         .size(40.dp)
                         .background(
-                            if (enabled) MaterialTheme.colorScheme.primary 
+                            if (enabled) MaterialTheme.colorScheme.inversePrimary 
                             else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.12f),
                             CircleShape
                         ),
@@ -111,7 +111,7 @@ fun ChatInput(
                     Icon(
                         imageVector = Icons.Default.Send,
                         contentDescription = "Send message",
-                        tint = if (enabled) MaterialTheme.colorScheme.onPrimary 
+                        tint = if (enabled) MaterialTheme.colorScheme.primary 
                               else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f)
                     )
                 }

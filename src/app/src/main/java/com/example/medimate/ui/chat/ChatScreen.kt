@@ -180,13 +180,13 @@ fun ChatScreen(
                                     .fillMaxWidth(),
                                 shape = RoundedCornerShape(16.dp),
                                 colors = ButtonDefaults.outlinedButtonColors(
-                                    containerColor = MaterialTheme.colorScheme.primaryContainer
+                                    containerColor = MaterialTheme.colorScheme.inversePrimary
                                 ),
                                 enabled = !isLoading
                             ) {
                                 Text(
                                     reply,
-                                    color = MaterialTheme.colorScheme.onPrimaryContainer,
+                                    color = MaterialTheme.colorScheme.primary,
                                     modifier = Modifier.padding(8.dp)
                                 )
                             }

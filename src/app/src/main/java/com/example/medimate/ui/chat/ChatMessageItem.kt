@@ -26,11 +26,11 @@ import kotlinx.coroutines.launch
 fun ChatMessageItem(message: ChatMessage) {
     val isUser = message.isFromUser
     val bubbleColor = when {
-        isUser -> MaterialTheme.colorScheme.primaryContainer
+        isUser -> MaterialTheme.colorScheme.inversePrimary
         else -> MaterialTheme.colorScheme.surfaceVariant
     }
     val textColor = when {
-        isUser -> MaterialTheme.colorScheme.onPrimaryContainer
+        isUser -> MaterialTheme.colorScheme.primary
         else -> MaterialTheme.colorScheme.onSurfaceVariant
     }
 
@@ -62,9 +62,9 @@ fun ChatMessageItem(message: ChatMessage) {
                     modifier = Modifier
                         .size(32.dp)
                         .clip(CircleShape)
-                        .background(MaterialTheme.colorScheme.primaryContainer)
+                        .background(MaterialTheme.colorScheme.inversePrimary)
                         .padding(6.dp),
-                    tint = MaterialTheme.colorScheme.onPrimaryContainer
+                    tint = MaterialTheme.colorScheme.primary
                 )
                 Spacer(modifier = Modifier.width(8.dp))
             }
@@ -104,12 +104,12 @@ fun ChatMessageItem(message: ChatMessage) {
                     modifier = Modifier
                         .size(32.dp)
                         .clip(CircleShape)
-                        .background(MaterialTheme.colorScheme.primaryContainer)
+                        .background(MaterialTheme.colorScheme.inversePrimary)
                         .padding(6.dp)
                 ) {
                     Text(
                         text = "You",
-                        color = MaterialTheme.colorScheme.onPrimaryContainer,
+                        color = MaterialTheme.colorScheme.primary,
                         style = MaterialTheme.typography.labelSmall,
                         textAlign = TextAlign.Center,
                         modifier = Modifier.align(Alignment.Center)
