@@ -4,7 +4,6 @@ import android.util.Log  // ############################# Added import for loggi
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.medimate.BuildConfig
-import com.example.medimate.network.OpenAiApi
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
