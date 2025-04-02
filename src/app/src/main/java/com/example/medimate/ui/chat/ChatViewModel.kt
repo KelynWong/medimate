@@ -8,13 +8,16 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
+import java.time.LocalDateTime
+import java.time.format.DateTimeFormatter
 
 data class ChatMessage(
     val content: String,
     val isFromUser: Boolean,
     val pharmacyInfo: PharmacyInfo? = null,
     val type: MessageType = MessageType.TEXT,
-    val timestamp: String? = null
+    val timestamp: String? = null,
+    val isTyping: Boolean = false
 )
 
 enum class MessageType {
@@ -22,7 +25,9 @@ enum class MessageType {
     LOCATION,
     MEDICAL_ADVICE,
     ERROR,
-    PHARMACY_INFO
+    PHARMACY_INFO,
+    SCHEDULE,
+    TYPING
 }
 
 data class PharmacyInfo(
@@ -48,6 +53,11 @@ class ChatViewModel : ViewModel() {
     private val _isLoading = MutableStateFlow(false)
     val isLoading: StateFlow<Boolean> = _isLoading.asStateFlow()
 
+    private val _isTyping = MutableStateFlow(false)
+    val isTyping: StateFlow<Boolean> = _isTyping.asStateFlow()
+
+    private val formatter = DateTimeFormatter.ofPattern("EEE h:mm a")
+
     private val medicalKeywords = listOf(
         "symptoms", "diagnosis", "treatment", "medicine", "prescription", "disease",
         "pain", "doctor", "medical", "health", "condition", "sick", "illness",
@@ -66,18 +76,19 @@ class ChatViewModel : ViewModel() {
     """.trimIndent()
 
     init {
-        // Initial greeting from "system" or "assistant" role
+        val currentTime = LocalDateTime.now().format(formatter)
         val initialMessage = ChatMessage(
             content = "Hello, I'm Medibot! 👋 I'm your personal health assistant. How can I help you?",
             isFromUser = false,
-            timestamp = "Wed 8:21 AM"
+            timestamp = currentTime
         )
         _messages.value = listOf(initialMessage)
 
-        // Initial quick replies
         _quickReplies.value = listOf(
             "Track my medication schedule",
-            "Where is the nearest pharmacy?"
+            "Where is the nearest pharmacy?",
+            "Set a medication reminder",
+            "Find health tips"
         )
     }
 
@@ -85,48 +96,110 @@ class ChatViewModel : ViewModel() {
         _inputText.value = text
     }
 
-    private fun containsMedicalAdviceQuery(text: String): Boolean {
-        return medicalKeywords.any { keyword ->
-            text.lowercase().contains(keyword.lowercase())
-        }
+    private fun getCurrentTimestamp(): String {
+        return LocalDateTime.now().format(formatter)
+    }
+
+    private fun showTypingIndicator() {
+        _isTyping.value = true
+        val typingMessage = ChatMessage(
+            content = "Typing...",
+            isFromUser = false,
+            type = MessageType.TYPING,
+            isTyping = true
+        )
+        _messages.value = _messages.value + typingMessage
+    }
+
+    private fun removeTypingIndicator() {
+        _isTyping.value = false
+        _messages.value = _messages.value.filterNot { it.isTyping }
     }
 
     fun sendMessage(content: String) {
-        // Add user message
+        if (content.isBlank()) return
+
+        val currentTime = getCurrentTimestamp()
         val userMessage = ChatMessage(
             content = content,
             isFromUser = true,
-            timestamp = "Wed 8:21 AM"  // You should implement proper timestamp generation
+            timestamp = currentTime
         )
         _messages.value = _messages.value + userMessage
-
-        // Clear input
         _inputText.value = ""
 
-        // Handle pharmacy-related queries
-        if (content.lowercase().contains("pharmacy")) {
-            handlePharmacyQuery()
-            return
-        }
+        // Show typing indicator
+        showTypingIndicator()
 
-        // Call OpenAI for other queries
-        viewModelScope.launch {
-            _isLoading.value = true
-            val botResponse = callOpenAiApi()
-            _isLoading.value = false
-
-            if (botResponse != null) {
-                val assistantMessage = ChatMessage(
-                    content = botResponse,
-                    isFromUser = false,
-                    timestamp = "Wed 8:21 AM"  // You should implement proper timestamp generation
-                )
-                _messages.value = _messages.value + assistantMessage
+        when {
+            content.lowercase().contains("pharmacy") -> {
+                handlePharmacyQuery()
+            }
+            content.lowercase().contains("schedule") || content.lowercase().contains("reminder") -> {
+                handleScheduleQuery(content)
+            }
+            containsMedicalAdviceQuery(content) -> {
+                handleMedicalAdviceQuery()
+            }
+            else -> {
+                // Call OpenAI for other queries
+                viewModelScope.launch {
+                    val botResponse = callOpenAiApi()
+                    removeTypingIndicator()
+                    
+                    if (botResponse != null) {
+                        val assistantMessage = ChatMessage(
+                            content = botResponse,
+                            isFromUser = false,
+                            timestamp = getCurrentTimestamp()
+                        )
+                        _messages.value = _messages.value + assistantMessage
+                    }
+                }
             }
         }
     }
 
+    private fun handleMedicalAdviceQuery() {
+        removeTypingIndicator()
+        val responseMessage = ChatMessage(
+            content = healthResources,
+            isFromUser = false,
+            type = MessageType.MEDICAL_ADVICE,
+            timestamp = getCurrentTimestamp()
+        )
+        _messages.value = _messages.value + responseMessage
+    }
+
+    private fun handleScheduleQuery(query: String) {
+        removeTypingIndicator()
+        val response = """
+            I can help you manage your medication schedule. Would you like to:
+            
+            1. Set up a new medication reminder
+            2. View your current schedule
+            3. Get medication adherence tips
+            
+            Just tap one of the options or type your preference.
+        """.trimIndent()
+
+        val scheduleMessage = ChatMessage(
+            content = response,
+            isFromUser = false,
+            type = MessageType.SCHEDULE,
+            timestamp = getCurrentTimestamp()
+        )
+        _messages.value = _messages.value + scheduleMessage
+
+        _quickReplies.value = listOf(
+            "Set up new reminder",
+            "View schedule",
+            "Get adherence tips"
+        )
+    }
+
     private fun handlePharmacyQuery() {
+        removeTypingIndicator()
         val pharmacyInfo = PharmacyInfo(
             name = "Guardian Health & Beauty, ION Orchard",
             phone = "6884 5956",
@@ -139,10 +212,16 @@ class ChatViewModel : ViewModel() {
             isFromUser = false,
             pharmacyInfo = pharmacyInfo,
             type = MessageType.PHARMACY_INFO,
-            timestamp = "Wed 8:21 AM"
+            timestamp = getCurrentTimestamp()
         )
 
         _messages.value = _messages.value + responseMessage
+    }
+
+    private fun containsMedicalAdviceQuery(text: String): Boolean {
+        return medicalKeywords.any { keyword ->
+            text.lowercase().contains(keyword.lowercase())
+        }
     }
 
     private suspend fun callOpenAiApi(): String? {
@@ -151,17 +230,24 @@ class ChatViewModel : ViewModel() {
         openAiMessages.add(
             OpenAiMessage(
                 role = "system",
-                content = "You are a helpful medical assistant named Medibot. Answer user questions helpfully but concisely."
+                content = """
+                    You are Medibot, a friendly and helpful healthcare assistant. Your responses should be:
+                    1. Concise and clear
+                    2. Empathetic and supportive
+                    3. Focused on general wellness and lifestyle
+                    4. Always defer medical questions to healthcare professionals
+                    5. Use emojis occasionally to be more engaging
+                """.trimIndent()
             )
         )
 
-        for (msg in _messages.value) {
+        for (msg in _messages.value.filterNot { it.isTyping }) {
             val role = if (msg.isFromUser) "user" else "assistant"
             openAiMessages.add(OpenAiMessage(role, msg.content))
         }
 
         val requestBody = OpenAiChatRequest(
-            model = "gpt-4",  // Updated to GPT-4
+            model = "gpt-4-mini",
             messages = openAiMessages,
             temperature = 0.7
         )
