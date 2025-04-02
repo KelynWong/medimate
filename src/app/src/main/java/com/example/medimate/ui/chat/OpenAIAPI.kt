@@ -32,6 +32,7 @@ object OpenAiApi {
             try {
                 val mediaType = "application/json; charset=utf-8".toMediaType()
                 val jsonString = json.encodeToString(requestBody)
+                Log.d(TAG, "Request JSON: $jsonString")
                 val body = jsonString.toRequestBody(mediaType)
 
                 val request = Request.Builder()
