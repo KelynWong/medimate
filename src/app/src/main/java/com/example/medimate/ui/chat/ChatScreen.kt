@@ -70,7 +70,7 @@ fun ChatScreen(
                             Text(
                                 text = "Always active",
                                 style = MaterialTheme.typography.bodySmall,
-                                color = Color.Green
+                                color = MaterialTheme.colorScheme.primary
                             )
                         }
                     }
