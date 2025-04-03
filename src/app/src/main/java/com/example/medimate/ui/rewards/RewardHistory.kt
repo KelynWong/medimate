@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
@@ -126,7 +127,7 @@ fun RewardHistory(navController: NavController) {
 
             Column(
                 modifier = Modifier
-                    .height(300.dp)
+                    .weight(1f)
             ) {
                 Spacer(Modifier.height(16.dp))
                 Text(
@@ -162,7 +163,7 @@ fun RewardHistory(navController: NavController) {
 
             Column(
                 modifier = Modifier
-                    .height(300.dp)
+                    .weight(1f)
             ) {
                 Spacer(Modifier.height(16.dp))
                 Text(
@@ -228,8 +229,10 @@ fun RewardHistoryButton(color: Color, modifier: Modifier) {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(top = 8.dp),
-            horizontalAlignment = Alignment.CenterHorizontally
+                .fillMaxHeight()
+                .padding(8.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.Center
         ) {
             Icon(
                 painter = painterResource(id = R.drawable.history),
@@ -238,14 +241,13 @@ fun RewardHistoryButton(color: Color, modifier: Modifier) {
                     .width(50.dp)
                     .height(50.dp),
             )
+            Spacer(modifier = Modifier.height(4.dp)) // Add some space between the icon and text
             Text(
                 text = stringResource(R.string.reward_history_view_history),
                 style = MaterialTheme.typography.bodyMedium,
                 lineHeight = 14.sp,
                 color = Color.Black,
-                textAlign = TextAlign.Center,
-                modifier = Modifier
-                    .weight(1f),
+                textAlign = TextAlign.Center
             )
         }
     }
@@ -257,18 +259,25 @@ fun RewardItemHistory(voucher: String, points: Int, logo: Int) {
     Card(
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer),
         modifier = Modifier
-            .fillMaxWidth()
+            .fillMaxSize()
             .padding(0.dp, 8.dp, 0.dp, 8.dp),
         elevation = CardDefaults.cardElevation(defaultElevation = 4.dp)
     ) {
-        Row(modifier = Modifier.padding(16.dp)) {
+        Row(
+            modifier = Modifier
+                .padding(16.dp)
+                .fillMaxHeight(),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
             Image(
                 painter = painterResource(id = logo), // Replace with actual image resource
                 contentDescription = "Logo",
                 modifier = Modifier.size(70.dp)
             )
             Spacer(modifier = Modifier.width(16.dp))
-            Column {
+            Column(
+                verticalArrangement = Arrangement.Center
+            ) {
                 Text(
                     text = voucher,
                     style = MaterialTheme.typography.titleMedium,

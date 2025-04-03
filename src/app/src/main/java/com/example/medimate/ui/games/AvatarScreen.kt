@@ -4,6 +4,7 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -11,6 +12,7 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -37,6 +39,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.zIndex
 import androidx.navigation.NavController
 import androidx.navigation.compose.rememberNavController
 import com.example.medimate.R
@@ -47,7 +50,7 @@ fun AvatarScreen(navController: NavController) {
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(MaterialTheme.colorScheme.primaryContainer)
+            .background(MaterialTheme.colorScheme.surfaceVariant)
     ) {
         // Top Bar
         IconButton(onClick = { navController.popBackStack() }) {
@@ -65,37 +68,42 @@ fun AvatarBody(navController: NavController) {
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(MaterialTheme.colorScheme.primaryContainer)
-            .padding(16.dp, 0.dp, 16.dp, 16.dp),
+            .background(MaterialTheme.colorScheme.surfaceVariant)
+            .padding(16.dp),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         HeaderSection()
         Spacer(modifier = Modifier.height(20.dp))
-        Spacer(modifier = Modifier.height(5.dp))
-        Box(
+
+        BoxWithConstraints(
             modifier = Modifier
                 .fillMaxWidth()
-                .fillMaxHeight()
-
+                .weight(1f) // Takes remaining space
         ) {
+            // Calculate overlap dynamically (e.g., 40% of image height)
+            val overlapHeight = maxHeight * 0.34f
+
+            // Card (positioned with overlap)
             Card(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(top = 200.dp)
-                    .align(Alignment.BottomCenter),
+                    .align(Alignment.BottomCenter)
+                    .padding(top = overlapHeight),
                 elevation = CardDefaults.cardElevation(8.dp),
-                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.background)
+                colors = CardDefaults.cardColors(MaterialTheme.colorScheme.background)
             ) {
                 PetStatus()
             }
+
+            // Image (centered above the card)
             Image(
-                painter = painterResource(id = R.drawable.avatar1_1), // Replace with your image
+                painter = painterResource(id = R.drawable.avatar1_1),
                 contentDescription = "Pet Image",
                 modifier = Modifier
                     .size(300.dp)
                     .align(Alignment.TopCenter)
+                    .zIndex(1f) // Ensures image stays on top
             )
-
         }
     }
 }
@@ -123,7 +131,7 @@ fun PetStatus() {
             .fillMaxHeight(),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        Text("Dino", fontSize = 24.sp, fontWeight = FontWeight.Bold)
+//        Text("Dino", fontSize = 24.sp, fontWeight = FontWeight.Bold)
         val exp = 100
         val maxExp = 10000
         val progress = min(exp.toFloat() / maxExp.toFloat(), 1.0f)
@@ -135,12 +143,16 @@ fun PetStatus() {
 //        Spacer(modifier = Modifier.height(20.dp))
 //        HorizontalDivider(thickness = 1.dp, color = Color.Gray)
         PetWord()
-        Image(
-            painter = painterResource(id = R.drawable.dino_change), // Replace with your image
-            contentDescription = "Evolve Image",
-            modifier = Modifier
-                .size(500.dp)
-        )
+        Box(
+            modifier = Modifier.fillMaxWidth(),
+            contentAlignment = Alignment.Center // Centers the image
+        ) {
+            Image(
+                painter = painterResource(id = R.drawable.dino_change),
+                contentDescription = "Evolve Image",
+                modifier = Modifier.size(300.dp), // Adjust as needed
+            )
+        }
     }
 }
 

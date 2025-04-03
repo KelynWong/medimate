@@ -7,8 +7,10 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -75,6 +77,7 @@ fun RewardsScreen(navController: NavController, onRewardHistoryClick: () -> Unit
         Row(
             modifier = Modifier
                 .fillMaxWidth()
+                .height(IntrinsicSize.Min)
                 .padding(8.dp),
             horizontalArrangement = Arrangement.SpaceEvenly
         ) {
@@ -140,7 +143,6 @@ fun PointsCard(
     Card(
         colors = CardDefaults.cardColors(containerColor = color),
         modifier = modifier
-            .height(95.dp)
             .fillMaxWidth()
             .padding(3.dp)
             .clickable(onClick = onClick),
@@ -149,11 +151,14 @@ fun PointsCard(
         Column(
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center,
-            modifier = Modifier.fillMaxSize()
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(20.dp)
         ) {
             Row(
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.Center
+                horizontalArrangement = Arrangement.Center,
+                modifier = Modifier.weight(1f)
             ) {
                 Text(
                     text = points,
@@ -167,7 +172,11 @@ fun PointsCard(
                     modifier = Modifier.size(30.dp)
                 )
             }
-            Text(text = label, style = MaterialTheme.typography.bodyMedium)
+            Text(
+                text = label,
+                style = MaterialTheme.typography.bodyMedium,
+//                modifier = Modifier.weight(1f)
+            )
         }
     }
 }
@@ -193,7 +202,8 @@ fun RewardItem(voucher: String, points: Int, logo: Int) {
         Row(
             modifier = Modifier
                 .padding(16.dp)
-                .height(55.dp)
+                .fillMaxHeight(),
+            verticalAlignment = Alignment.CenterVertically
         ) {
             Image(
                 painter = painterResource(id = logo), // Replace with actual image resource
