@@ -78,12 +78,11 @@ fun FamilyScheduleScreen(
             topBar = {
                 Card(
                     modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(16.dp),
+                        .fillMaxWidth(),
                     colors = CardDefaults.cardColors(
-                        containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f)
+                        containerColor = MaterialTheme.colorScheme.surface
                     ),
-                    shape = RoundedCornerShape(24.dp),
+                    shape = RoundedCornerShape(0.dp),
                     elevation = CardDefaults.cardElevation(defaultElevation = 0.dp)
                 ) {
                     Row(
@@ -99,7 +98,7 @@ fun FamilyScheduleScreen(
                             modifier = Modifier
                                 .size(40.dp)
                                 .clip(CircleShape)
-                                .background(MaterialTheme.colorScheme.surface)
+                                .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f))
                         ) {
                             Icon(
                                 imageVector = if (isDarkMode) Icons.Default.LightMode else Icons.Default.DarkMode,
@@ -187,8 +186,7 @@ fun FamilyScheduleScreen(
                         defaultElevation = 6.dp,
                         pressedElevation = 8.dp
                     ),
-                    shape = RoundedCornerShape(24.dp),
-                    modifier = Modifier.padding(bottom = 80.dp)
+                    shape = RoundedCornerShape(24.dp)
                 )
             },
             floatingActionButtonPosition = FabPosition.End
@@ -197,13 +195,13 @@ fun FamilyScheduleScreen(
                 modifier = Modifier
                     .fillMaxSize()
                     .padding(paddingValues)
-                    .padding(bottom = 80.dp)
             ) {
                 LazyColumn(
                     modifier = Modifier
                         .weight(1f)
                         .padding(horizontal = 16.dp),
-                    verticalArrangement = Arrangement.spacedBy(16.dp)
+                    verticalArrangement = Arrangement.spacedBy(16.dp),
+                    contentPadding = PaddingValues(vertical = 16.dp)
                 ) {
                     item {
                         StreakTracker(streakCount)
@@ -281,41 +279,6 @@ fun FamilyScheduleScreen(
                     }
                     item {
                         ModernTipSection(tip = dailyTip)
-                    }
-                    item {
-                        Text(
-                            text = "Family Feed",
-                            fontSize = 18.sp,
-                            fontWeight = FontWeight.Bold,
-                            modifier = Modifier.padding(top = 16.dp)
-                        )
-                    }
-                    items(feedPosts) { post ->
-                        ChatMessage(post = post)
-                    }
-                }
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = 16.dp, vertical = 8.dp),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    OutlinedTextField(
-                        value = newPost,
-                        onValueChange = { newPost = it },
-                        modifier = Modifier.weight(1f),
-                        placeholder = { Text("Write a post...") }
-                    )
-                    Spacer(modifier = Modifier.width(8.dp))
-                    Button(
-                        onClick = {
-                            if (newPost.isNotBlank()) {
-                                viewModel.addPost("Kelyn", newPost)
-                                newPost = ""
-                            }
-                        }
-                    ) {
-                        Text("Post")
                     }
                 }
             }
