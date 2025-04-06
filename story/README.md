@@ -417,8 +417,38 @@ Overall, working on this project has strengthened my practical Android developme
 
 ### Soh Yao Hui
 #### Contributions
+- Figma wireframe
+- Achievement Screen
+<div style="display: flex; flex-wrap: wrap; gap: 5px;">
+   <img src="screens/Achievement - Default.jpg" width="100", height="250">
+   <img src="screens/Achievement - Badges.jpg" width="100", height="250">
+</div>
+
+- Avatar Screen
+<div style="display: flex; flex-wrap: wrap; gap: 5px;">
+   <img src="screens/Avatar - Default.jpg" width="100", height="250">
+</div>
+
+- Reward Screen
+<div style="display: flex; flex-wrap: wrap; gap: 5px;">
+   <img src="screens/Reward - Default.jpg" width="100", height="250">
+   <img src="screens/Reward - Claim.jpg" width="100", height="250">
+   <img src="screens/RewardHistory - Default.jpg" width="100", height="250">
+</div>
+
+- Game Screen
+<div style="display: flex; flex-wrap: wrap; gap: 5px;">
+   <img src="screens/Game - default.jpg" width="100", height="250">
+   <img src="screens/Game - Won.jpg" width="100", height="250">
+</div>
 
 #### Growth Journey
+Through this project, I’ve learned a great deal about using Kotlin and Jetpack Compose to develop a mobile application. I gained a better understanding of how to properly structure project files and create responsive screens.
+
+The biggest challenge I faced during the project was aligning and positioning UI elements correctly, as well as selecting the most suitable layout components for each screen.
+
+Overall, I’m really glad I took the opportunity to learn Kotlin mobile development. It’s been a valuable experience, and I look forward to creating my own app in the future.
+
 
 ### Clara Tan
 #### Contributions
