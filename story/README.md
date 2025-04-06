@@ -212,7 +212,7 @@ Unlike generic alarms, MediMate’s reminders are customized and consolidated. U
 <div style="display: flex; flex-wrap: wrap; gap: 5px;">
    <img src="screens/Achievement - Default.jpg" width="100", height="250">
    <img src="screens/Achievement - Badges.jpg" width="100", height="250">
-   <img src="screens/Avatar - Default" width="100", height="250">
+   <img src="screens/Avatar - Default.jpg" width="100", height="250">
    <img src="screens/Reward - Default.jpg" width="100", height="250">
    <img src="screens/Reward - Claim.jpg" width="100", height="250">
    <img src="screens/RewardHistory - Default.jpg" width="100", height="250">
