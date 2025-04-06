@@ -209,6 +209,17 @@ Unlike generic alarms, MediMate’s reminders are customized and consolidated. U
 
 
 #### 🎯 Gamification & rewards
+<div style="display: flex; flex-wrap: wrap; gap: 5px;">
+   <img src="screens/Achievement - Default.jpg" width="100", height="250">
+   <img src="screens/Achievement - Badges.jpg" width="100", height="250">
+   <img src="screens/Avatar - Default" width="100", height="250">
+   <img src="screens/Reward - Default.jpg" width="100", height="250">
+   <img src="screens/Reward - Claim.jpg" width="100", height="250">
+   <img src="screens/RewardHistory - Default.jpg" width="100", height="250">
+   <img src="screens/Game - default.jpg" width="100", height="250">
+   <img src="screens/Game - Won.jpg" width="100", height="250">
+</div>
+
 Medimate keeps users motivated to take their medication through a fun and rewarding experience. The app introduces HealthPoints, which users earn by completing daily challenges and tasks. These points can be used to redeem rewards or play games.
 
 Key features include:
@@ -217,17 +228,6 @@ Key features include:
 - Avatar Page: A fun visual feature where the user’s avatar evolves based on consistent medication intake.
 - Reward & History Page: Displays available vouchers, tracks active and expiring rewards, and keeps a record of redeemed rewards.
 - Game Page: Users can spend 100 HealthPoints to roll a gashapon machine for a chance to win random reward vouchers.
-
-<div style="display: flex; flex-wrap: wrap; gap: 5px;">
-   <img src="screens/Achievement - Default.jpg" width="100">
-   <img src="screens/Achievement - Badges.jpg" width="100">
-   <img src="screens/Avatar - Default" width="100">
-   <img src="screens/Reward - Default.jpg" width="100">
-   <img src="screens/Reward - Claim.jpg" width="100">
-   <img src="screens/RewardHistory - Default.jpg" width="100">
-   <img src="screens/Game default.jpg" width="100">
-   <img src="screens/Game Won.jpg" width="100">
-</div>
 
 🔹 For Margaret and Jason:  Both of them will stay motivated as they track their progress, earn rewards, enjoy the gashapon game, and see their avatar evolve with consistent medication intake.
 
