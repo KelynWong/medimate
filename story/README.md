@@ -17,7 +17,7 @@
    - [🚀 Setup & Deployment](#setup--deployment)
 7. [✨ The Glow Up Journey](#glow-up-journey)
    - [🌟 Kelyn Wong](#kelyn-wong)
-   - [🌟 Gaberiel Wong](#gaberiel-wong)
+   - [🌟 Gabriel Wong](#gabriel-wong)
    - [🌟 Soh Yao Hui](#soh-yao-hui)
    - [🌟 Clara Tan](#clara-tan)
 
