@@ -449,11 +449,11 @@ Learning about app architecture really influenced how I structured my ViewModels
 - **Overcoming Development Challenges**  
 Creating the Community Forum and Socials pages was one of the most challenging yet rewarding parts of the project:
 
-Real-Time Medication Tracking:At first, keeping medication tasks updated in real-time across different family members was tricky. I used MutableStateFlow to handle state effectively, but optimizing performance required some trial-and-error and a lot of debugging.
+   1. Real-Time Medication Tracking: At first, keeping medication tasks updated in real-time across different family members was tricky. I used MutableStateFlow to handle state effectively, but optimizing performance required some trial-and-error and a lot of debugging.
 
-Community Interaction and Engagement:Making a Reddit-like community forum taught me how complex managing user interactions could be. Handling things like nested comments, likes, and dynamic visibility of posts required me to break down complicated UI logic into simpler, reusable components.
+   2. Community Interaction and Engagement:Making a Reddit-like community forum taught me how complex managing user interactions could be. Handling things like nested comments, likes, and dynamic visibility of posts required me to break down complicated UI logic into simpler, reusable components.
 
-Interactive Calendar and Progress Tracking:Creating a responsive and user-friendly calendar was surprisingly challenging, especially figuring out the logic for different date ranges. Ensuring smooth interactions and accurate progress tracking involved detailed planning and careful state management.
+   3. Interactive Calendar and Progress Tracking:Creating a responsive and user-friendly calendar was surprisingly challenging, especially figuring out the logic for different date ranges. Ensuring smooth interactions and accurate progress tracking involved detailed planning and careful state management.
 
 - **Reflections and Growth**  
 Working on these features greatly improved my skills in handling complex UIs, optimizing app performance, and managing interactive states. Overall, developing MediMate’s Chatbot and Socials functionalities provided me with hands-on experience in Android app development, significantly boosting my confidence for future projects.
