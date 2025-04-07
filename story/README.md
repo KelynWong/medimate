@@ -410,8 +410,30 @@ This feature pushed me to think critically about UI complexity, performance opti
 
 Overall, working on this project has strengthened my practical Android development skills, giving me hands-on experience in building user-friendly, interactive applications.  
 
-### Gaberiel Wong
+### Gabriel Wong
 #### Contributions
+- Figma wireframe
+  
+- Chatbot Screens
+  
+<div style="display: flex; flex-wrap: wrap; gap: 5px;">
+   <img src="screens/Chatbot - Main Page.jpg" width="100">
+   <img src="screens/Chatbot - Quick Options.jpg" width="100">
+   <img src="screens/Chatbot - Reply Functionality.jpg" width="100">
+   <img src="screens/Chatbot - Guardrails.jpg" width="100">
+</div>
+
+- Socials Screens (medication tracker)
+
+<div style="display: flex; flex-wrap: wrap; gap: 5px;">
+   <img src="screens/Socials - Main Page.jpg" width="100">
+   <img src="screens/Socials - Dark Mode Example.jpg" width="100">
+   <img src="screens/Socials - Tracker.jpg" width="100">
+   <img src="screens/Socials - Send Reminder.jpg" width="100">
+   <img src="screens/Socials - Community Forum.jpg" width="100">
+   <img src="screens/Socials - Community Create Post.jpg" width="100">
+</div>
+
 
 #### Growth Journey
 
