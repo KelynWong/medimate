@@ -254,12 +254,16 @@ Our other features of MediMate ensures accessibility for all users by offering..
 
 🔹 For Jason: He can personalize his profile settings for a seamless, distraction-free experience that fits his lifestyle.
 
-Through these well-integrated features, MediMate transforms medication management into a stress-free and engaging experience, perfectly addressing the needs of Margaret, Jason, and many others like them! Now, how does our app work in real life? Watch our story video that walks through a typical day using MediMate. 
-- Follow Margaret as she navigates through the app, setting her preferred language, adjusting settings for better visibility, and ensuring she never misses a dose.
-- See how Jason benefits from automated reminders and personalized schedules, making his medication routine more structured and manageable.
+#### Story video
+Through these well-integrated features, MediMate transforms medication management into a stress-free and engaging experience, perfectly addressing the needs of Margaret, Jason, Daniel, Daniel's father, and many others like them! Now, how does our app work in real life? Watch our story video to see the struggles our users face before discovering Medimate and how their lives has transformed for the better after Medimate. 
+- Watch Margaret before MediMate, confused by small labels, mixing up pills, and nearly taking the wrong dose. Then see how she uses MediMate to snap a photo of her medication, understand its purpose instantly, check if she’s already taken it, and even ask questions via the chatbot—finally gaining confidence in her routine.
+
+- See Jason struggle to set up endless Google Calendar reminders and still miss doses while deep in coding. After MediMate, he quickly adds meds by snapping a photo, gets smart reminders at the right time, and even exports his health data easily for doctor visits.
+
+- Follow Daniel, overwhelmed by his father’s medications, constantly second-guessing dosages and nagging him to take pills. After MediMate, Daniel teaches his father to use the app, monitors everything remotely via the family feature, and watches his dad stay motivated through rewards—while Daniel finally gets to breathe.
 
 <video width="600" controls>
-  <source src="./CS461 AY2024-T2 G1-7 MediMate - Story Video" type="video/mp4">
+  <source src="./CS461 AY2024-T2 G1-7 MediMate - Story Video.MP4" type="video/mp4">
   Your browser does not support the video tag.
 </video>
 
