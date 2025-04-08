@@ -17,7 +17,7 @@
    - [🚀 Setup & Deployment](#setup--deployment)
 7. [✨ The Glow Up Journey](#glow-up-journey)
    - [🌟 Kelyn Wong](#kelyn-wong)
-   - [🌟 Gaberiel Wong](#gaberiel-wong)
+   - [🌟 Gabriel Wong](#gabriel-wong)
    - [🌟 Soh Yao Hui](#soh-yao-hui)
    - [🌟 Clara Tan](#clara-tan)
 
@@ -410,10 +410,51 @@ This feature pushed me to think critically about UI complexity, performance opti
 
 Overall, working on this project has strengthened my practical Android development skills, giving me hands-on experience in building user-friendly, interactive applications.  
 
-### Gaberiel Wong
+### Gabriel Wong
 #### Contributions
+- Figma wireframe
+  
+- Chatbot Screens
+  
+<div style="display: flex; flex-wrap: wrap; gap: 5px;">
+   <img src="screens/Chatbot - Main Page.jpg" width="100">
+   <img src="screens/Chatbot - Quick Options.jpg" width="100">
+   <img src="screens/Chatbot - Reply Functionality.jpg" width="100">
+   <img src="screens/Chatbot - Guardrails.jpg" width="100">
+   <img src="screens/Chatbot - Typing Functionality.jpg" width="100">
+</div>
+
+- Socials Screens (medication tracker)
+
+<div style="display: flex; flex-wrap: wrap; gap: 5px;">
+   <img src="screens/Socials - Main Page.jpg" width="100">
+   <img src="screens/Socials - Dark Mode Example.jpg" width="100">
+   <img src="screens/Socials - Tracker.jpg" width="100">
+   <img src="screens/Socials - Send Reminder.jpg" width="100">
+   <img src="screens/Socials - Community Forum.jpg" width="100">
+   <img src="screens/Socials - Community Create Post.jpg" width="100">
+</div>
+
 
 #### Growth Journey
+
+It's surreal to believe that it's already been about 12 weeks since I had my first class of CS461. Being a complete newbie to mobile development, I wasn't sure of what to expect. But overall, it's been an enjoyable one, with many moments of "woohoo" after getting my code to work, and the satisfaction of successfully understanding a tricky Kotlin concept. I'm happy to have been given the opportunity to practice, hone, and demonstrate the skills I've learned in this project.
+
+- **Designing Intuitive UI with Material Design**  
+I tried to follow Material Design principles from class to ensure the app looked consistent and easy to use. For instance, I experimented with animations like AnimatedVisibility, fadeIn, and scaleIn to make interactions smoother and more intuitive in both the Chatbot and Socials sections. Adding progress indicators and sticking to a consistent color scheme also helped make the app more appealing and user-friendly.
+
+- **Structured Architecture with ViewModels**  
+Learning about app architecture really influenced how I structured my ViewModels (ChatViewModel and SocialsViewModel). This approach helped me organize my code better, especially important when connecting with external services like OpenAI. I realized how essential careful planning was in managing different message types and maintaining the context of conversations.
+
+- **Overcoming Development Challenges**  
+Creating the Community Forum and Socials pages was one of the most challenging yet rewarding parts of the project:
+
+   1. Real-Time Medication Tracking: At first, keeping medication tasks updated in real-time across different family members was tricky. I used MutableStateFlow to handle state effectively, but optimizing performance required some trial-and-error and a lot of debugging.
+
+   2. Community Interaction and Engagement:Making a Reddit-like community forum taught me how complex managing user interactions could be. Handling things like nested comments, likes, and dynamic visibility of posts required me to break down complicated UI logic into simpler, reusable components.
+
+- **Reflections and Growth**  
+Working on these features greatly improved my skills in handling complex UIs, optimizing app performance, and managing interactive states. Overall, developing MediMate’s Chatbot and Socials functionalities provided me with hands-on experience in Android app development, significantly boosting my confidence for future projects.
 
 ### Soh Yao Hui
 #### Contributions
