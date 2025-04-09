@@ -25,7 +25,7 @@
 ## The Struggles of Medication Management
 Managing medications isn’t just a challenge for patients, it’s also a major burden for caregivers. Nearly 1 in 5 adults provide unpaid assistance to an older adult relative or friend. For many caregivers, medication management is the most common medical task, with **78% responsible for preparing pill boxes, administering injections, and handling prescriptions**. Over half manage five or more medications daily, and nearly **20% juggle ten or more**. This complexity can be overwhelming, particularly when new prescriptions are added or after a hospital discharge. Many caregivers feel unprepared and ill-equipped, with two-thirds reporting issues such as medication supply problems, confusion over administration, and difficulty communicating with healthcare providers. ([National Library of Medicine](https://pmc.ncbi.nlm.nih.gov/articles/PMC5690891/))
 
-Now, imagine juggling these responsibilities yourself, juggling multiple medications with different dosages and schedules. Morning pills, afternoon doses, evening supplements—each with its own set of instructions. Add tiny print on medication labels and a busy lifestyle, and the complexity grows. These are the few struggles that **74% of individuals on long-term prescriptions** struggle with. ([Health Policy Institute](https://hpi.georgetown.edu/rxdrugs/))
+Now, imagine juggling these responsibilities yourself, juggling multiple medications with different dosages and schedules. Morning pills, afternoon doses, evening supplements each with its own set of instructions. Add tiny print on medication labels and a busy lifestyle, and the complexity grows. These are the few struggles that **74% of individuals on long-term prescriptions** struggle with. ([Health Policy Institute](https://hpi.georgetown.edu/rxdrugs/))
 
 <img src="images/medication proportion.png" width="150">
 
@@ -116,7 +116,7 @@ Designed with inclusivity and ease of use in mind, MediMate supports multiple la
 <img src="diagram/system diagram - prototype.jpg" width="400">
 
 ### Screens and features
-#### 📷 Welcome to our app
+#### 👋🏻 Welcome to our app
 <div style="display: flex; flex-wrap: wrap; gap: 5px;">
    <img src="screens/welcome.jpg" width="100">
    <img src="screens/login.jpg" width="100">
@@ -134,9 +134,10 @@ Upon launching the app, users are greeted with a simple and intuitive welcome sc
 
 After logging/signing up, the users are greeted with the home screen. The home screen presents a clear and organized medication schedule. Users can view their daily tasks categorized into morning, afternoon, and night, reflecting the most common medication routines. They can also switch between weekly, monthly, and yearly views, making it easier to track long-term adherence and plan ahead.
 
-🔹 For Margaret: She can instantly check if she has taken her pills for the day, preventing accidental double doses and ensuring she stays on track.
-
-🔹 For Jason: He can quickly see his upcoming medication tasks without cluttering his busy schedule, allowing him to manage his health more efficiently.
+This means that...
+- Margaret can instantly see if she has taken her pills for the day, preventing dangerous double dosing. The clear and simple interface reduces confusion and she doesn’t need to remember or navigate through menus. The monthly and yearly view gives her a sense of accomplishment over time, encouraging consistent behavior.
+- Jason can have a clutter-free overview of his schedule with medication task grouping by the time of day, simplifying his mental load so that he knows what to take and when.
+- For Daniel, the clear, easy-to-understand interface makes it simple for him to teach his father how to track his own medications, empowering his father to take more control over his routine. With daily tasks neatly organized by time of day and color-coded calendar views, Daniel can step back from micromanaging, gaining peace of mind while lightening his caregiving load.
 
 <div style="display: flex; flex-wrap: wrap; gap: 5px;">
    <img src="screens/home - create task.jpg" width="100">
@@ -148,9 +149,9 @@ MediMate offers two ways to add medications...
 - Manual Entry – For users who prefer to input details themselves.
 - AI-Powered – Users can take a picture of their medication label, and MediMate’s AI will extract key details like dosage, frequency, and time of day, then suggest recommended medication tasks. Additionally, a summary of type of medication.
 
-🔹 For Margaret: She no longer has to struggle with small print—she can simply take a picture, and MediMate will summarize her medication details in an easy-to-read format.
-
-🔹 For Jason: This eliminates the tedious manual input process, saving him time and reducing frustration.
+This means that...
+- Margaret no longer have to struggle with small text as AI summarizes labels into large, readable tasks. She also gets  guidance on how many medication to take and at what time of day without needing to understand complex medication names or dosages on medication labels.
+- Jason saves time by avoiding manual entry which important for his fast-paced lifestyle as well as reduces the risk of data entry mistakes due to fatigue or stress.
 
 <div style="display: flex; flex-wrap: wrap; gap: 5px;">
    <img src="screens/home - expand description.jpg" width="100">
@@ -160,9 +161,9 @@ MediMate offers two ways to add medications...
 
 Once tasks are added, users can tap to expand medication descriptions, allowing them to review the AI-generated details. If any adjustments are needed, they can easily edit or delete tasks with a simple tap, ensuring their schedule stays accurate and up to date.
 
-🔹 For Margaret: She can quickly double-check her medication details in a clear, readable format without the need to navigate complicated menus.
-
-🔹 For Jason: He has full control over his schedule, making it easy to update or remove tasks as his medication plan changes.
+This means that...
+- Margaret can easily review simplified medication instructions with one tap and update tasks if her prescription changes, without needing help from family.
+- Jason can have total flexibility to adjust schedules on the fly as work hours change and can quickly remove discontinued medications to keep the app tidy.
 
 <img src="screens/home - complete tasks.jpg" width="100">
 
@@ -174,9 +175,9 @@ Users can check off medications once taken. The calendar colors visually indicat
 
 Additionally, MediMate introduces a streak counter when users consistently take medications for three or more consecutive days, adding an element of motivation.
 
-🔹 For Margaret: She gets an easy visual cue to confirm her medication intake for the day, reducing the chances of missing or doubling a dose.
-
-🔹 For Jason: The streak feature helps him stay engaged and accountable, making it easier to stick to his routine.
+This means that...
+- Margaret can have clear visuals (green/yellow/red) help her see her progress and know whether she took her pills. Encouraging streaks make medication feel like a positive daily achievement rather than a chore.
+- Red coloring on the calendar serves as a subtle yet effective nudge when Jason starts slipping if work life gets too busy.
 
 #### 🔔 Smart Reminders
 <img src="screens/settings.jpg" width="100">
@@ -195,17 +196,17 @@ Unlike generic alarms, MediMate’s reminders are customized and consolidated. U
 - ✔ Set specific times for notifications.
 - ✔ Avoid alert overload by grouping medications into fewer, well-timed reminders.
 
-🔹 For Margaret: She receives structured, easy-to-manage reminders rather than an overwhelming number of notifications, making it simpler to remember her medications.
+This means that...
 
-🔹 For Jason: The reminders integrate smoothly into his schedule without becoming distracting or intrusive, ensuring he gets notified at optimal times.
+For Margaret, Jason, and Daniel, MediMate’s smart reminders are intuitive, non-intrusive, and customizable, helping users of all backgrounds stay on track without feeling overwhelmed. Whether it's gently nudging Margaret at the right time, fitting seamlessly into Jason’s packed schedule, or simplifying reminders for Daniel’s father, the system ensures medications are remembered and not forgotten or rushed.
 
-#### Health analysis & medication adherance history
+#### 📊 Health analysis & medication adherance history
 
 
 #### 🤖 AI Chatbot Support
 
 
-#### Community support
+#### 👥 Community support
 
 
 #### 🎯 Gamification & rewards
@@ -229,9 +230,11 @@ Key features include:
 - Reward & History Page: Displays available vouchers, tracks active and expiring rewards, and keeps a record of redeemed rewards.
 - Game Page: Users can spend 100 HealthPoints to roll a gashapon machine for a chance to win random reward vouchers.
 
-🔹 For Margaret and Jason:  Both of them will stay motivated as they track their progress, earn rewards, enjoy the gashapon game, and see their avatar evolve with consistent medication intake.
+This means that...
 
-#### Others
+For Margaret, Jason, and Daniel’s Father, MediMate adds a layer of fun and motivation to medication routines. From earning badges and building streaks, to watching avatars evolve and redeeming real rewards, the gamified experience encourages consistency across all ages. Whether it’s keeping Margaret engaged, giving Jason a sense of accomplishment, or motivating Daniel’s father to take ownership of his routine, the system helps users stay consistent—and less reliant on constant reminders or caretaking.
+
+#### ⚙️ Others
 <div style="display: flex; flex-wrap: wrap; gap: 5px;">
    <img src="screens/settings - set language.jpg" width="100">
    <img src="screens/change language - example 1.jpg" width="100">
@@ -250,9 +253,13 @@ Our other features of MediMate ensures accessibility for all users by offering..
 - Dark mode for better readability in different lighting conditions.
 - Customizable profiles for a personalized experience.
 
-🔹 For Margaret: She can change the language to one she’s most comfortable with, ensuring medication instructions are clear. Additionally, dark mode helps with visibility, making the app easier to read.
+This means that...
 
-🔹 For Jason: He can personalize his profile settings for a seamless, distraction-free experience that fits his lifestyle.
+🔹 Margaret can change to the language that she is the most comfortable with to ensure that she understands everything clearly, boosting confidence. Dark mode and large fonts enhance readability, reducing eye strain and confusion. Additionally, She can create a profile that feels hers, fostering emotional connection with the app.
+
+🔹 Jason can tailor the app experience to match his workflow and minimize distractions. Dark mode is great for nighttime use after long coding sessions.
+
+🔹 Profiles let Daniel separate his own medication tasks if he has from his father’s, which is crucial for managing two lives. Language toggle help when explaining meds to his non english speaking father.
 
 #### Story video
 Through these well-integrated features, MediMate transforms medication management into a stress-free and engaging experience, perfectly addressing the needs of Margaret, Jason, Daniel, Daniel's father, and many others like them! Now, how does our app work in real life? Watch our story video to see the struggles our users face before discovering Medimate and how their lives has transformed for the better after Medimate. 
