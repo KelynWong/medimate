@@ -97,7 +97,17 @@ Beyond just reminders, MediMate fosters motivation and support through engaging 
 Designed with inclusivity and ease of use in mind, MediMate supports multiple languages and accessibility features, making it a versatile and reliable companion for anyone managing short or long-term medication.
 
 ### Product System Diagram
-<img src="diagram/system diagram - product.jpg" width="400">
+<img src="diagrams/system diagram - product.png">
+
+MediMate designed to be built on Android’s recommended layered architecture, ensuring high scalability, testability, and maintainability. At the top, the UI layer features intuitive and accessible screens for each core functionality such as reminders, medication tracking, AI chatbot, and health reporting. These screens are governed by their corresponding ViewModels, which act as the bridge between UI and data.
+
+Each ViewModel interacts with the data layer, which includes well-defined repositories responsible for managing business logic and data operations. This layer seamlessly fetches, stores, and updates information by communicating with the local database.
+
+<img src="diagrams/data models - product.png" width="600">
+
+The underlying structure is supported by data models that encapsulate all necessary information ranging from user profiles and medication schedules to AI-generated answers and adherence logs. This modular approach not only supports feature expansion but also makes it easy to integrate third-party services like pharmacies, doctors, and emergency contacts.
+
+Together, this architecture enables MediMate to deliver a responsive, reliable, and amazing user experience for users and caregivers alike.
 
 #### How MediMate Addresses Our User Needs  
 | Feature | How it works | Benefits |
