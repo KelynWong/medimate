@@ -285,25 +285,48 @@ Through these well-integrated features, MediMate transforms medication managemen
 </video>
 
 ### **Implementation process**  
-When we first set out to prototype MediMate, we knew we wanted to create an app that was not just functional but also intuitive, engaging, and accessible. To achieve this, we looked to some of the best existing health and medication management apps for inspiration. We studied their strengths, identified common pain points, and handpicked the most effective features then refined and integrated them into MediMate to create an experience tailored to our users’ needs.
+When we first set out to prototype MediMate, our team committed to following the Agile Software Development Life Cycle (SDLC). We embraced an iterative, user-focused approach with frequent check-ins, feedback loops, and incremental progress. Agile gave us the flexibility to adapt our design and development process as we gathered insights and faced new challenges, which was especially important given the evolving scope of our features.
+
+<figure align="center">
+   <img src="images/agile sdlc.webp" width="500">
+</figure>
+
+We knew we wanted to create an app that was not just functional but also intuitive, engaging, and accessible. To achieve this, we looked to some of the best existing health and medication management apps for inspiration. We studied their strengths, identified common pain points, and handpicked the most effective features then refined and integrated them into MediMate to create an experience tailored to our users’ needs.
+
+<figure align="center">
+   <img src="images/acare app.png" width="500">
+   <img src="images/app reference 1.png" width="200">
+   <img src="images/app reference 2.png" width="200">
+   <figcaption>App references</figcaption>
+</figure>
 
 Our design process began in Figma, where each team member focused on a specific feature, ensuring that every part of the app was thoughtfully crafted. However, designing in parallel came with its challenges. With each of us contributing different ideas, we quickly realized the importance of regular discussions and iterative refinement to maintain a consistent user experience.
 
+We held weekly team meetings to iron out inconsistencies in our design and align our vision. One major design challenge we faced was the navigation structure as we had more features that were added halfway through our implementation phase. Initially, we had a dedicated "Reminders" tab in the bottom navigation bar. While reminders are a core feature of MediMate, we found that too many navigation buttons at the bottom made it cluttered. After much debate, we relocated reminders to the Settings page which was easily accessible from the home screen, making space for the Health & Medication Adherence Tracker feature to be added in and be accessible from the bottom navigation bar. This shift allowed us to provide users with deeper insights into their medication habits, helping them track their adherence over time—a crucial addition for those managing chronic conditions.
+
 🔗 **Figma Wireframe:** [View Prototype](https://www.figma.com/design/Y1uQW329oLIwTGIpS9DzNO/CS461---Team-7-(Prototype)?node-id=1-427&t=eDpaqmjBseSyUBGS-1)
 
-We held weekly team meetings to iron out inconsistencies and align our vision. One major design challenge we faced was the navigation structure. Initially, we had a dedicated "Reminders" tab in the bottom navigation bar. While reminders are a core feature of MediMate, we found that the sheer number of primary screens made navigation cluttered. After much debate, we relocated reminders to the Settings page which was easily accessable from the home screen, making space for a Health & Medication Adherence Tracker from the bottom navigation bar. This shift allowed us to provide users with deeper insights into their medication habits, helping them track their adherence over time, a crucial addition for those managing chronic conditions. 
+After finalizing the Figma wireframes and agreeing on a direction, our next step was to bring the design to life through development. We adopted a collaborative approach, with each team member working on different screens while Kelyn took charge of setting up the project's base. Kelyn laid down the foundational structure of the app, including configuring the theme, styling, bottom navigation bar and designing the app logo. The bottom navigation bar was crucial, as it would be the primary way users navigate through the app, and each of us was assigned to work on a tab within the navigation.
 
-After finalizing the Figma wireframes and agreeing on a direction, our next step was to bring the design to life through development. We adopted a collaborative approach, with each team member working on different screens while Kelyn took charge of setting up the project's base. Kelyn laid down the foundational structure of the app, including configuring the theme, styling, and bottom navigation bar. The bottom navigation bar was crucial, as it would be the primary way users navigate through the app, and each of us was assigned a tab in the navigation.
+<figure align="center">
+   <img src="images/designing app logo.png" width="500">
+   <figcaption>Designing app logo on svgviewer</figcaption>
+</figure>
 
-We broke the development process into individual tasks based on the screens we were responsible for. Each member focused on developing their own features, ensuring we could work in parallel. Throughout this phase, we held weekly meetings to discuss progress, provide feedback, and ensure everyone was on the same page. These meetings were vital because they allowed us to see each other's work, share suggestions, and make sure that our different screens aligned with the overall app vision.
+We broke the development process into individual tasks based on the screens we were responsible for. Each member focused on developing their own features, ensuring we could work in parallel. Throughout this phase, we also held weekly meetings to discuss progress, provide feedback, and ensure everyone was on the same page. These meetings were vital because they allowed us to see each other's work, share suggestions, and make sure that our different screens aligned with the overall app vision.
 
-Once the individual screens were ready, it was time for integration. We carefully merged each member’s feature into the app, ensuring that the bottom navigation bar linked seamlessly to the corresponding tabs. Each of us had our dedicated section in the navigation, from medication tracking to reminders, health tracking, and AI chatbot support. This integration step was crucial for maintaining a smooth user experience as it ensured that all the individual features were now accessible within one unified app interface.
+Once the individual screens were ready, it was time for integration. We carefully merged each member’s feature into the app, ensuring that the bottom navigation bar buttons linked seamlessly to the corresponding screens. Each of us had our dedicated section in the navigation, from medication tracking to reminders, health tracking, and AI chatbot support. This integration step was crucial for maintaining a smooth user experience as it ensured that all the individual features were now accessible within one unified app interface.
 
-After the integration, we moved on to the next phase: refining the UI for consistency. This step involved reviewing all the screens and making adjustments to ensure they adhered to the same design principles. From font choices and button sizes to spacing and color schemes, we ensured everything felt cohesive and polished. Any discrepancies between the screens were corrected, ensuring a seamless visual experience for the user.
+<figure align="center">
+   <img src="images/bottom navigation.jpg" width="600">
+   <figcaption>Bottom navigation bar</figcaption>
+</figure>
+
+After the integration, we moved on to the next phase which was refining the UI for consistency. This step involved reviewing all the screens and making adjustments to ensure they adhered to the same design principles. From font choices and button sizes to spacing and color schemes, we ensured everything felt cohesive and polished. Any discrepancies between the screens were corrected, ensuring a seamless visual experience for the user.
 
 Once everything was more or less complete, we began doing test runs of the app. We tested the entire flow from a user’s perspective to make sure the features worked as intended. These tests helped identify usability issues or areas where the flow could be smoother. We tested everything from setting reminders to tracking medication adherence, ensuring the app was intuitive and functional. After addressing any issues that came up during testing, we refined the app further and made final tweaks to improve the user experience. The result was an app that not only looked great but also provided a smooth, engaging experience for our users.
 
-This collaborative development process—coupled with iterative refinement and thorough testing—ensured that MediMate became a comprehensive and well-rounded solution for medication management. It was a product of teamwork, constant feedback, and dedication to providing the best experience possible for our users.
+This collaborative development process guided by Agile principles, iterative refinement, and thorough testing ensured that MediMate became a comprehensive and well-rounded solution for medication management. It was a product of teamwork, constant feedback, and dedication to providing the best experience possible for our users.
 
 ### **Software Components**  
 - [Android Studio](https://developer.android.com/studio)
@@ -357,7 +380,7 @@ This collaborative development process—coupled with iterative refinement and t
 
 ## Glow Up Journey  
 ### Kelyn Wong
-#### Contributions
+#### 🧾 Contributions
 - Figma wireframe
 - Project set up (bottom app navigation bar, app theming (colors/fonts), app icon design)
 - Login/signup screens
@@ -400,12 +423,12 @@ This collaborative development process—coupled with iterative refinement and t
    <img src="screens/settings - terms & conditions.jpg" width="100">
 </div>
 
-#### Growth Journey
+#### 🌱 Growth Journey
 Throughout the development of MediMate, I applied key concepts learned in class, particularly from [Unit 2 Pathway 3: UI and State](https://cs461.rizzy.lol/index-unit2-pathway3.html), [Unit 3 Pathway 2: Build a Scrollable List](https://cs461.rizzy.lol/index-unit3-pathway2.html), [Unit 3 Pathway 3: Build Beautiful Apps](https://cs461.rizzy.lol/index-unit3-pathway3.html), [Unit 4 Pathway 1: Architecture Components](https://cs461.rizzy.lol/index-unit4-pathway1.html), and [Unit 4 Pathway 2: Navigation in Jetpack Compose](https://cs461.rizzy.lol/index-unit4-pathway2.html). These lessons guided my approach to creating an intuitive, maintainable, and scalable application.
 
 Using Jetpack Compose, I developed modular, reusable UI, ensuring smooth design flexibility. Concepts from the UI and State module helped me efficiently manage UI updates in features like adding/editing/deleting medication tasks and editing profiles. I also applied state management techniques for dynamic data handling such as medication tracking lists, enabling real-time UI updates. By following Material Design principles, I crafted a cohesive, visually appealing interface with consistent color themes and typography, reinforcing lessons from the Build Beautiful Apps module. I also prioritized accessibility and inclusivity by incorporating multi-language support, dark mode, and screen reader compatibility, making MediMate more user-friendly for a diverse audience.
 
-For the screens I worked on, I the data-model-UI architecture from the Architecture Components module is used, ensuring scalability and maintainability while maintaining separation of concerns. Insights from the Navigation in Jetpack Compose module helped me structure seamless transitions between settings and home screens.
+For the screens I worked on, the data-model-UI architecture from the Architecture Components module is used, ensuring scalability and maintainability while maintaining separation of concerns. Insights from the Navigation in Jetpack Compose module helped me structure seamless transitions between settings and home screens.
 
 One of the most rewarding yet challenging aspects of my work was developing the calendar view for the "This Week," "This Month," and "This Year" sections in the home screen. This feature required careful UI logic, state management, and user interaction. Below are the challenges I faced and how I overcame them...
 
@@ -432,7 +455,7 @@ This feature pushed me to think critically about UI complexity, performance opti
 Overall, working on this project has strengthened my practical Android development skills, giving me hands-on experience in building user-friendly, interactive applications.  
 
 ### Gabriel Wong
-#### Contributions
+#### 🧾 Contributions
 - Figma wireframe
   
 - Chatbot Screens
@@ -457,7 +480,7 @@ Overall, working on this project has strengthened my practical Android developme
 </div>
 
 
-#### Growth Journey
+#### 🌱 Growth Journey
 
 It's surreal to believe that it's already been about 12 weeks since I had my first class of CS461. Being a complete newbie to mobile development, I wasn't sure of what to expect. But overall, it's been an enjoyable one, with many moments of "woohoo" after getting my code to work, and the satisfaction of successfully understanding a tricky Kotlin concept. I'm happy to have been given the opportunity to practice, hone, and demonstrate the skills I've learned in this project.
 
@@ -478,7 +501,7 @@ Creating the Community Forum and Socials pages was one of the most challenging y
 Working on these features greatly improved my skills in handling complex UIs, optimizing app performance, and managing interactive states. Overall, developing MediMate’s Chatbot and Socials functionalities provided me with hands-on experience in Android app development, significantly boosting my confidence for future projects.
 
 ### Soh Yao Hui
-#### Contributions
+#### 🧾 Contributions
 - Figma wireframe
 - Achievement Screen
 <div style="display: flex; flex-wrap: wrap; gap: 5px;">
@@ -504,7 +527,7 @@ Working on these features greatly improved my skills in handling complex UIs, op
    <img src="screens/Game - Won.jpg" width="100", height="250">
 </div>
 
-#### Growth Journey
+#### 🌱 Growth Journey
 Through this project, I’ve learned a great deal about using Kotlin and Jetpack Compose to develop a mobile application. I gained a better understanding of how to properly structure project files and create responsive screens.
 
 The biggest challenge I faced during the project was aligning and positioning UI elements correctly, as well as selecting the most suitable layout components for each screen.
@@ -513,9 +536,9 @@ Overall, I’m really glad I took the opportunity to learn Kotlin mobile develop
 
 
 ### Clara Tan
-#### Contributions
+#### 🧾 Contributions
 
-#### Growth Journey
+#### 🌱 Growth Journey
 
 
 ---
