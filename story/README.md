@@ -123,7 +123,13 @@ Together, this architecture enables MediMate to deliver a responsive, reliable, 
 
 ## Prototype Development  
 ### Prototype System Diagram
-<img src="diagram/system diagram - prototype.jpg" width="400">
+<img src="diagrams/system diagram - prototype.png">
+
+For our prototype system diagram, since our focus was primarily on the UI, the architecture differs from the product system diagram. We utilized the Android template's bottom navigation bar with fragments to structure the main navigation between key features. Our group concentrated on designing the necessary UI screens to display relevant information hence the increased number of screens. You can see from the diagram how the hierarchy and flow between screens are structured to support core functionalities like reminders, medication tracking, and community interaction.
+
+<img src="diagrams/view model and repository and data models - prototype.png" width="400">
+
+As for the ViewModel structure, only the Home, Chat, Community, and Social screens include ViewModels, enabling interactive elements like checkboxes, posting on the feed, and real-time chat messages. The Home screen’s data repository is used to simulate data retrieval, mirroring how data would typically be fetched from a repository connected to a database even though our prototype does not yet include a working database.
 
 ### Screens and features
 #### 👋🏻 Welcome to our app
