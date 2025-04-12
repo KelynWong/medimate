@@ -57,7 +57,7 @@ Margaret has **hypertension and type 2 diabetes**. She has to take multiple pill
 
 > “Too many reminders, too much hassle.”
 
-Jason has a **demanding job** and works late hours. He was recently prescribed cholesterol medication but struggles to integrate it into his daily routine. **Work stress makes him forget doses**, and he lacks the motivation to keep up with his prescriptions. He has tried setting reminders on his Google Calendar, but with multiple medications and varying schedules, he finds the sheer number of reminders overwhelming and often overlooks them. Manually keying in the medication information from labels is also time-consuming. 
+Jason has a **demanding job** and works late hours. He was recently prescribed cholesterol medication but struggles to integrate it into his daily routine. **Work stress makes him forget doses**, and he lacks the motivation to keep up with his prescriptions. He has tried setting reminders on his Google Calendar, but with multiple medications and varying schedules, he finds the sheer number of reminders overwhelming and often overlooks them. Manually keying in the medication information into his Google Calendar from labels is also time-consuming. 
 
 ####  🤝 *Daniel, 50 – Caretaker for His Father*
 <img src="images/daniel.jpg" width="350">
@@ -90,7 +90,7 @@ This led us to our challenge statement:
 
 MediMate is an AI-powered mobile application designed to simplify and enhance medication management for individuals and caregivers. By combining smart reminders, automation, and user-friendly tracking, it helps users stay on top of their prescriptions effortlessly.
 
-With an intuitive and accessible interface, MediMate reduces the hassle of manual entry, ensures timely medication intake, and provides intelligent insights to improve adherence. It adapts to user habits, consolidates reminders to prevent notification overload, and offers seamless medication tracking—all within a few taps.
+With an intuitive and accessible interface, MediMate reduces the hassle of manual entry, ensures timely medication intake, and provides intelligent insights to improve adherence. It adapts to user habits, consolidates reminders to prevent notification overload, and offers seamless medication tracking all within a few taps.
 
 Beyond just reminders, MediMate fosters motivation and support through engaging interactions and community-driven encouragement. Caregivers can monitor adherence remotely, ensuring peace of mind, while users benefit from a personalized, stress-free approach to medication management.
 
@@ -101,7 +101,7 @@ Designed with inclusivity and ease of use in mind, MediMate supports multiple la
 
 MediMate designed to be built on Android’s recommended layered architecture, ensuring high scalability, testability, and maintainability. At the top, the UI layer features intuitive and accessible screens for each core functionality such as reminders, medication tracking, AI chatbot, and health reporting. These screens are governed by their corresponding ViewModels, which act as the bridge between UI and data.
 
-Each ViewModel interacts with the data layer, which includes well-defined repositories responsible for managing business logic and data operations. This layer seamlessly fetches, stores, and updates information by communicating with the local database.
+Each ViewModel interacts with the data layer, which includes well-defined repositories responsible for managing business logic and data operations. This layer seamlessly fetches, stores, and updates information by communicating with the local/cloud database.
 
 <img src="diagrams/data models - product.png" width="600">
 
@@ -126,6 +126,8 @@ Together, this architecture enables MediMate to deliver a responsive, reliable, 
 <img src="diagrams/system diagram - prototype.png">
 
 For our prototype system diagram, since our focus was primarily on the UI, the architecture differs from the product system diagram. We utilized the Android template's bottom navigation bar with fragments to structure the main navigation between key features. Our group concentrated on designing the necessary UI screens to display relevant information hence the increased number of screens. You can see from the diagram how the hierarchy and flow between screens are structured to support core functionalities like reminders, medication tracking, and community interaction.
+
+It’s also important to note that some features in the prototype are simplified compared to the full product design, and not all planned features have been implemented. In particular, more complex elements such as doctor and pharmacist integration, refill & supply management, and the emergency SOS function are not included in the prototype.
 
 <img src="diagrams/view model and repository and data models - prototype.png" width="400">
 
@@ -163,10 +165,10 @@ This means that...
 
 MediMate offers two ways to add medications...
 - Manual Entry – For users who prefer to input details themselves.
-- AI-Powered – Users can take a picture of their medication label, and MediMate’s AI will extract key details like dosage, frequency, and time of day, then suggest recommended medication tasks. Additionally, a summary of type of medication.
+- AI-Powered – Users can take a picture of their medication label, and MediMate’s AI will extract key details like dosage, frequency, and time of day, then suggest recommended medication tasks that can be easily added into the schedule. Additionally, MediMate's AI generates a summary description of the medication.
 
 This means that...
-- Margaret no longer have to struggle with small text as AI summarizes labels into large, readable tasks. She also gets  guidance on how many medication to take and at what time of day without needing to understand complex medication names or dosages on medication labels.
+- Margaret no longer have to struggle with small text as AI summarizes labels into large, readable tasks. She also gets guidance on how many medication to take and at what time of day without needing to understand complex medication names or dosages on medication labels.
 - Jason saves time by avoiding manual entry which important for his fast-paced lifestyle as well as reduces the risk of data entry mistakes due to fatigue or stress.
 
 <div style="display: flex; flex-wrap: wrap; gap: 5px;">
@@ -175,7 +177,7 @@ This means that...
    <img src="screens/home - delete task.jpg" width="100">
 </div>
 
-Once tasks are added, users can tap to expand medication descriptions, allowing them to review the AI-generated details. If any adjustments are needed, they can easily edit or delete tasks with a simple tap, ensuring their schedule stays accurate and up to date.
+Once tasks are added, users can tap to expand medication descriptions, allowing them to review the AI-generated summary description. If any adjustments are needed, they can easily edit or delete tasks with a simple tap, ensuring their schedule stays accurate and up to date.
 
 This means that...
 - Margaret can easily review simplified medication instructions with one tap and update tasks if her prescription changes, without needing help from family.
@@ -183,7 +185,7 @@ This means that...
 
 <img src="screens/home - complete tasks.jpg" width="100">
 
-Users can check off medications once taken. The calendar colors visually indicate progress:
+Users can check off medications once taken. The calendar colors visually indicate progress for each day:
 
 - 🟩 Green – All medications taken.
 - 🟨 Yellow – Some medications missed.
@@ -248,7 +250,7 @@ Key features include:
 
 This means that...
 
-For Margaret, Jason, and Daniel’s Father, MediMate adds a layer of fun and motivation to medication routines. From earning badges and building streaks, to watching avatars evolve and redeeming real rewards, the gamified experience encourages consistency across all ages. Whether it’s keeping Margaret engaged, giving Jason a sense of accomplishment, or motivating Daniel’s father to take ownership of his routine, the system helps users stay consistent—and less reliant on constant reminders or caretaking.
+For Margaret, Jason, and Daniel’s Father, MediMate adds a layer of fun and motivation to medication routines. From earning badges and building streaks, to watching avatars evolve and redeeming real rewards, the gamified experience encourages consistency across all ages. Whether it’s keeping Margaret engaged, giving Jason a sense of accomplishment, or motivating Daniel’s father to take ownership of his routine, the system helps users stay consistent and less reliant on constant reminders or caretaking.
 
 #### ⚙️ Others
 <div style="display: flex; flex-wrap: wrap; gap: 5px;">
@@ -279,11 +281,11 @@ This means that...
 
 #### Story video
 Through these well-integrated features, MediMate transforms medication management into a stress-free and engaging experience, perfectly addressing the needs of Margaret, Jason, Daniel, Daniel's father, and many others like them! Now, how does our app work in real life? Watch our story video to see the struggles our users face before discovering Medimate and how their lives has transformed for the better after Medimate. 
-- Watch Margaret before MediMate, confused by small labels, mixing up pills, and nearly taking the wrong dose. Then see how she uses MediMate to snap a photo of her medication, understand its purpose instantly, check if she’s already taken it, and even ask questions via the chatbot—finally gaining confidence in her routine.
+- Watch Margaret before MediMate, confused by small labels, mixing up pills, and nearly taking the wrong dose. Then see how she uses MediMate to snap a photo of her medication, understand its purpose instantly, check if she’s already taken it, and even ask questions via the chatbot finally gaining confidence in her routine.
 
 - See Jason struggle to set up endless Google Calendar reminders and still miss doses while deep in coding. After MediMate, he quickly adds meds by snapping a photo, gets smart reminders at the right time, and even exports his health data easily for doctor visits.
 
-- Follow Daniel, overwhelmed by his father’s medications, constantly second-guessing dosages and nagging him to take pills. After MediMate, Daniel teaches his father to use the app, monitors everything remotely via the family feature, and watches his dad stay motivated through rewards—while Daniel finally gets to breathe.
+- Follow Daniel, overwhelmed by his father’s medications, constantly second-guessing dosages and nagging him to take pills. After MediMate, Daniel teaches his father to use the app, monitors everything remotely via the family feature, and watches his dad stay motivated through rewards while Daniel finally gets to breathe.
 
 <video width="600" controls>
   <source src="./CS461 AY2024-T2 G1-7 MediMate - Story Video.MP4" type="video/mp4">
@@ -308,7 +310,7 @@ We knew we wanted to create an app that was not just functional but also intuiti
 
 Our design process began in Figma, where each team member focused on a specific feature, ensuring that every part of the app was thoughtfully crafted. However, designing in parallel came with its challenges. With each of us contributing different ideas, we quickly realized the importance of regular discussions and iterative refinement to maintain a consistent user experience.
 
-We held weekly team meetings to iron out inconsistencies in our design and align our vision. One major design challenge we faced was the navigation structure as we had more features that were added halfway through our implementation phase. Initially, we had a dedicated "Reminders" tab in the bottom navigation bar. While reminders are a core feature of MediMate, we found that too many navigation buttons at the bottom made it cluttered. After much debate, we relocated reminders to the Settings page which was easily accessible from the home screen, making space for the Health & Medication Adherence Tracker feature to be added in and be accessible from the bottom navigation bar. This shift allowed us to provide users with deeper insights into their medication habits, helping them track their adherence over time—a crucial addition for those managing chronic conditions.
+We held weekly team meetings to iron out inconsistencies in our design and align our vision. One major design challenge we faced was the navigation structure as we had more features that were added halfway through our implementation phase. Initially, we had a dedicated "Reminders" tab in the bottom navigation bar. While reminders are a core feature of MediMate, we found that too many navigation buttons at the bottom made it cluttered. After much debate, we relocated reminders to the Settings page which was easily accessible from the home screen, making space for the Health & Medication Adherence Tracker feature to be added in and be accessible from the bottom navigation bar. This shift allowed us to provide users with deeper insights into their medication habits, helping them track their adherence over time which is a crucial addition for those managing chronic conditions.
 
 🔗 **Figma Wireframe:** [View Prototype](https://www.figma.com/design/Y1uQW329oLIwTGIpS9DzNO/CS461---Team-7-(Prototype)?node-id=1-427&t=eDpaqmjBseSyUBGS-1)
 
@@ -434,7 +436,7 @@ Throughout the development of MediMate, I applied key concepts learned in class,
 
 Using Jetpack Compose, I developed modular, reusable UI, ensuring smooth design flexibility. Concepts from the UI and State module helped me efficiently manage UI updates in features like adding/editing/deleting medication tasks and editing profiles. I also applied state management techniques for dynamic data handling such as medication tracking lists, enabling real-time UI updates. By following Material Design principles, I crafted a cohesive, visually appealing interface with consistent color themes and typography, reinforcing lessons from the Build Beautiful Apps module. I also prioritized accessibility and inclusivity by incorporating multi-language support, dark mode, and screen reader compatibility, making MediMate more user-friendly for a diverse audience.
 
-For the screens I worked on, the data-model-UI architecture from the Architecture Components module is used, ensuring scalability and maintainability while maintaining separation of concerns. Insights from the Navigation in Jetpack Compose module helped me structure seamless transitions between settings and home screens.
+For the screens I worked on, the data-model-UI architecture from the Architecture Components module is used, ensuring scalability and maintainability while maintaining separation of concerns. Insights from the Navigation in Jetpack Compose module helped me structure seamless transitions between settings and home screen.
 
 One of the most rewarding yet challenging aspects of my work was developing the calendar view for the "This Week," "This Month," and "This Year" sections in the home screen. This feature required careful UI logic, state management, and user interaction. Below are the challenges I faced and how I overcame them...
 
