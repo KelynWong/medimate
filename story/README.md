@@ -219,7 +219,18 @@ This means that...
 For Margaret, Jason, and Daniel, MediMate’s smart reminders are intuitive, non-intrusive, and customizable, helping users of all backgrounds stay on track without feeling overwhelmed. Whether it's gently nudging Margaret at the right time, fitting seamlessly into Jason’s packed schedule, or simplifying reminders for Daniel’s father, the system ensures medications are remembered and not forgotten or rushed.
 
 #### 📊 Health analysis & medication adherance history
+<div style="display: flex; flex-wrap: wrap; gap: 5px;">
+   <img src="screens/Treatments - Home.png" width="100", height="250">
+   <img src="screens/Treatments - Health data.png" width="100", height="250">
+   <img src="screens/Treatments - Health history.png" width="100", height="250">
+   <img src="screens/Treatments - Date.png" width="100", height="250">
+</div>
 
+MediMate helps users manage and track their ongoing treatments, providing individual progress bars for each medication.
+
+From the Health Data screen, users can monitor their overall adherence trends over time, along with key biometrics—such as heart rate—which is especially critical for medications like blood thinners.
+
+For both users and healthcare providers, MediMate generates detailed adherence reports and symptom reports. These insights make it easier to monitor compliance between appointments and support more informed treatment decisions.
 
 #### 🤖 AI Chatbot Support
 
@@ -547,8 +558,13 @@ Despite the hurdles, this project has been an incredibly rewarding learning expe
 
 ### Clara Tan
 #### 🧾 Contributions
+- Figma wireframe
+- Treatment screen
 
 #### 🌱 Growth Journey
 
+In this project, I learnt more about Android development, including: how to translate UI designs to composables, how to implement different language options apps, how to set up notification permissions, how to set up adaptable color schemes, and how to create custom graph components for android. One regret is that I spent too long trying to use the iText and then the android pdfDocument library to properly implement the download to pdf function. Unfortunately, this was unable to work properly in the end so I gave up on the idea. Another thing was how surprising hard it was to get the graphs in android to work properly or animate nicely. In hindsight, this might have been easier if I used a library for graphs to use instead of trying to implement it using native android Canvas class. 
+
+Overall, this project has been a valuable learning experience—from the initial concept to the final showcase. I'm excited to apply these new skills to bring mobile features into future projects.
 
 ---
