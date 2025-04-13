@@ -222,7 +222,25 @@ For Margaret, Jason, and Daniel, MediMate’s smart reminders are intuitive, non
 
 
 #### 🤖 AI Chatbot Support
+<div style="display: flex; flex-wrap: wrap; gap: 5px;">
+   <img src="screens/Chatbot - Main Page.jpg" width="100">
+   <img src="screens/Chatbot - Quick Options.jpg" width="100">
+   <img src="screens/Chatbot - Typing Functionality.jpg" width="100">
+   <img src="screens/Chatbot - Reply Functionality.jpg" width="100">
+</div>
 
+Medimate has a chatbot affecionately dubbed "Medibot" which allows users to interact with it to provide best practices and assistance in using Medimate to its fullest potential. It is a LLM powered chatbot, using the OpenAI API key, meaning it is able to provide dynamic responses and appropriate suggestions to user queries. 
+
+However, it is not a substitute for medically sound advice given by health professionals. Given this, alongside the fact that LLMs might hallcuinate and potentially give harmful or wrong medical advice, we have also implemented guardrails into the LLM that will instruct it to not answer such questions, and instead to recommend the user to ask a qualified health professionally instead.
+
+<div style="display: flex; flex-wrap: wrap; gap: 5px;">
+   <img src="screens/Chatbot - Guardrails.jpg" width="100">
+</div>
+
+This means that...
+- Medibot quickly confirms if Margaret has taken her pills, reducing her anxiety about missed or double doses. The chatbot’s simplicity helps her avoid confusion and loneliness.
+- Jason juggles work stress and cholesterol medication. Medibot streamlines reminders and clarifies schedules, simplifying Jason’s daily routine and reducing mental overload.
+- Daniel manages his father’s complex medications for Parkinson’s and heart conditions. Medibot clearly explains schedules, manages refills, and empowers his father to independently track medications, significantly reducing Daniel’s stress.
 
 #### 👥 Community support
 
