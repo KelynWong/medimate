@@ -536,12 +536,14 @@ Working on these features greatly improved my skills in handling complex UIs, op
 </div>
 
 #### 🌱 Growth Journey
-Through this project, I’ve learned a great deal about using Kotlin and Jetpack Compose to develop a mobile application. I gained a better understanding of how to properly structure project files and create responsive screens.
 
-The biggest challenge I faced during the project was aligning and positioning UI elements correctly, as well as selecting the most suitable layout components for each screen.
+Through this project, I’ve gained experience in using Kotlin and Jetpack Compose to develop a functional and responsive mobile application. Working hands-on with these modern Android development tools allowed me to deepen my understanding of not just the language syntax, but also the principles of declarative UI design, state management, and component reusability.
 
-Overall, I’m really glad I took the opportunity to learn Kotlin mobile development. It’s been a valuable experience, and I look forward to creating my own app in the future.
+One of the key lessons I learned was how to effectively structure project files and organize code in a way that promotes readability and maintainability. I became more familiar with best practices such as separating UI logic from business logic, leveraging ViewModels, and creating modular composables for clean and scalable interfaces.
 
+The biggest challenge I encountered was related to UI alignment and layout composition. Ensuring that elements were properly aligned across different screen sizes and orientations tested my problem-solving skills and attention to detail, especially when working with various layout components like Column, Row, Box, and etc.
+
+Despite the hurdles, this project has been an incredibly rewarding learning experience. I now feel much more confident in my ability to develop Android applications using Kotlin and Jetpack Compose. I'm excited to continue exploring mobile development and eventually create my own fully-fledged app from the ground up.
 
 ### Clara Tan
 #### 🧾 Contributions
