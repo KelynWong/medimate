@@ -260,6 +260,11 @@ If a group member hasn't completed their tasks, other members can use the "Send 
 
 Beyond the habit tracker, MediMate includes a community forum inspired by popular online platforms. Here, users can interact, exchange best practices, and engage in conversations about general health and wellness tips.
 
+These mean that...
+- Margaret benefits from MediMate's community groups, where her family can easily check her medication adherence and send gentle reminders, alleviating her anxiety about missed doses and providing comforting interaction.
+- Jason finds motivation through community accountability. His group provides timely reminders and support, making medication management effortless and significantly reducing his daily stress.
+- Daniel uses the community feature to effortlessly track his father’s medication. Group reminders and support from other caretakers help him manage refills and adherence, greatly easing his caregiving responsibilities.
+
 
 #### 🎯 Gamification & rewards
 <div style="display: flex; flex-wrap: wrap; gap: 5px;">
