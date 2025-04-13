@@ -243,6 +243,22 @@ This means that...
 - Daniel manages his father’s complex medications for Parkinson’s and heart conditions. Medibot clearly explains schedules, manages refills, and empowers his father to independently track medications, significantly reducing Daniel’s stress.
 
 #### 👥 Community support
+<div style="display: flex; flex-wrap: wrap; gap: 5px;">
+   <img src="screens/Socials - Main Page.jpg" width="100">
+   <img src="screens/Socials - Tracker.jpg" width="100">
+   <img src="screens/Socials - Send Reminder.jpg" width="100">
+</div>
+
+At MediMate, we believe that strong community support is essential in turning good medication habits into great ones. To foster this, we've integrated dedicated community support features. Users can create small groups with family or friends, allowing members to view each other's daily medication tasks.
+
+If a group member hasn't completed their tasks, other members can use the "Send Reminder" feature, helping everyone remain consistent and accountable with their medication routines.
+
+<div style="display: flex; flex-wrap: wrap; gap: 5px;">
+   <img src="screens/Socials - Community Forum.jpg" width="100">
+   <img src="screens/Socials - Community Create Post.jpg" width="100">
+</div>
+
+Beyond the habit tracker, MediMate includes a community forum inspired by popular online platforms. Here, users can interact, exchange best practices, and engage in conversations about general health and wellness tips.
 
 
 #### 🎯 Gamification & rewards
