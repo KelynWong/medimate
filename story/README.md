@@ -219,12 +219,62 @@ This means that...
 For Margaret, Jason, and Daniel, MediMate’s smart reminders are intuitive, non-intrusive, and customizable, helping users of all backgrounds stay on track without feeling overwhelmed. Whether it's gently nudging Margaret at the right time, fitting seamlessly into Jason’s packed schedule, or simplifying reminders for Daniel’s father, the system ensures medications are remembered and not forgotten or rushed.
 
 #### 📊 Health analysis & medication adherance history
+<div style="display: flex; flex-wrap: wrap; gap: 5px;">
+   <img src="screens/Treatments - Home.png" width="100", height="250">
+   <img src="screens/Treatments - Health data.png" width="100", height="250">
+   <img src="screens/Treatments - Health history.png" width="100", height="250">
+   <img src="screens/Treatments - Date.png" width="100", height="250">
+</div>
 
+MediMate helps users manage and track their ongoing treatments, providing individual progress bars for each medication.
+
+From the Health Data screen, users can monitor their overall adherence trends over time, along with key biometrics—such as heart rate—which is especially critical for medications like blood thinners.
+
+For both users and healthcare providers, MediMate generates detailed adherence reports and symptom reports. These insights make it easier to monitor compliance between appointments and support more informed treatment decisions.
 
 #### 🤖 AI Chatbot Support
+<div style="display: flex; flex-wrap: wrap; gap: 5px;">
+   <img src="screens/Chatbot - Main Page.jpg" width="100">
+   <img src="screens/Chatbot - Quick Options.jpg" width="100">
+   <img src="screens/Chatbot - Typing Functionality.jpg" width="100">
+   <img src="screens/Chatbot - Reply Functionality.jpg" width="100">
+</div>
 
+Medimate has a chatbot affecionately dubbed "Medibot" which allows users to interact with it to provide best practices and assistance in using Medimate to its fullest potential. It is a LLM powered chatbot, using the OpenAI API key, meaning it is able to provide dynamic responses and appropriate suggestions to user queries. 
+
+However, it is not a substitute for medically sound advice given by health professionals. Given this, alongside the fact that LLMs might hallcuinate and potentially give harmful or wrong medical advice, we have also implemented guardrails into the LLM that will instruct it to not answer such questions, and instead to recommend the user to ask a qualified health professionally instead.
+
+<div style="display: flex; flex-wrap: wrap; gap: 5px;">
+   <img src="screens/Chatbot - Guardrails.jpg" width="100">
+</div>
+
+This means that...
+- Medibot quickly confirms if Margaret has taken her pills, reducing her anxiety about missed or double doses. The chatbot’s simplicity helps her avoid confusion and loneliness.
+- Jason juggles work stress and cholesterol medication. Medibot streamlines reminders and clarifies schedules, simplifying Jason’s daily routine and reducing mental overload.
+- Daniel manages his father’s complex medications for Parkinson’s and heart conditions. Medibot clearly explains schedules, manages refills, and empowers his father to independently track medications, significantly reducing Daniel’s stress.
 
 #### 👥 Community support
+<div style="display: flex; flex-wrap: wrap; gap: 5px;">
+   <img src="screens/Socials - Main Page.jpg" width="100">
+   <img src="screens/Socials - Tracker.jpg" width="100">
+   <img src="screens/Socials - Send Reminder.jpg" width="100">
+</div>
+
+At MediMate, we believe that strong community support is essential in turning good medication habits into great ones. To foster this, we've integrated dedicated community support features. Users can create small groups with family or friends, allowing members to view each other's daily medication tasks.
+
+If a group member hasn't completed their tasks, other members can use the "Send Reminder" feature, helping everyone remain consistent and accountable with their medication routines.
+
+<div style="display: flex; flex-wrap: wrap; gap: 5px;">
+   <img src="screens/Socials - Community Forum.jpg" width="100">
+   <img src="screens/Socials - Community Create Post.jpg" width="100">
+</div>
+
+Beyond the habit tracker, MediMate includes a community forum inspired by popular online platforms. Here, users can interact, exchange best practices, and engage in conversations about general health and wellness tips.
+
+These mean that...
+- Margaret benefits from MediMate's community groups, where her family can easily check her medication adherence and send gentle reminders, alleviating her anxiety about missed doses and providing comforting interaction.
+- Jason finds motivation through community accountability. His group provides timely reminders and support, making medication management effortless and significantly reducing his daily stress.
+- Daniel uses the community feature to effortlessly track his father’s medication. Group reminders and support from other caretakers help him manage refills and adherence, greatly easing his caregiving responsibilities.
 
 
 #### 🎯 Gamification & rewards
@@ -536,17 +586,24 @@ Working on these features greatly improved my skills in handling complex UIs, op
 </div>
 
 #### 🌱 Growth Journey
-Through this project, I’ve learned a great deal about using Kotlin and Jetpack Compose to develop a mobile application. I gained a better understanding of how to properly structure project files and create responsive screens.
 
-The biggest challenge I faced during the project was aligning and positioning UI elements correctly, as well as selecting the most suitable layout components for each screen.
+Through this project, I’ve gained experience in using Kotlin and Jetpack Compose to develop a functional and responsive mobile application. Working hands-on with these modern Android development tools allowed me to deepen my understanding of not just the language syntax, but also the principles of declarative UI design, state management, and component reusability.
 
-Overall, I’m really glad I took the opportunity to learn Kotlin mobile development. It’s been a valuable experience, and I look forward to creating my own app in the future.
+One of the key lessons I learned was how to effectively structure project files and organize code in a way that promotes readability and maintainability. I became more familiar with best practices such as separating UI logic from business logic, leveraging ViewModels, and creating modular composables for clean and scalable interfaces.
 
+The biggest challenge I encountered was related to UI alignment and layout composition. Ensuring that elements were properly aligned across different screen sizes and orientations tested my problem-solving skills and attention to detail, especially when working with various layout components like Column, Row, Box, and etc.
+
+Despite the hurdles, this project has been an incredibly rewarding learning experience. I now feel much more confident in my ability to develop Android applications using Kotlin and Jetpack Compose. I'm excited to continue exploring mobile development and eventually create my own fully-fledged app from the ground up.
 
 ### Clara Tan
 #### 🧾 Contributions
+- Figma wireframe
+- Treatment screen
 
 #### 🌱 Growth Journey
 
+In this project, I learnt more about Android development, including: how to translate UI designs to composables, how to implement different language options apps, how to set up notification permissions, how to set up adaptable color schemes, and how to create custom graph components for android. One regret is that I spent too long trying to use the iText and then the android pdfDocument library to properly implement the download to pdf function. Unfortunately, this was unable to work properly in the end so I gave up on the idea. Another thing was how surprising hard it was to get the graphs in android to work properly or animate nicely. In hindsight, this might have been easier if I used a library for graphs to use instead of trying to implement it using native android Canvas class. 
+
+Overall, this project has been a valuable learning experience—from the initial concept to the final showcase. I'm excited to apply these new skills to bring mobile features into future projects.
 
 ---
